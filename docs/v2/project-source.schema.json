@@ -1,0 +1,179 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "domain",
+    "schema_version",
+    "manifest",
+    "modules",
+    "knowledge"
+  ],
+  "properties": {
+    "domain": {
+      "const": "clickstack.project-source"
+    },
+    "schema_version": {
+      "const": 2
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "schema_version",
+        "language_version",
+        "entry",
+        "modules",
+        "link_order",
+        "project_id",
+        "knowledge"
+      ],
+      "properties": {
+        "domain": {
+          "const": "clickstack.module-project"
+        },
+        "schema_version": {
+          "const": 2
+        },
+        "language_version": {
+          "enum": [
+            1,
+            2
+          ]
+        },
+        "entry": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modules": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^(?!(?:[^/]+/)*(?:\\.{1,2}|\\.git|\\.clickstack)(?:/|$))[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          }
+        },
+        "link_order": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "types",
+            "commands",
+            "transactions",
+            "deadlines",
+            "events",
+            "diagnostics",
+            "projections"
+          ],
+          "properties": {
+            "types": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "commands": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "transactions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "deadlines": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "events": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "diagnostics": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "projections": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]{1,96}$"
+        },
+        "knowledge": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^(?!(?:[^/]+/)*(?:\\.{1,2}|\\.git|\\.clickstack)(?:/|$))[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "modules": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 64,
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "knowledge": {
+      "$ref": "knowledge-contract.schema.json"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clickstack.dev/contracts/project-source.schema.json",
+  "description": "Wire shape only; semantic module/knowledge validation, pins, collision checks and canonical byte limits require the checked native parser."
+}

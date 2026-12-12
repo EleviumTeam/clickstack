@@ -162,6 +162,34 @@
       "path": "crates/click-core/src/project_knowledge/lifecycle.rs",
       "role": "accepted_evidence",
       "precedence": 150
+    },
+    {
+      "id": "project-source-schema",
+      "base": "design",
+      "path": "docs/v2/project-source.schema.json",
+      "role": "normative",
+      "precedence": 33
+    },
+    {
+      "id": "project-source-fixture",
+      "base": "design",
+      "path": "docs/v2/project-source.fixture.json",
+      "role": "accepted_evidence",
+      "precedence": 34
+    },
+    {
+      "id": "project-source-roots",
+      "base": "design",
+      "path": "docs/v2/project-source.roots.json",
+      "role": "accepted_evidence",
+      "precedence": 35
+    },
+    {
+      "id": "project-source-reference",
+      "base": "design",
+      "path": "scripts/tests/project-source-contract.py",
+      "role": "normative",
+      "precedence": 36
     }
   ]
 }

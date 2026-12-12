@@ -28,6 +28,8 @@ pub mod language;
 pub mod module_authoring;
 #[cfg(all(not(target_arch = "wasm32"), feature = "module-authoring-qualification"))]
 pub mod project_graph;
+#[cfg(all(not(target_arch = "wasm32"), feature = "module-authoring-qualification"))]
+pub mod project_knowledge;
 #[cfg(not(target_arch = "wasm32"))]
 mod mutation;
 #[cfg(not(target_arch = "wasm32"))]

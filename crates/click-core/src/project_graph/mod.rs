@@ -65,6 +65,14 @@ impl ProjectGraph {
     pub fn audit(&self) -> Value {
         self.value.clone()
     }
+    pub fn source_root(&self) -> &str {
+        self.value["source_root"]
+            .as_str()
+            .expect("constructed source identity")
+    }
+    pub fn contains_node(&self, id: &str) -> bool {
+        self.nodes.contains_key(id)
+    }
     pub fn inspect(&self, id: &str) -> Result<Value> {
         let node = self
             .nodes

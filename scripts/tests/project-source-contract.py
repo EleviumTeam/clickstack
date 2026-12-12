@@ -22,6 +22,7 @@ assert canonical(good) == raw
 def reference(value):
     validator.validate(value)
     manifest = value['manifest']
+    assert len(canonical(manifest)) + 1 <= 262144
     assert manifest['project_id'] == value['knowledge']['project_id']
     assert manifest['knowledge']['sha256'] == digest(canonical(value['knowledge']))
     paths = ['modules.project.json', manifest['knowledge']['path']]
@@ -29,7 +30,10 @@ def reference(value):
     for pin in manifest['modules']:
         paths.append(pin['path'])
         assert pin['sha256'] == digest(canonical(value['modules'][pin['name']]) + b'\n')
-    assert len(paths) == len(set(paths))
+    folded = sorted(p.lower() for p in paths)
+    assert len(folded) == len(set(folded))
+    files = set(folded)
+    assert not any('/'.join(p.split('/')[:i]) in files for p in folded for i in range(1, len(p.split('/'))))
     normalized = copy.deepcopy(manifest)
     del normalized['project_id'], normalized['knowledge']
     normalized['schema_version'] = 1
@@ -46,10 +50,16 @@ def refuse(value):
         return
     raise AssertionError('invalid fixture admitted')
 
-for path in ['', '/absolute', '../k.json', 'a//k.json', 'a/./k', 'a/../k', '.git/k', 'a/.clickstack/k', 'a\\k']:
+for path in ['', '/absolute', '../k.json', 'a//k.json', 'a/./k', 'a/../k', '.git/k', 'a/.clickstack/k', '.GIT/config', 'a/.ClickStack/k', 'a\\k', 'MODULES.PROJECT.JSON', 'modules', 'MODULES/ENTRY.JSON', 'modules/entry.json/subfile', 'x' * 262144]:
     changed = copy.deepcopy(good)
     changed['manifest']['knowledge']['path'] = path
     refuse(changed)
+changed = copy.deepcopy(good)
+overhead = len(canonical(changed['manifest'])) + 1 - len(changed['manifest']['knowledge']['path'])
+changed['manifest']['knowledge']['path'] = 'x' * (262144 - overhead)
+reference(changed)
+changed['manifest']['knowledge']['path'] += 'x'
+refuse(changed)
 for target, key in [((), 'knowledge'), (('manifest',), 'project_id'), (('manifest','knowledge'), 'sha256')]:
     changed = copy.deepcopy(good)
     obj = changed

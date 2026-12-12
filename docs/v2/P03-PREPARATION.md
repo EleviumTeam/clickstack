@@ -29,9 +29,13 @@ against the normalized verified module bundle. Snapshot status is not approval.
 
 Module files retain their existing canonical trailing-newline format and pins.
 Module paths, the fixed manifest filename `modules.project.json`, and knowledge
-path cannot collide. Paths contain only ASCII alphanumeric/period/underscore/
+path cannot collide under ASCII case folding, including ancestor/descendant
+file-versus-directory collisions. Paths contain only ASCII alphanumeric/period/underscore/
 hyphen components separated by `/`; no empty, `.` or `..` component, backslash,
-absolute path, `.git` or `.clickstack` component is allowed. No file is opened by
+absolute path, `.git` or `.clickstack` component (case insensitive) is allowed.
+The original canonical v2 manifest plus its file newline must fit 262144 bytes
+before normalization; the existing normalized v1 limit also remains. The new
+metadata cannot disappear before resource accounting. No file is opened by
 P03a; later filesystem adapters must use the existing bounded FD-safe snapshots.
 
 Normalization removes project_id and knowledge from a COPY of the manifest and

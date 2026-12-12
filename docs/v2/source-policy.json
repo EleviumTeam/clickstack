@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "code_baseline": "c5195311f661083345768e619bb400bd79bf033b",
+  "code_baseline": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
   "sources": [
     {
       "id": "architecture",
@@ -232,6 +232,69 @@
       "path": "crates/click-core/src/project_authoring/source.rs",
       "role": "accepted_evidence",
       "precedence": 171
+    },
+    {
+      "id": "cli-contract",
+      "base": "design",
+      "path": "docs/v2/P03c-CLI.md",
+      "role": "normative",
+      "precedence": 180
+    },
+    {
+      "id": "cli-schema",
+      "base": "design",
+      "path": "docs/v2/project-cli.schema.json",
+      "role": "normative",
+      "precedence": 181
+    },
+    {
+      "id": "cli-fixture",
+      "base": "design",
+      "path": "docs/v2/project-cli.fixture.json",
+      "role": "accepted_evidence",
+      "precedence": 182
+    },
+    {
+      "id": "cli-reference",
+      "base": "design",
+      "path": "scripts/tests/project-cli-contract.py",
+      "role": "normative",
+      "precedence": 183
+    },
+    {
+      "id": "preparation-api",
+      "base": "code",
+      "path": "crates/click-core/src/project_authoring/preparation.rs",
+      "role": "accepted_evidence",
+      "precedence": 190
+    },
+    {
+      "id": "file-io",
+      "base": "code",
+      "path": "tools/modules/file_io.py",
+      "role": "accepted_evidence",
+      "precedence": 191
+    },
+    {
+      "id": "source-reader",
+      "base": "code",
+      "path": "tools/modules/source.mjs",
+      "role": "accepted_evidence",
+      "precedence": 192
+    },
+    {
+      "id": "setup",
+      "base": "code",
+      "path": "scripts/setup.mjs",
+      "role": "accepted_evidence",
+      "precedence": 193
+    },
+    {
+      "id": "public-cli",
+      "base": "code",
+      "path": "bin/clickstack.mjs",
+      "role": "accepted_evidence",
+      "precedence": 194
     }
   ]
 }

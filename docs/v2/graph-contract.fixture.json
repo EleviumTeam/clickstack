@@ -1,0 +1,32 @@
+{
+  "domain": "clickstack.project-graph",
+  "schema_version": 1,
+  "analyzer_version": "clickstack.graph/1",
+  "source_root": "1111111111111111111111111111111111111111111111111111111111111111",
+  "language_version": 2,
+  "language_schema_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+  "semantics_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+  "graph_id": "4444444444444444444444444444444444444444444444444444444444444444",
+  "impact_semantics": "CONSERVATIVE_STATIC_NOT_BEHAVIORAL_PROOF",
+  "nodes": [
+    {
+      "id": "decl:transactions:counter.advance",
+      "kind": "declaration",
+      "owner": "operation.000",
+      "name": "counter.advance"
+    },
+    {
+      "id": "state:value",
+      "kind": "state",
+      "owner": "shared",
+      "name": "value"
+    }
+  ],
+  "edges": [
+    {
+      "from": "decl:transactions:counter.advance",
+      "to": "state:value",
+      "kind": "write"
+    }
+  ]
+}

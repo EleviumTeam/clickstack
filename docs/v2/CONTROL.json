@@ -1,0 +1,17 @@
+{
+  "program":"ClickStack 2 project continuity",
+  "mode":"BACKLOG_PREPARATION_ONLY",
+  "branch":"feat/ai-project-memory-v2",
+  "code_baseline":"559cdeeec864c9810994baa35830d7f68a37f502",
+  "design_baseline":"e6d9b77c7b680586bbbef22544f642fef0823a24",
+  "source_gate":"ACCEPT_CANDIDATE",
+  "implementation_gate":"BLOCKED_BY_SOURCE_AUTHORITY",
+  "next_packet":"P01",
+  "single_writer":"root",
+  "reviewer":"module_contract_review",
+  "review_evidence":null,
+  "accepted_packets":[],
+  "live_integrations":"NOT_VERIFIED",
+  "release":"NOT_PUBLISHED",
+  "forbidden":["game edits","shared infrastructure mutations","paid provider calls","model downloads","background runners","publication before acceptance"]
+}

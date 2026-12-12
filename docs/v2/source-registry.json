@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "design_baseline": "e6d9b77c7b680586bbbef22544f642fef0823a24",
+  "code_baseline": "559cdeeec864c9810994baa35830d7f68a37f502",
+  "policy_blob": "36a071b9826e9eb9474b903746163a967099f9e4",
+  "policy_sha256": "dbaefc9d3ba44c64d07c0a7a51cad27d2d147842a899fcb1412e64d832e2a2a5",
+  "sources": [
+    {
+      "id": "architecture",
+      "base": "design",
+      "path": "docs/v2/ARCHITECTURE.md",
+      "role": "normative",
+      "precedence": 10,
+      "commit": "e6d9b77c7b680586bbbef22544f642fef0823a24",
+      "blob": "9cbd0774906c105b6528fb4f548055d321bd1064",
+      "sha256": "e3288412f90800a32d1d5bf3ea33f954ff3e5c61004ad336cad2d097f834290a",
+      "status": "verified"
+    },
+    {
+      "id": "backlog",
+      "base": "design",
+      "path": "docs/v2/BACKLOG.md",
+      "role": "normative",
+      "precedence": 20,
+      "commit": "e6d9b77c7b680586bbbef22544f642fef0823a24",
+      "blob": "a3bd6469f2300056fea02a5344eb8e2215c9e813",
+      "sha256": "74e3a777918bfe3e1edfc0b0ed04cda378a8f71f1079c0c2bce436a89ade4d9c",
+      "status": "verified"
+    },
+    {
+      "id": "graph-contract",
+      "base": "design",
+      "path": "docs/v2/graph-contract.schema.json",
+      "role": "normative",
+      "precedence": 25,
+      "commit": "e6d9b77c7b680586bbbef22544f642fef0823a24",
+      "blob": "4c9176ebbd88db5473b372537c0d83a3f009ed7b",
+      "sha256": "b947ce78c12133e28e5022a4691cfaf7250016def3641fc259a4273081bae065",
+      "status": "verified"
+    },
+    {
+      "id": "trust",
+      "base": "code",
+      "path": "SECURITY.md",
+      "role": "normative",
+      "precedence": 30,
+      "commit": "559cdeeec864c9810994baa35830d7f68a37f502",
+      "blob": "f9b5ddb337ea8c00470103555f0e1ea3bf67a489",
+      "sha256": "9b9dacd227512934fa4002e011e6e73f1e7c073540037b4650e4c5d162b01848",
+      "status": "verified"
+    },
+    {
+      "id": "workflow",
+      "base": "code",
+      "path": "docs/WORKFLOW.md",
+      "role": "normative",
+      "precedence": 40,
+      "commit": "559cdeeec864c9810994baa35830d7f68a37f502",
+      "blob": "e19af9492f0c195f314d19b0063c92cf54b92f5c",
+      "sha256": "19030d5c413f44222cd524cf8e4c85163481d8e37663e7fa8fc9347e5cf69e8c",
+      "status": "verified"
+    },
+    {
+      "id": "language",
+      "base": "code",
+      "path": "docs/LANGUAGE.md",
+      "role": "normative",
+      "precedence": 50,
+      "commit": "559cdeeec864c9810994baa35830d7f68a37f502",
+      "blob": "4392cebc6e4569c9c722a72f53dbea670add3355",
+      "sha256": "7aceb0d362f4a8320c2748c53db08b49877b686b9f9b3d5e8f25eb29790a5da0",
+      "status": "verified"
+    },
+    {
+      "id": "bundle",
+      "base": "code",
+      "path": "crates/click-core/src/module_authoring/bundle.rs",
+      "role": "accepted_evidence",
+      "precedence": 60,
+      "commit": "559cdeeec864c9810994baa35830d7f68a37f502",
+      "blob": "5dbb8b879ab947679a36f608e701fbfebe650a5a",
+      "sha256": "7b08b0624d0a68b0f40a5e4bed28429a359c769b406f5bb26fc4fca17428f1b9",
+      "status": "verified"
+    },
+    {
+      "id": "session",
+      "base": "code",
+      "path": "crates/click-core/src/module_authoring/mod.rs",
+      "role": "accepted_evidence",
+      "precedence": 70,
+      "commit": "559cdeeec864c9810994baa35830d7f68a37f502",
+      "blob": "95df97e142b108694146b13a2d5ed47a19832538",
+      "sha256": "5de2c4d5d7a564ad956456fada8c8486b7ec916447e2a870ab266171dfb8f734",
+      "status": "verified"
+    },
+    {
+      "id": "adapter",
+      "base": "code",
+      "path": "tools/module-authoring/workflow.mjs",
+      "role": "accepted_evidence",
+      "precedence": 80,
+      "commit": "559cdeeec864c9810994baa35830d7f68a37f502",
+      "blob": "94570c52bce637e6528d1cd493f98614c4e25f1a",
+      "sha256": "6dcfa46a12dbe680e620863b02de2d7c0186ef7730c32779951ad8a0f1660515",
+      "status": "verified"
+    },
+    {
+      "id": "runtime",
+      "base": "code",
+      "path": "crates/click-core/src/language/runtime.rs",
+      "role": "accepted_evidence",
+      "precedence": 90,
+      "commit": "559cdeeec864c9810994baa35830d7f68a37f502",
+      "blob": "bc49cdd2853a7ae706bba3b72b3fda2e84c258fc",
+      "sha256": "828645d6f870bbd91d906ca0e8730254b7bef4ccea8b8b0bb62f813bea3b0f3b",
+      "status": "verified"
+    },
+    {
+      "id": "ci",
+      "base": "code",
+      "path": ".github/workflows/ci.yml",
+      "role": "accepted_evidence",
+      "precedence": 100,
+      "commit": "559cdeeec864c9810994baa35830d7f68a37f502",
+      "blob": "e4ee446efc8175183bb65b37f13bc0f369f3fb7c",
+      "sha256": "13d1536267705133af26a6aea551844f39ca4cb4eb4abd97f74c6959819d1a5e",
+      "status": "verified"
+    }
+  ]
+}

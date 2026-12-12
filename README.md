@@ -1,16 +1,72 @@
 # ClickStack
 
-**Structured programs. Focused AI edits. Verified changes.**
+## The AI-native programming stack for vibe coding
 
-ClickStack is an experimental language and toolchain for coding agents. An
-agent edits existing typed declarations instead of rewriting an entire
-application. ClickStack assembles the proposed program, checks it, runs your
-frozen scenarios on both Native and WebAssembly, and only then saves a verified
-candidate and stages the changed source files in Git.
+**Programming, built for AI agents.**
 
-You bring a coding agent, such as Codex or Claude Code. ClickStack supplies the
-language reference, relevant module context, an edit template, and a verifier.
-It does not include an LLM or require an API key to run the example.
+ClickStack is a new programming stack designed around **AI as the primary
+programmer**. People define the outcome. Agents work with typed program
+structures, focused context, explicit edit contracts, and executable checks.
+
+The idea is simple: give AI its own programming model and a complete path from
+understanding a program to making a verified change.
+
+**Programs are structured data. Agents get an editing protocol for that
+structure.** The same program representation drives execution, dependency
+context, typed edits, and verification.
+
+**AI-native source → focused context → structured edits → Native/Wasm checks → Git.**
+
+## Why a stack built for AI?
+
+To make a useful change, an agent needs the program's structure, types,
+dependencies, edit boundaries, and expected behavior. Reconstructing that context
+is part of the work every time the agent approaches an unfamiliar project.
+
+ClickStack makes those inputs explicit. Application logic lives in typed,
+machine-readable modules. Context is derived from the program structure. Edits
+target named declarations. The runtime checks the candidate against the frozen
+task scenarios before the tool updates the source files.
+
+**The problem we solve: how to turn an AI-generated edit into a focused,
+inspectable program change with an executable acceptance check.**
+
+This goes beyond prompting an agent to be careful: the source format, context
+builder, edit protocol, interpreter, verifier, and Git workflow work together.
+
+## What you gain
+
+| Advantage | What ClickStack gives your agent and your project |
+| --- | --- |
+| **A programming model built for agents** | Typed, machine-readable modules with explicit identities, imports, and declarations. |
+| **Context from the program itself** | Target modules, transitive dependencies, language schema, semantics, and impact information. |
+| **A precise place to make the change** | Named declaration targets with their current content hashes. |
+| **An exact edit template** | A complete proposal shape the agent can fill in with replacement declarations. |
+| **Explicit task ownership** | The task owner fixes scope, targets, scenarios, and expected outcomes before the proposal. |
+| **Type and effect checking** | The assembled program is validated before a candidate can be accepted. |
+| **Privacy-aware program validation** | Declared data visibility participates in language checks. |
+| **Real execution checks** | The verifier actually runs the program on Native and WebAssembly. |
+| **Two execution targets** | Native and Wasm traces are compared for the same frozen scenario prefixes. |
+| **Behavior-based acceptance** | Expected projections and error outcomes are part of the task's executable oracle. |
+| **Checks throughout each scenario** | Every frozen scenario prefix is executed and checked. |
+| **Coordinated module edits** | Multiple existing declarations can be changed and verified as one candidate. |
+| **Protection against stale edits** | Source, declaration hashes, worktree, branch, HEAD, and index preconditions are checked. |
+| **Content-addressed results** | Candidate roots identify the exact stored program bundle. |
+| **Durable verification receipts** | Accepted edits leave a record you can inspect and verify. |
+| **Safe exact retries** | Repeating the same accepted edit preserves its receipt and recognizes the applied source. |
+| **Git-ready changes** | Changed modules and the updated manifest are staged for review and your own commit. |
+| **Unrelated work preserved** | Checked application leaves unrelated staged, unstaged, and untracked files in place. |
+| **Automatic module repinning** | The tool updates the manifest hashes for the verified source changes. |
+| **Your choice of coding agent** | Use an agent that can read the context, produce JSON, and run the CLI. |
+| **Local verification** | Once the tools are installed, verification runs locally without a model-provider call. |
+| **A ready-to-edit starter** | Create a counter project with modules, a task, Git, and agent instructions. |
+| **Agent instructions included** | Generated projects contain AGENTS.md with the verified editing workflow. |
+| **A source-built toolchain** | Native and Wasm artifacts are built from the same public repository. |
+| **A free reference demo** | Try the complete edit/check/save/retry cycle without a paid model or an API key. |
+| **Open source under MIT** | Read the implementation, adapt it, build on it, and contribute. |
+
+You bring a coding agent, such as Codex or Claude Code. ClickStack gives it the
+programming structure and tools to work through this workflow.
 
 ## Try it
 
@@ -54,28 +110,18 @@ After application, inspect the staged diff and run your wider application
 checks before committing or releasing. See [the workflow](docs/WORKFLOW.md),
 [the language guide](docs/LANGUAGE.md), and [the trust model](SECURITY.md).
 
-## What it provides
+## A complete development loop
 
-- Typed, canonical JSON programs organized into bounded modules.
-- Context containing target modules, their dependencies, the language reference,
-  declaration hashes, and an exact proposal template.
-- Existing-declaration edits with scope and stale-source checks.
-- Type/effect validation, actual Native/Wasm agreement, and your scenario oracle.
-- Durable content-addressed candidates and receipts, exact retries, and checked
-  Git staging that preserves unrelated work.
+1. **Define the outcome.** Freeze the task, permitted declarations, and expected behavior.
+2. **Give the agent the context.** ClickStack derives the relevant modules and exact edit template.
+3. **Let the agent propose the change.** The proposal expresses replacements in the language's typed structure.
+4. **Execute the checks.** ClickStack validates the candidate and runs the frozen scenarios on Native and Wasm.
+5. **Keep the verified result.** Inspect the receipt and staged diff, run wider application checks, and commit.
 
-## Current boundaries
-
-**Version 0.1 is experimental and intended for local development.** It is a
-bounded DSL, not a replacement for every general-purpose language. The edit
-protocol changes existing declarations; creating modules, changing imports or
-state layout requires a separate reviewed source change.
-
-Passing your scenarios establishes the properties those scenarios check. It
-does not prove an arbitrary natural-language task, complete application safety,
-production readiness, or better AI performance. The candidate receipt explicitly
-retains `release_authorized: false`. ClickStack is not an OS sandbox for an
-agent that already has unrestricted access to your machine.
+**Public preview:** version 0.1 is experimental and intended for local
+development. Verification establishes the behavior checked by your frozen
+scenarios. For the supported edit scope and trust model, see
+[the workflow](docs/WORKFLOW.md) and [SECURITY.md](SECURITY.md).
 
 ## Tell us what happened
 

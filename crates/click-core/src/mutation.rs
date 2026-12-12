@@ -979,8 +979,8 @@ mod tests {
     use std::sync::{Arc, Barrier};
     use tempfile::{TempDir, tempdir};
 
-    const MINIMAL: &[u8] = br#"{"edges":[{"from":"module.core","role":"contains","to":"command.accept_click"},{"from":"command.accept_click","role":"error_type","to":"error.invalid"}],"graph_id":"world_of_click.bootstrap","nodes":[{"kind":"module","logical_id":"module.core","name":"Core"},{"kind":"command_type","logical_id":"command.accept_click","name":"AcceptClick"},{"kind":"error_type","logical_id":"error.invalid","name":"InvalidCommand"}],"schema_version":1}"#;
-    const SECOND: &[u8] = br#"{"schema_version":1,"graph_id":"woc.second","nodes":[{"logical_id":"module.main","kind":"module","name":"Main"}],"edges":[]}"#;
+    const MINIMAL: &[u8] = br#"{"edges":[{"from":"module.core","role":"contains","to":"command.accept_click"},{"from":"command.accept_click","role":"error_type","to":"error.invalid"}],"graph_id":"clickstack.bootstrap","nodes":[{"kind":"module","logical_id":"module.core","name":"Core"},{"kind":"command_type","logical_id":"command.accept_click","name":"AcceptClick"},{"kind":"error_type","logical_id":"error.invalid","name":"InvalidCommand"}],"schema_version":1}"#;
+    const SECOND: &[u8] = br#"{"schema_version":1,"graph_id":"clickstack.second","nodes":[{"logical_id":"module.main","kind":"module","name":"Main"}],"edges":[]}"#;
 
     fn repository(root: RootRef) -> TempDir {
         let directory = tempdir().unwrap();
@@ -1056,17 +1056,17 @@ mod tests {
         let graph = parse_validate_canonical(MINIMAL).unwrap();
         assert_eq!(
             graph.object_id,
-            "a677d0884cc3b85099b7c8985af7a223f80ba553a9a461659ab85c1aeb37ab4d"
+            "600389778d2d69ddb3c4ab7817f65a2700e30d2f0610f306d2aabba9905b2ce6"
         );
         let mutation = mutation_id(&RootRef::Absent, &graph.object_id).unwrap();
         assert_eq!(
             mutation,
-            "bf3344cfcc8659f1ce4a4fd67b2f263b8ef4b97d1927572f103239ed77394975"
+            "67a641e3b4517ecff5d59f163a274ce9315d6a4404ba3f898461f9ba2e926697"
         );
         let body = expected_receipt(&RootRef::Absent, &graph.object_id, &mutation);
         assert_eq!(
             hex_sha256(&serde_json::to_vec(&body).unwrap()),
-            "2023f12d69534178ece29ab438a9d6649155627439ed734332f1fb901d4824e2"
+            "55a76897a48c2c2adad3118636168a6af66ca137df65ed3e1327b39e2cbedb98"
         );
         // Adding a null module field must retain legacy CORRUPT classification.
         let directory = repository(RootRef::Absent);

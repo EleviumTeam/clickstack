@@ -38,12 +38,17 @@ The user authorized the existing Ollama integration and eventual public v2 relea
 - Allowed production paths: new `crates/click-core/src/project_graph/`;
   `crates/click-core/src/lib.rs`; narrowly scoped read-only traversal seams in
   `module_authoring/bundle.rs`; graph-only additions to the Rust CLI if needed.
+  A dedicated read-only graph host may add one binary entry in
+  `crates/click-core/Cargo.toml` and `src/bin/clickstack-project-graph.rs`.
 - Allowed proof paths: focused graph fixtures/tests and P01 docs/review evidence.
 - Forbidden: changing source/receipt hashes, v1 wire schemas, program/runtime
   semantics, existing check obligations, DB/provider calls, imports or application
   files; push/release/deploy; editing another worktree.
 - Inputs: verified ModuleBundle and explicit existing declaration IDs. Never
   accept caller-supplied edges or a saved graph as verification authority.
+- Wire contract: `docs/v2/graph-contract.schema.json`; its valid example and
+  expected rejection cases are checked before implementation. Internal Rust
+  construction remains opaque even though output has a JSON schema.
 - Output: versioned JSON graph with stable IDs, sorted node/edge collections,
   source/language/analyzer identity, explicit edge kinds and conservative impact.
 - Nodes/edges: supported declaration families, state fields, types and global

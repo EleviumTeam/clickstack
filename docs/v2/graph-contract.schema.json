@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/EleviumTeam/clickstack/graph-contract/v1",
+  "title": "ClickStack conservative static project graph",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["domain","schema_version","analyzer_version","source_root","language_version","language_schema_sha256","semantics_sha256","nodes","edges","graph_id","impact_semantics"],
+  "properties": {
+    "domain": {"const":"clickstack.project-graph"},
+    "schema_version": {"const":1},
+    "analyzer_version": {"const":"clickstack.graph/1"},
+    "source_root": {"$ref":"#/$defs/digest"},
+    "language_version": {"type":"integer","enum":[1,2]},
+    "language_schema_sha256": {"$ref":"#/$defs/digest"},
+    "semantics_sha256": {"$ref":"#/$defs/digest"},
+    "graph_id": {"$ref":"#/$defs/digest"},
+    "impact_semantics": {"const":"CONSERVATIVE_STATIC_NOT_BEHAVIORAL_PROOF"},
+    "nodes": {"type":"array","maxItems":100000,"items":{"$ref":"#/$defs/node"}},
+    "edges": {"type":"array","maxItems":1000000,"items":{"$ref":"#/$defs/edge"}}
+  },
+  "$defs": {
+    "digest":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "node":{
+      "type":"object","additionalProperties":false,
+      "required":["id","kind","owner","name"],
+      "properties":{
+        "id":{"type":"string","minLength":1,"maxLength":256},
+        "kind":{"enum":["declaration","state","policy"]},
+        "owner":{"type":"string","minLength":1,"maxLength":96},
+        "name":{"type":"string","minLength":1,"maxLength":256}
+      }
+    },
+    "edge":{
+      "type":"object","additionalProperties":false,
+      "required":["from","to","kind"],
+      "properties":{
+        "from":{"type":"string","minLength":1,"maxLength":256},
+        "to":{"type":"string","minLength":1,"maxLength":256},
+        "kind":{"enum":["reference","type","trigger","emit","deadline","read","write","interference","policy"]}
+      }
+    }
+  }
+}

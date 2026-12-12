@@ -1,0 +1,43 @@
+//! Versioned project data. Audit values never carry editing or approval authority.
+mod source;
+#[cfg(test)]
+mod tests;
+
+use serde::Serialize;
+use serde_json::Value;
+pub use source::ProjectSource;
+
+#[derive(Debug, Clone, Serialize, PartialEq, Eq)]
+pub struct ProjectError {
+    pub code: &'static str,
+    pub detail: String,
+    pub cause_code: Option<String>,
+}
+pub type Result<T> = std::result::Result<T, ProjectError>;
+fn error(code: &'static str, detail: impl Into<String>) -> ProjectError {
+    ProjectError {
+        code,
+        detail: detail.into(),
+        cause_code: None,
+    }
+}
+fn nested(code: &'static str, cause: &str) -> ProjectError {
+    ProjectError {
+        code,
+        detail: "component validation failed".into(),
+        cause_code: Some(cause.into()),
+    }
+}
+fn canonical(value: &Value) -> Vec<u8> {
+    serde_json::to_vec(value).expect("JSON value")
+}
+fn exact(value: &Value, fields: &[&str]) -> Result<()> {
+    if value
+        .as_object()
+        .is_some_and(|o| o.len() == fields.len() && fields.iter().all(|k| o.contains_key(*k)))
+    {
+        Ok(())
+    } else {
+        Err(error("PA_WIRE_INVALID", "closed object"))
+    }
+}

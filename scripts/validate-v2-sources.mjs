@@ -54,7 +54,7 @@ export function validateShape(value,schema,document=schema){
  }else if(schema.type==='array'){
   check(Array.isArray(value)&&value.length<=(schema.maxItems??Infinity),'SHAPE_ARRAY');
   for(const item of value)validateShape(item,schema.items,document);
- }else if(schema.type==='string')check(typeof value==='string'&&value.length>=(schema.minLength??0)&&value.length<=(schema.maxLength??Infinity)&&(!schema.pattern||new RegExp(schema.pattern).test(value)),'SHAPE_STRING');
+ }else if(schema.type==='string')check(typeof value==='string'&&[...value].length>=(schema.minLength??0)&&[...value].length<=(schema.maxLength??Infinity)&&(!schema.pattern||new RegExp(schema.pattern).test(value)),'SHAPE_STRING');
  else if(schema.type==='integer')check(Number.isSafeInteger(value),'SHAPE_INTEGER');
  return true;
 }

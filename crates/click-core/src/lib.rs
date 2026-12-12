@@ -26,6 +26,8 @@ use rustix::io::Errno;
 pub mod language;
 #[cfg(all(not(target_arch = "wasm32"), feature = "module-authoring-qualification"))]
 pub mod module_authoring;
+#[cfg(all(not(target_arch = "wasm32"), feature = "module-authoring-qualification"))]
+pub mod project_graph;
 #[cfg(not(target_arch = "wasm32"))]
 mod mutation;
 #[cfg(not(target_arch = "wasm32"))]

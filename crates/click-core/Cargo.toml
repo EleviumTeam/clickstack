@@ -23,6 +23,11 @@ name = "clickstack-module-authoring"
 path = "src/bin/clickstack-module-authoring.rs"
 required-features = ["module-authoring-qualification"]
 
+[[bin]]
+name = "clickstack-project-graph"
+path = "src/bin/clickstack-project-graph.rs"
+required-features = ["module-authoring-qualification"]
+
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 rustix.workspace = true
 

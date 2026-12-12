@@ -1,9 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {validateRegistry,validateShape,validateGraphOutput} from '../scripts/validate-v2-sources.mjs';
+import {validateRegistry,validateShape,validateGraphOutput} from '../validate-v2-sources.mjs';
 
-const load=name=>JSON.parse(fs.readFileSync(new URL('../docs/v2/'+name,import.meta.url)));
+const load=name=>JSON.parse(fs.readFileSync(new URL('../../docs/v2/'+name,import.meta.url)));
 test('v2 source authority checks immutable members and refuses poisoned registries',()=>{
  const registry=load('source-registry.json'),base=registry.design_baseline;
  assert.equal(validateRegistry(registry,base).sources,registry.sources.length);

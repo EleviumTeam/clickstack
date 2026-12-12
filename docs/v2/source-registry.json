@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "design_baseline": "950554cd5a31d8f1567d08570f7de381d3675959",
+  "design_baseline": "3ef8c0994e77635ceb7c3d69d935af7ceee211f6",
   "code_baseline": "93da48b52db307cc008902ada55194f025744c42",
-  "policy_blob": "0254f904ee973ae5ca5ac6ac23c490f644ae1528",
-  "policy_sha256": "cb522a403818997ca8a40f42223a29a3ac06ab37962d8cd9f82f335fd985d477",
+  "policy_blob": "c9c08125f240b033857a1d463ca31ee1b8b8fbcc",
+  "policy_sha256": "9350635f4f55bc74a77df020b68d463f0431a79a230eb22a849e50267543168d",
   "sources": [
     {
       "id": "architecture",
@@ -11,9 +11,9 @@
       "path": "docs/v2/ARCHITECTURE.md",
       "role": "normative",
       "precedence": 10,
-      "commit": "950554cd5a31d8f1567d08570f7de381d3675959",
-      "blob": "9cbd0774906c105b6528fb4f548055d321bd1064",
-      "sha256": "e3288412f90800a32d1d5bf3ea33f954ff3e5c61004ad336cad2d097f834290a",
+      "commit": "3ef8c0994e77635ceb7c3d69d935af7ceee211f6",
+      "blob": "ce9fa395791e7c4ede21180bcb34c71427869ad4",
+      "sha256": "7f3ddb0374379d38c1a997f372c8df522fc63ea37ce55f2f7e97ff6710d51af4",
       "status": "verified"
     },
     {
@@ -22,7 +22,7 @@
       "path": "docs/v2/BACKLOG.md",
       "role": "normative",
       "precedence": 20,
-      "commit": "950554cd5a31d8f1567d08570f7de381d3675959",
+      "commit": "3ef8c0994e77635ceb7c3d69d935af7ceee211f6",
       "blob": "22fc1775b38f1bbcdf4ecf9416bc38dd25112ea3",
       "sha256": "ddac7a980c6daf832a768e651328f195c935b723bba30e61e8b144059845ecb4",
       "status": "verified"
@@ -33,7 +33,7 @@
       "path": "docs/v2/GRAPH-SEMANTICS.md",
       "role": "normative",
       "precedence": 24,
-      "commit": "950554cd5a31d8f1567d08570f7de381d3675959",
+      "commit": "3ef8c0994e77635ceb7c3d69d935af7ceee211f6",
       "blob": "b4a26b54ee208498bdb85503d9bc2bab826d5bc3",
       "sha256": "5469f239fd4b2b252b4349113394cc165dd8def86662c52ebd863e58cb2ac56a",
       "status": "verified"
@@ -44,7 +44,7 @@
       "path": "docs/v2/graph-contract.schema.json",
       "role": "normative",
       "precedence": 25,
-      "commit": "950554cd5a31d8f1567d08570f7de381d3675959",
+      "commit": "3ef8c0994e77635ceb7c3d69d935af7ceee211f6",
       "blob": "4c9176ebbd88db5473b372537c0d83a3f009ed7b",
       "sha256": "b947ce78c12133e28e5022a4691cfaf7250016def3641fc259a4273081bae065",
       "status": "verified"
@@ -55,9 +55,9 @@
       "path": "docs/v2/P02-KNOWLEDGE.md",
       "role": "normative",
       "precedence": 26,
-      "commit": "950554cd5a31d8f1567d08570f7de381d3675959",
-      "blob": "b6e9ebb069a935b73a9595442218f36e5cfa7e3d",
-      "sha256": "fc25484a9d0bc97b8672e2bcf4e7de9098eb6ed3c20b3bb8ac1a3d0f801d6d81",
+      "commit": "3ef8c0994e77635ceb7c3d69d935af7ceee211f6",
+      "blob": "b36ac056e1b0260a3d93ba4eb7b650b0cf293e66",
+      "sha256": "cd1ea81ed92373b9267cd9f54dcbe3079e59c469ba3eca9462e9bfe5b7a4ee4a",
       "status": "verified"
     },
     {
@@ -66,9 +66,9 @@
       "path": "docs/v2/knowledge-contract.schema.json",
       "role": "normative",
       "precedence": 27,
-      "commit": "950554cd5a31d8f1567d08570f7de381d3675959",
-      "blob": "234953d937e9033ed9d600e8a5e51f04fcda56b9",
-      "sha256": "1512b132c7a4a54e99a163ece79f1ae3d91658cf8cc1c6e1c36e8ec2f5a7a15c",
+      "commit": "3ef8c0994e77635ceb7c3d69d935af7ceee211f6",
+      "blob": "741e614c65154a4b9faa63eb1c8f395c5a8c52fd",
+      "sha256": "7c744f33a1e6d5695f6d503b98360b2c56ddda83a47c1c58a2bfb7e41aa4c811",
       "status": "verified"
     },
     {
@@ -77,9 +77,20 @@
       "path": "docs/v2/knowledge-contract.fixture.json",
       "role": "accepted_evidence",
       "precedence": 28,
-      "commit": "950554cd5a31d8f1567d08570f7de381d3675959",
+      "commit": "3ef8c0994e77635ceb7c3d69d935af7ceee211f6",
       "blob": "7b424560d09f75c6ee6f2b0b4ced306ba4b541d8",
       "sha256": "f7ef5873b67dc325f3489222e42359fa8cc6a4fffa3d22e65a0fbe0d7a09620e",
+      "status": "verified"
+    },
+    {
+      "id": "knowledge-lifecycle-model",
+      "base": "design",
+      "path": "scripts/tests/knowledge-lifecycle-model.py",
+      "role": "normative",
+      "precedence": 29,
+      "commit": "3ef8c0994e77635ceb7c3d69d935af7ceee211f6",
+      "blob": "69e33f2c621f4219ff5b7bb35f4d4013fd579fec",
+      "sha256": "844ed71cbbce547cf062630ee24f4cfb15860119dd2bdacf3f324fbac9a5dbb8",
       "status": "verified"
     },
     {
@@ -91,6 +102,17 @@
       "commit": "93da48b52db307cc008902ada55194f025744c42",
       "blob": "f9b5ddb337ea8c00470103555f0e1ea3bf67a489",
       "sha256": "9b9dacd227512934fa4002e011e6e73f1e7c073540037b4650e4c5d162b01848",
+      "status": "verified"
+    },
+    {
+      "id": "knowledge-lifecycle-cases",
+      "base": "design",
+      "path": "docs/v2/knowledge-lifecycle.cases.json",
+      "role": "accepted_evidence",
+      "precedence": 31,
+      "commit": "3ef8c0994e77635ceb7c3d69d935af7ceee211f6",
+      "blob": "ae6be5a556f503687096546319fa8c949db482e5",
+      "sha256": "292bd29513a0169cb0c22ca819419c3c36c75365f1eb2434384cea15cc0c43b7",
       "status": "verified"
     },
     {

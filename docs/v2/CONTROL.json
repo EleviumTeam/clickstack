@@ -3,16 +3,13 @@
   "mode": "BACKLOG_PREPARATION_ONLY",
   "branch": "feat/ai-project-memory-v2",
   "code_baseline": "93da48b52db307cc008902ada55194f025744c42",
-  "design_baseline": "950554cd5a31d8f1567d08570f7de381d3675959",
+  "design_baseline": "3ef8c0994e77635ceb7c3d69d935af7ceee211f6",
   "source_gate": "ACCEPT_CANDIDATE",
   "implementation_gate": "BLOCKED_BY_P02_CONTRACT",
   "next_packet": "P02",
   "single_writer": "root",
   "reviewer": "module_contract_review",
-  "review_evidence": {
-    "path": "docs/v2/reviews/S0.json",
-    "sha256": "defaa0f8a17fac2eb80ce37e3b1bf0e5bb0befb932ba68540226fb6559c7b666"
-  },
+  "review_evidence": null,
   "accepted_packets": [
     {
       "id": "P01",
@@ -30,8 +27,8 @@
     "background runners",
     "publication before acceptance"
   ],
-  "source_authority_commit": "45a818c8d1fb1d0aed8b1f1806b5c4e10cf1cd7e",
-  "implementation_base": "45a818c8d1fb1d0aed8b1f1806b5c4e10cf1cd7e",
+  "source_authority_commit": null,
+  "implementation_base": null,
   "active_packet": null,
   "initial_code_baseline": "559cdeeec864c9810994baa35830d7f68a37f502"
 }

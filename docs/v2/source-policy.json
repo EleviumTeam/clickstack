@@ -4,6 +4,7 @@
   "sources": [
     {"id":"architecture","base":"design","path":"docs/v2/ARCHITECTURE.md","role":"normative","precedence":10},
     {"id":"backlog","base":"design","path":"docs/v2/BACKLOG.md","role":"normative","precedence":20},
+    {"id":"graph-semantics","base":"design","path":"docs/v2/GRAPH-SEMANTICS.md","role":"normative","precedence":24},
     {"id":"graph-contract","base":"design","path":"docs/v2/graph-contract.schema.json","role":"normative","precedence":25},
     {"id":"trust","base":"code","path":"SECURITY.md","role":"normative","precedence":30},
     {"id":"workflow","base":"code","path":"docs/WORKFLOW.md","role":"normative","precedence":40},

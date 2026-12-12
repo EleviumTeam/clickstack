@@ -46,7 +46,7 @@ The user authorized the existing Ollama integration and eventual public v2 relea
   files; push/release/deploy; editing another worktree.
 - Inputs: verified ModuleBundle and explicit existing declaration IDs. Never
   accept caller-supplied edges or a saved graph as verification authority.
-- Wire contract: `docs/v2/graph-contract.schema.json`; its valid example and
+- Wire contract: `docs/v2/graph-contract.schema.json` and `GRAPH-SEMANTICS.md`; its valid example and
   expected rejection cases are checked before implementation. Internal Rust
   construction remains opaque even though output has a JSON schema.
 - Output: versioned JSON graph with stable IDs, sorted node/edge collections,

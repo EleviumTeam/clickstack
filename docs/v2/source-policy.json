@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "code_baseline": "93da48b52db307cc008902ada55194f025744c42",
+  "code_baseline": "c0754e3a16b06072a2b30c49a1b7b747652466b9",
   "sources": [
     {
       "id": "architecture",
@@ -73,6 +73,13 @@
       "precedence": 31
     },
     {
+      "id": "project-preparation-contract",
+      "base": "design",
+      "path": "docs/v2/P03-PREPARATION.md",
+      "role": "normative",
+      "precedence": 32
+    },
+    {
       "id": "workflow",
       "base": "code",
       "path": "docs/WORKFLOW.md",
@@ -134,6 +141,27 @@
       "path": "crates/click-core/src/project_graph/build.rs",
       "role": "accepted_evidence",
       "precedence": 120
+    },
+    {
+      "id": "knowledge-api",
+      "base": "code",
+      "path": "crates/click-core/src/project_knowledge/mod.rs",
+      "role": "accepted_evidence",
+      "precedence": 130
+    },
+    {
+      "id": "knowledge-types",
+      "base": "code",
+      "path": "crates/click-core/src/project_knowledge/model.rs",
+      "role": "accepted_evidence",
+      "precedence": 140
+    },
+    {
+      "id": "knowledge-history",
+      "base": "code",
+      "path": "crates/click-core/src/project_knowledge/lifecycle.rs",
+      "role": "accepted_evidence",
+      "precedence": 150
     }
   ]
 }

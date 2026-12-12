@@ -1,15 +1,18 @@
 {
   "program": "ClickStack 2 project continuity",
-  "mode": "BACKLOG_PREPARATION_ONLY",
+  "mode": "IMPLEMENTATION",
   "branch": "feat/ai-project-memory-v2",
   "code_baseline": "93da48b52db307cc008902ada55194f025744c42",
   "design_baseline": "3ef8c0994e77635ceb7c3d69d935af7ceee211f6",
-  "source_gate": "ACCEPT_CANDIDATE",
-  "implementation_gate": "BLOCKED_BY_P02_CONTRACT",
+  "source_gate": "ACCEPT",
+  "implementation_gate": "READY_FOR_IMPLEMENTATION",
   "next_packet": "P02",
   "single_writer": "root",
   "reviewer": "module_contract_review",
-  "review_evidence": null,
+  "review_evidence": {
+    "path": "docs/v2/reviews/P02-contract.json",
+    "sha256": "39463bd3c96e56bad73389151851b92bc77f1906774eaf089d84832afba81b88"
+  },
   "accepted_packets": [
     {
       "id": "P01",
@@ -27,8 +30,8 @@
     "background runners",
     "publication before acceptance"
   ],
-  "source_authority_commit": null,
-  "implementation_base": null,
-  "active_packet": null,
+  "source_authority_commit": "2aa48ae94a011d7af3a9846f75fde2c72ae297fb",
+  "implementation_base": "2aa48ae94a011d7af3a9846f75fde2c72ae297fb",
+  "active_packet": "P02",
   "initial_code_baseline": "559cdeeec864c9810994baa35830d7f68a37f502"
 }

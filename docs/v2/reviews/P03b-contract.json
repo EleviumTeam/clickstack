@@ -1,0 +1,21 @@
+{
+  "packet": "P03b-contract",
+  "verdict": "ACCEPT",
+  "reviewer": "module_contract_review",
+  "commit": "3212f3131dad5ec82ddace358f5941b0c6bf44be",
+  "design": "94d4928e012bc4175682a45944316b4181f31b49",
+  "code": "c5195311f661083345768e619bb400bd79bf033b",
+  "findings": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "independent_checks": [
+    "contract against actual source/session/knowledge APIs read",
+    "reference 1 positive / 21 negative PASS",
+    "source registry 33 pins PASS",
+    "Node source tests 2/2 PASS",
+    "diff check PASS; clean worktree"
+  ],
+  "opened_scope": "P03b checked read-only preparation only"
+}

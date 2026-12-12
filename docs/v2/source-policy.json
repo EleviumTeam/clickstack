@@ -52,11 +52,25 @@
       "precedence": 28
     },
     {
+      "id": "knowledge-lifecycle-model",
+      "base": "design",
+      "path": "scripts/tests/knowledge-lifecycle-model.py",
+      "role": "normative",
+      "precedence": 29
+    },
+    {
       "id": "trust",
       "base": "code",
       "path": "SECURITY.md",
       "role": "normative",
       "precedence": 30
+    },
+    {
+      "id": "knowledge-lifecycle-cases",
+      "base": "design",
+      "path": "docs/v2/knowledge-lifecycle.cases.json",
+      "role": "accepted_evidence",
+      "precedence": 31
     },
     {
       "id": "workflow",

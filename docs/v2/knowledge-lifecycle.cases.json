@@ -1,0 +1,2665 @@
+[
+  {
+    "id": "root",
+    "expected": "ACCEPT",
+    "before": null,
+    "after": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": null,
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "schema_version": 1
+    }
+  },
+  {
+    "id": "proposed-replacement-keeps-a",
+    "expected": "ACCEPT",
+    "before": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": null,
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "schema_version": 1
+    },
+    "after": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "f7ef5873b67dc325f3489222e42359fa8cc6a4fffa3d22e65a0fbe0d7a09620e",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "proposed"
+        }
+      ],
+      "schema_version": 1
+    }
+  },
+  {
+    "id": "reject-proposal-keeps-a",
+    "expected": "ACCEPT",
+    "before": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "f7ef5873b67dc325f3489222e42359fa8cc6a4fffa3d22e65a0fbe0d7a09620e",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "proposed"
+        }
+      ],
+      "schema_version": 1
+    },
+    "after": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "1c79f78f32967edd8b01399228bee3cec9537c003585b956262f58cdf092e144",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "rejected"
+        }
+      ],
+      "schema_version": 1
+    }
+  },
+  {
+    "id": "approve-b-retires-a-atomically",
+    "expected": "ACCEPT",
+    "before": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "f7ef5873b67dc325f3489222e42359fa8cc6a4fffa3d22e65a0fbe0d7a09620e",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "proposed"
+        }
+      ],
+      "schema_version": 1
+    },
+    "after": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "1c79f78f32967edd8b01399228bee3cec9537c003585b956262f58cdf092e144",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "superseded"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "schema_version": 1
+    }
+  },
+  {
+    "id": "a-to-b-to-c",
+    "expected": "ACCEPT",
+    "before": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "1c79f78f32967edd8b01399228bee3cec9537c003585b956262f58cdf092e144",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "superseded"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "schema_version": 1
+    },
+    "after": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "c51390927db6211c03ad5c19979d5940f8a8e7315f6cb7417ec67437894e2d01",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "superseded"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "superseded"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-c",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit-b",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "schema_version": 1
+    }
+  },
+  {
+    "id": "revoke-c-preserves-history",
+    "expected": "ACCEPT",
+    "before": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "c51390927db6211c03ad5c19979d5940f8a8e7315f6cb7417ec67437894e2d01",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "superseded"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "superseded"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-c",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit-b",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "schema_version": 1
+    },
+    "after": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "841282b66b7e6201464beb7bfee789e19748e1606cb4bf813faa56a22bab15c7",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "superseded"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "superseded"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-c",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit-b",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "revoked"
+        }
+      ],
+      "schema_version": 1
+    }
+  },
+  {
+    "id": "two-proposals-do-not-fork-history",
+    "expected": "ACCEPT",
+    "before": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "f7ef5873b67dc325f3489222e42359fa8cc6a4fffa3d22e65a0fbe0d7a09620e",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "proposed"
+        }
+      ],
+      "schema_version": 1
+    },
+    "after": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "1c79f78f32967edd8b01399228bee3cec9537c003585b956262f58cdf092e144",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "proposed"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-c",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "proposed"
+        }
+      ],
+      "schema_version": 1
+    }
+  },
+  {
+    "id": "approve-one-keeps-stale-other-proposal",
+    "expected": "ACCEPT",
+    "before": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "1c79f78f32967edd8b01399228bee3cec9537c003585b956262f58cdf092e144",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "proposed"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-c",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "proposed"
+        }
+      ],
+      "schema_version": 1
+    },
+    "after": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "17d1675e19bc6690ac7b9141041e0dba99775c0199af59ddd8de1c9052084d89",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "superseded"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-c",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "proposed"
+        }
+      ],
+      "schema_version": 1
+    }
+  },
+  {
+    "id": "approve-without-retiring-a",
+    "expected": "REJECT",
+    "before": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "f7ef5873b67dc325f3489222e42359fa8cc6a4fffa3d22e65a0fbe0d7a09620e",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "proposed"
+        }
+      ],
+      "schema_version": 1
+    },
+    "after": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "1c79f78f32967edd8b01399228bee3cec9537c003585b956262f58cdf092e144",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "schema_version": 1
+    }
+  },
+  {
+    "id": "historical-fork",
+    "expected": "REJECT",
+    "before": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "c51390927db6211c03ad5c19979d5940f8a8e7315f6cb7417ec67437894e2d01",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "superseded"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "superseded"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-c",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit-b",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "schema_version": 1
+    },
+    "after": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "841282b66b7e6201464beb7bfee789e19748e1606cb4bf813faa56a22bab15c7",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "superseded"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "superseded"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-c",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit-b",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-d",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "schema_version": 1
+    }
+  },
+  {
+    "id": "cycle",
+    "expected": "REJECT",
+    "before": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "1c79f78f32967edd8b01399228bee3cec9537c003585b956262f58cdf092e144",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "superseded"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "schema_version": 1
+    },
+    "after": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "c51390927db6211c03ad5c19979d5940f8a8e7315f6cb7417ec67437894e2d01",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit-b",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "superseded"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "superseded"
+        }
+      ],
+      "schema_version": 1
+    }
+  },
+  {
+    "id": "rewrite-existing-rule",
+    "expected": "REJECT",
+    "before": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "1c79f78f32967edd8b01399228bee3cec9537c003585b956262f58cdf092e144",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "superseded"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "schema_version": 1
+    },
+    "after": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "c51390927db6211c03ad5c19979d5940f8a8e7315f6cb7417ec67437894e2d01",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "superseded"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 3
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "schema_version": 1
+    }
+  },
+  {
+    "id": "erase-history",
+    "expected": "REJECT",
+    "before": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": null,
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "schema_version": 1
+    },
+    "after": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "f7ef5873b67dc325f3489222e42359fa8cc6a4fffa3d22e65a0fbe0d7a09620e",
+      "project_id": "counter",
+      "rules": [],
+      "schema_version": 1
+    }
+  },
+  {
+    "id": "wrong-parent",
+    "expected": "REJECT",
+    "before": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": null,
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "schema_version": 1
+    },
+    "after": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "0000000000000000000000000000000000000000000000000000000000000000",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "schema_version": 1
+    }
+  },
+  {
+    "id": "wrong-project",
+    "expected": "REJECT",
+    "before": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": null,
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "schema_version": 1
+    },
+    "after": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "f7ef5873b67dc325f3489222e42359fa8cc6a4fffa3d22e65a0fbe0d7a09620e",
+      "project_id": "other",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "schema_version": 1
+    }
+  },
+  {
+    "id": "proposal-cannot-be-revoked-as-admitted",
+    "expected": "REJECT",
+    "before": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "f7ef5873b67dc325f3489222e42359fa8cc6a4fffa3d22e65a0fbe0d7a09620e",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "proposed"
+        }
+      ],
+      "schema_version": 1
+    },
+    "after": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "1c79f78f32967edd8b01399228bee3cec9537c003585b956262f58cdf092e144",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "revoked"
+        }
+      ],
+      "schema_version": 1
+    }
+  },
+  {
+    "id": "revoked-leaf-cannot-reactivate",
+    "expected": "REJECT",
+    "before": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "841282b66b7e6201464beb7bfee789e19748e1606cb4bf813faa56a22bab15c7",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "superseded"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "superseded"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-c",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit-b",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "revoked"
+        }
+      ],
+      "schema_version": 1
+    },
+    "after": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": "86d8831dc72160110b7070ba0ec0834acc2c674f0aa08a96e1e720598512e58d",
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "superseded"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-b",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "superseded"
+        },
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit-c",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": "rule.value-limit-b",
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "schema_version": 1
+    }
+  }
+]

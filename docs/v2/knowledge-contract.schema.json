@@ -268,6 +268,7 @@
           "enum": [
             "proposed",
             "accepted",
+            "rejected",
             "superseded",
             "revoked"
           ]
@@ -327,6 +328,7 @@
           "enum": [
             "proposed",
             "accepted",
+            "rejected",
             "superseded",
             "revoked"
           ]

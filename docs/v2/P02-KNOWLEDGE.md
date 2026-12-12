@@ -30,7 +30,7 @@ unsafe integers, noncanonical bytes and unsupported versions are rejected.
 ## Records
 
 Both families contain id, status, scope, source_task and replaces (explicit null
-or predecessor ID). Status is proposed, accepted, superseded or revoked. Scope
+or predecessor ID). Status is proposed, accepted, rejected, superseded or revoked. Scope
 is `{kind:"project"}` or `{kind:"nodes",nodes:[...]}` with 1–64 unique sorted P01
 node IDs. Active scopes must resolve against a graph rederived from the supplied
 opaque ModuleBundle. Retired scopes remain historical and need not resolve in a
@@ -62,14 +62,34 @@ scenario proof level; P02 only checks typing and derives referenced state nodes.
 
 `validate_successor(old,new)` requires the same project ID and new.parent equal
 to old.revision. Existing records cannot disappear. Their content other than
-status cannot change. Permitted status changes are proposed→accepted/revoked,
-accepted→superseded/revoked, or no change. Terminal records are immutable.
-Every superseded record has exactly one accepted replacement of the same family
-whose replaces names it. Replaces cannot refer to self, another family, a missing
-or non-superseded record. Cycles and multiple replacements are rejected.
-New records start proposed or accepted; acceptance still belongs to the operator.
-Root snapshots have no retired records or replacement links. A child snapshot is
-not considered a validated successor until the parent check has actually run.
+status cannot change. Permitted status changes are proposed→accepted/rejected,
+accepted→superseded/revoked, or no change. Rejected, superseded and revoked are
+terminal states. Rejected means never admitted; revoked means previously admitted.
+New records start proposed or accepted; acceptance belongs to the operator.
+
+A proposed or rejected replacement is an advisory pointer to an existing
+same-family record that has been admitted (accepted/superseded/revoked). Multiple
+competing proposals are allowed and do not retire their target. A pending proposal
+may remain after its target becomes stale; approving it must still satisfy all
+current history/parent checks. Its immutable replaces pointer is not retargeted.
+
+Historical replacement edges come only from admitted records: accepted,
+superseded or revoked. Such an edge must target a superseded record of the same
+family. Each superseded record has exactly one historical successor, regardless
+of whether that successor is now accepted, superseded or revoked. Thus A→B→C and
+revoking the final C preserve A→B and B→C. A record cannot replace itself, a
+missing record or another family; cycles and historical forks are rejected.
+
+Approving proposed B replacing accepted A is atomic in one successor snapshot:
+A becomes superseded and B becomes accepted. Accepting B while leaving A accepted
+is rejected. Rejecting B leaves A accepted. Later C may replace B, but another
+accepted replacement of A would fork history and is rejected even if B is retired.
+
+Root snapshots have no retired records or replacement links. Snapshot parsing
+checks internal consistency; parent-chain validation is a separate operation and
+its outcome must be reported honestly. A context is not evidence that its parent
+transition or owner approval was checked. P03 freezes operator-admitted snapshots;
+future knowledge-update acceptance must run the immediate-parent validator.
 
 ## Deterministic task context
 

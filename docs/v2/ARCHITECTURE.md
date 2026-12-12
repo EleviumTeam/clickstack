@@ -80,7 +80,7 @@ removed by a context budget, approximate search or a top-K cutoff.
 
 ## Rule and decision lifecycle
 
-Records are proposed, accepted, superseded or revoked. Only accepted records in
+Records are proposed, accepted, rejected, superseded or revoked. Only accepted records in
 the frozen revision can impose acceptance obligations. Every replacement names
 its predecessor and the task that authorizes it. Ordinary implementation proposals
 cannot weaken, delete, reclassify or rewrite required rules or expected results.

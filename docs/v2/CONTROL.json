@@ -1,10 +1,10 @@
 {
   "program": "ClickStack 2 project continuity",
-  "mode": "IMPLEMENTATION",
+  "mode": "BACKLOG_PREPARATION_ONLY",
   "branch": "feat/ai-project-memory-v2",
-  "code_baseline": "559cdeeec864c9810994baa35830d7f68a37f502",
-  "design_baseline": "6b9b449badf28e0fcaf0ec820d7a8b79d42ef874",
-  "source_gate": "ACCEPT",
+  "code_baseline": "93da48b52db307cc008902ada55194f025744c42",
+  "design_baseline": "950554cd5a31d8f1567d08570f7de381d3675959",
+  "source_gate": "ACCEPT_CANDIDATE",
   "implementation_gate": "BLOCKED_BY_P02_CONTRACT",
   "next_packet": "P02",
   "single_writer": "root",
@@ -32,5 +32,6 @@
   ],
   "source_authority_commit": "45a818c8d1fb1d0aed8b1f1806b5c4e10cf1cd7e",
   "implementation_base": "45a818c8d1fb1d0aed8b1f1806b5c4e10cf1cd7e",
-  "active_packet": null
+  "active_packet": null,
+  "initial_code_baseline": "559cdeeec864c9810994baa35830d7f68a37f502"
 }

@@ -1,8 +1,12 @@
 //! Versioned project data. Audit values never carry editing or approval authority.
+mod preparation;
+#[cfg(test)]
+mod preparation_tests;
 mod source;
 #[cfg(test)]
 mod tests;
 
+pub use preparation::ProjectPreparation;
 use serde::Serialize;
 use serde_json::Value;
 pub use source::ProjectSource;

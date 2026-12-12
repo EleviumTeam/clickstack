@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "code_baseline": "c0754e3a16b06072a2b30c49a1b7b747652466b9",
+  "code_baseline": "c5195311f661083345768e619bb400bd79bf033b",
   "sources": [
     {
       "id": "architecture",
@@ -190,6 +190,48 @@
       "path": "scripts/tests/project-source-contract.py",
       "role": "normative",
       "precedence": 36
+    },
+    {
+      "id": "preparation-contract",
+      "base": "design",
+      "path": "docs/v2/P03b-CONTEXT.md",
+      "role": "normative",
+      "precedence": 160
+    },
+    {
+      "id": "preparation-schema",
+      "base": "design",
+      "path": "docs/v2/project-preparation.schema.json",
+      "role": "normative",
+      "precedence": 161
+    },
+    {
+      "id": "preparation-fixture",
+      "base": "design",
+      "path": "docs/v2/project-preparation.fixture.json",
+      "role": "accepted_evidence",
+      "precedence": 162
+    },
+    {
+      "id": "preparation-reference",
+      "base": "design",
+      "path": "scripts/tests/project-preparation-contract.py",
+      "role": "normative",
+      "precedence": 163
+    },
+    {
+      "id": "project-source-api",
+      "base": "code",
+      "path": "crates/click-core/src/project_authoring/mod.rs",
+      "role": "accepted_evidence",
+      "precedence": 170
+    },
+    {
+      "id": "project-source-parser",
+      "base": "code",
+      "path": "crates/click-core/src/project_authoring/source.rs",
+      "role": "accepted_evidence",
+      "precedence": 171
     }
   ]
 }

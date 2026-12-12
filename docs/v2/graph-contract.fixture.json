@@ -6,27 +6,32 @@
   "language_version": 2,
   "language_schema_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
   "semantics_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
-  "graph_id": "4444444444444444444444444444444444444444444444444444444444444444",
   "impact_semantics": "CONSERVATIVE_STATIC_NOT_BEHAVIORAL_PROOF",
   "nodes": [
     {
-      "id": "decl:transactions:counter.advance",
+      "id": "decl/transactions/counter.advance",
       "kind": "declaration",
       "owner": "operation.000",
       "name": "counter.advance"
     },
     {
-      "id": "state:value",
+      "id": "state/value",
       "kind": "state",
-      "owner": "shared",
+      "owner": "state",
       "name": "value"
     }
   ],
   "edges": [
     {
-      "from": "decl:transactions:counter.advance",
-      "to": "state:value",
+      "from": "decl/transactions/counter.advance",
+      "to": "state/value",
       "kind": "write"
+    },
+    {
+      "from": "state/value",
+      "to": "decl/transactions/counter.advance",
+      "kind": "interference"
     }
-  ]
+  ],
+  "graph_id": "b9ec2a0d4882a61276cee1e338f9736ee6cd3a330a98a08e867f7d0504012480"
 }

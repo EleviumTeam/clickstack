@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {validateRegistry,validateShape} from '../scripts/validate-v2-sources.mjs';
+import {validateRegistry,validateShape,validateGraphOutput} from '../scripts/validate-v2-sources.mjs';
 
 const load=name=>JSON.parse(fs.readFileSync(new URL('../docs/v2/'+name,import.meta.url)));
 test('v2 source authority checks immutable members and refuses poisoned registries',()=>{
@@ -31,9 +31,19 @@ test('v2 source authority checks immutable members and refuses poisoned registri
 test('v2 graph output contract accepts the fixture and rejects shape/version drift',()=>{
  const schema=load('graph-contract.schema.json'),good=load('graph-contract.fixture.json');
  assert.equal(validateShape(good,schema),true);
+ assert.equal(validateGraphOutput(good,schema),true);
  for(const mutate of [
   v=>{v.schema_version=2;},v=>{v.language_version=3;},v=>{v.source_root='main';},
   v=>{v.impact_semantics='ALL_BEHAVIOR_PROVEN';},v=>{v.edges[0].kind='guessed';},
   v=>{delete v.nodes[0].owner;},v=>{v.nodes[0].extra=true;},v=>{delete v.graph_id;}
  ]){const v=structuredClone(good);mutate(v);assert.throws(()=>validateShape(v,schema));}
+ for(const[mutate,code]of[
+  [v=>{v.graph_id='0'.repeat(64);},'GRAPH_HASH'],
+  [v=>{v.nodes.splice(1,0,v.nodes[0]);},'GRAPH_DUPLICATE_NODE'],
+  [v=>{v.nodes.reverse();},'GRAPH_NODE_ORDER'],
+  [v=>{v.edges[0].to='state/missing';},'GRAPH_EDGE_TARGET'],
+  [v=>{v.edges.push(v.edges[0]);},'GRAPH_EDGE_ORDER_OR_DUPLICATE'],
+  [v=>{v.edges.reverse();},'GRAPH_EDGE_ORDER_OR_DUPLICATE'],
+  [v=>{v.nodes[0].id='decl/transactions/wrong';},'GRAPH_NODE_ID']
+ ]){const v=structuredClone(good);mutate(v);assert.throws(()=>validateGraphOutput(v,schema),new RegExp(code));}
 });

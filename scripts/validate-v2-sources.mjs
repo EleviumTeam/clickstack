@@ -3,6 +3,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {canonical} from '../tools/modules/source.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const digest=x=>createHash('sha256').update(x).digest('hex');
@@ -55,6 +56,36 @@ export function validateShape(value,schema,document=schema){
   for(const item of value)validateShape(item,schema.items,document);
  }else if(schema.type==='string')check(typeof value==='string'&&value.length>=(schema.minLength??0)&&value.length<=(schema.maxLength??Infinity)&&(!schema.pattern||new RegExp(schema.pattern).test(value)),'SHAPE_STRING');
  else if(schema.type==='integer')check(Number.isSafeInteger(value),'SHAPE_INTEGER');
+ return true;
+}
+
+export function validateGraphOutput(graph,schema){
+ validateShape(graph,schema);
+ const pointer=s=>s.replaceAll('~','~0').replaceAll('/','~1');
+ const sections=['types','commands','transactions','deadlines','events','diagnostics','projections'];
+ const policies=['program','roles','privacy','limits','state-layout'];
+ const compare=(a,b)=>Buffer.compare(Buffer.from(a),Buffer.from(b));
+ const ids=new Set();let previous=null;
+ for(const n of graph.nodes){
+  check(!ids.has(n.id),'GRAPH_DUPLICATE_NODE');
+  check(previous===null||compare(previous,n.id)<0,'GRAPH_NODE_ORDER');
+  const parts=n.id.split('/');
+  if(n.kind==='declaration')check(parts.length===3&&sections.includes(parts[1])&&n.id===`decl/${parts[1]}/${pointer(n.name)}`,'GRAPH_NODE_ID');
+  else check(n.id===`${n.kind}/${pointer(n.name)}`&&(n.kind!=='policy'||policies.includes(n.name)),'GRAPH_NODE_ID');
+  previous=n.id;ids.add(n.id);
+ }
+ previous=null;
+ for(const e of graph.edges){
+  check(ids.has(e.from)&&ids.has(e.to),'GRAPH_EDGE_TARGET');
+  const key=[e.from,e.to,e.kind];
+  if(previous){
+   let c=0;for(let i=0;i<3&&!c;i++)c=compare(previous[i],key[i]);
+   check(c<0,'GRAPH_EDGE_ORDER_OR_DUPLICATE');
+  }
+  previous=key;
+ }
+ const {graph_id,...body}=graph;
+ check(graph_id===digest(canonical(body)),'GRAPH_HASH');
  return true;
 }
 

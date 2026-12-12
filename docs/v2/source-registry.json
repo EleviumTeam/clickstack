@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "design_baseline": "e6d9b77c7b680586bbbef22544f642fef0823a24",
+  "design_baseline": "6b9b449badf28e0fcaf0ec820d7a8b79d42ef874",
   "code_baseline": "559cdeeec864c9810994baa35830d7f68a37f502",
-  "policy_blob": "36a071b9826e9eb9474b903746163a967099f9e4",
-  "policy_sha256": "dbaefc9d3ba44c64d07c0a7a51cad27d2d147842a899fcb1412e64d832e2a2a5",
+  "policy_blob": "77a6ee66c8bca651285795f8d277bff4f755f870",
+  "policy_sha256": "b9acd50de541a23537be643b0bd7ecc693e02770ed9eb24f6dc9eb6089a81bae",
   "sources": [
     {
       "id": "architecture",
@@ -11,7 +11,7 @@
       "path": "docs/v2/ARCHITECTURE.md",
       "role": "normative",
       "precedence": 10,
-      "commit": "e6d9b77c7b680586bbbef22544f642fef0823a24",
+      "commit": "6b9b449badf28e0fcaf0ec820d7a8b79d42ef874",
       "blob": "9cbd0774906c105b6528fb4f548055d321bd1064",
       "sha256": "e3288412f90800a32d1d5bf3ea33f954ff3e5c61004ad336cad2d097f834290a",
       "status": "verified"
@@ -22,9 +22,20 @@
       "path": "docs/v2/BACKLOG.md",
       "role": "normative",
       "precedence": 20,
-      "commit": "e6d9b77c7b680586bbbef22544f642fef0823a24",
-      "blob": "a3bd6469f2300056fea02a5344eb8e2215c9e813",
-      "sha256": "74e3a777918bfe3e1edfc0b0ed04cda378a8f71f1079c0c2bce436a89ade4d9c",
+      "commit": "6b9b449badf28e0fcaf0ec820d7a8b79d42ef874",
+      "blob": "22fc1775b38f1bbcdf4ecf9416bc38dd25112ea3",
+      "sha256": "ddac7a980c6daf832a768e651328f195c935b723bba30e61e8b144059845ecb4",
+      "status": "verified"
+    },
+    {
+      "id": "graph-semantics",
+      "base": "design",
+      "path": "docs/v2/GRAPH-SEMANTICS.md",
+      "role": "normative",
+      "precedence": 24,
+      "commit": "6b9b449badf28e0fcaf0ec820d7a8b79d42ef874",
+      "blob": "b4a26b54ee208498bdb85503d9bc2bab826d5bc3",
+      "sha256": "5469f239fd4b2b252b4349113394cc165dd8def86662c52ebd863e58cb2ac56a",
       "status": "verified"
     },
     {
@@ -33,7 +44,7 @@
       "path": "docs/v2/graph-contract.schema.json",
       "role": "normative",
       "precedence": 25,
-      "commit": "e6d9b77c7b680586bbbef22544f642fef0823a24",
+      "commit": "6b9b449badf28e0fcaf0ec820d7a8b79d42ef874",
       "blob": "4c9176ebbd88db5473b372537c0d83a3f009ed7b",
       "sha256": "b947ce78c12133e28e5022a4691cfaf7250016def3641fc259a4273081bae065",
       "status": "verified"

@@ -2,20 +2,124 @@
   "schema_version": 1,
   "code_baseline": "93da48b52db307cc008902ada55194f025744c42",
   "sources": [
-    {"id":"architecture","base":"design","path":"docs/v2/ARCHITECTURE.md","role":"normative","precedence":10},
-    {"id":"backlog","base":"design","path":"docs/v2/BACKLOG.md","role":"normative","precedence":20},
-    {"id":"graph-semantics","base":"design","path":"docs/v2/GRAPH-SEMANTICS.md","role":"normative","precedence":24},
-    {"id":"graph-contract","base":"design","path":"docs/v2/graph-contract.schema.json","role":"normative","precedence":25},
-    {"id":"knowledge-contract","base":"design","path":"docs/v2/P02-KNOWLEDGE.md","role":"normative","precedence":26},
-    {"id":"trust","base":"code","path":"SECURITY.md","role":"normative","precedence":30},
-    {"id":"workflow","base":"code","path":"docs/WORKFLOW.md","role":"normative","precedence":40},
-    {"id":"language","base":"code","path":"docs/LANGUAGE.md","role":"normative","precedence":50},
-    {"id":"bundle","base":"code","path":"crates/click-core/src/module_authoring/bundle.rs","role":"accepted_evidence","precedence":60},
-    {"id":"session","base":"code","path":"crates/click-core/src/module_authoring/mod.rs","role":"accepted_evidence","precedence":70},
-    {"id":"adapter","base":"code","path":"tools/module-authoring/workflow.mjs","role":"accepted_evidence","precedence":80},
-    {"id":"runtime","base":"code","path":"crates/click-core/src/language/runtime.rs","role":"accepted_evidence","precedence":90},
-    {"id":"ci","base":"code","path":".github/workflows/ci.yml","role":"accepted_evidence","precedence":100},
-    {"id":"graph-api","base":"code","path":"crates/click-core/src/project_graph/mod.rs","role":"accepted_evidence","precedence":110},
-    {"id":"graph-builder","base":"code","path":"crates/click-core/src/project_graph/build.rs","role":"accepted_evidence","precedence":120}
+    {
+      "id": "architecture",
+      "base": "design",
+      "path": "docs/v2/ARCHITECTURE.md",
+      "role": "normative",
+      "precedence": 10
+    },
+    {
+      "id": "backlog",
+      "base": "design",
+      "path": "docs/v2/BACKLOG.md",
+      "role": "normative",
+      "precedence": 20
+    },
+    {
+      "id": "graph-semantics",
+      "base": "design",
+      "path": "docs/v2/GRAPH-SEMANTICS.md",
+      "role": "normative",
+      "precedence": 24
+    },
+    {
+      "id": "graph-contract",
+      "base": "design",
+      "path": "docs/v2/graph-contract.schema.json",
+      "role": "normative",
+      "precedence": 25
+    },
+    {
+      "id": "knowledge-contract",
+      "base": "design",
+      "path": "docs/v2/P02-KNOWLEDGE.md",
+      "role": "normative",
+      "precedence": 26
+    },
+    {
+      "id": "knowledge-schema",
+      "base": "design",
+      "path": "docs/v2/knowledge-contract.schema.json",
+      "role": "normative",
+      "precedence": 27
+    },
+    {
+      "id": "knowledge-fixture",
+      "base": "design",
+      "path": "docs/v2/knowledge-contract.fixture.json",
+      "role": "accepted_evidence",
+      "precedence": 28
+    },
+    {
+      "id": "trust",
+      "base": "code",
+      "path": "SECURITY.md",
+      "role": "normative",
+      "precedence": 30
+    },
+    {
+      "id": "workflow",
+      "base": "code",
+      "path": "docs/WORKFLOW.md",
+      "role": "normative",
+      "precedence": 40
+    },
+    {
+      "id": "language",
+      "base": "code",
+      "path": "docs/LANGUAGE.md",
+      "role": "normative",
+      "precedence": 50
+    },
+    {
+      "id": "bundle",
+      "base": "code",
+      "path": "crates/click-core/src/module_authoring/bundle.rs",
+      "role": "accepted_evidence",
+      "precedence": 60
+    },
+    {
+      "id": "session",
+      "base": "code",
+      "path": "crates/click-core/src/module_authoring/mod.rs",
+      "role": "accepted_evidence",
+      "precedence": 70
+    },
+    {
+      "id": "adapter",
+      "base": "code",
+      "path": "tools/module-authoring/workflow.mjs",
+      "role": "accepted_evidence",
+      "precedence": 80
+    },
+    {
+      "id": "runtime",
+      "base": "code",
+      "path": "crates/click-core/src/language/runtime.rs",
+      "role": "accepted_evidence",
+      "precedence": 90
+    },
+    {
+      "id": "ci",
+      "base": "code",
+      "path": ".github/workflows/ci.yml",
+      "role": "accepted_evidence",
+      "precedence": 100
+    },
+    {
+      "id": "graph-api",
+      "base": "code",
+      "path": "crates/click-core/src/project_graph/mod.rs",
+      "role": "accepted_evidence",
+      "precedence": 110
+    },
+    {
+      "id": "graph-builder",
+      "base": "code",
+      "path": "crates/click-core/src/project_graph/build.rs",
+      "role": "accepted_evidence",
+      "precedence": 120
+    }
   ]
 }

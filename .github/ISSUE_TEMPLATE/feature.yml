@@ -1,0 +1,16 @@
+name: Capability request
+description: Describe a concrete task the language or workflow should support
+title: "[Capability]: "
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: The task
+      description: What change were you trying to make, and what currently prevents it?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected example
+      description: A small public example and the behavior you want to verify.

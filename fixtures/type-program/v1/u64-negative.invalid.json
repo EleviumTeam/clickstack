@@ -1,0 +1,1 @@
+{"capabilities":[],"commands":[],"domain":"clickstack.type-program","effects":[],"matches":[],"schema_version":1,"types":[{"id":"type.Invalid","kind":"U64_RANGE","max":1,"min":-1}]}

@@ -1,0 +1,21 @@
+name: First-run feedback
+description: Tell us what worked and where you got stuck
+title: "[Feedback]: "
+body:
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: How far did you get?
+      options:
+        - Quickstart completed
+        - Setup failed
+        - Demo failed
+        - My agent completed a verified edit
+        - My agent got stuck
+  - type: textarea
+    id: experience
+    attributes:
+      label: Your experience
+      description: What were you trying to build? What was clear, confusing, or missing? Please include your OS and coding agent, and remove private data.
+    validations:
+      required: true

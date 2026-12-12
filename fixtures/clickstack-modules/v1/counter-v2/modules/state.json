@@ -1,0 +1,1 @@
+{"body":{"state":{"fields":{"epoch":"Count","finished":"Bool","table_closed":"Bool","value":"Count"},"initial":{"epoch":0,"finished":false,"table_closed":false,"value":0},"type":"State"}},"domain":"clickstack.source-module","imports":["types"],"name":"state","schema_version":1}

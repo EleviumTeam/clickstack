@@ -1,0 +1,18 @@
+{
+  "cases": [
+    {"code":"ACCEPTED","id":"qualified_application_membership_accepts","mutation":"none"},
+    {"code":"CL_QUALIFICATION_REQUIRED","id":"coherent_program_substitution_rejected","mutation":"substitute_other_valid_program"},
+    {"code":"CL_QUALIFICATION_REQUIRED","id":"selected_application_path_must_exist","mutation":"unknown_application_path"},
+    {"code":"CL_QUALIFICATION_REQUIRED","id":"manifest_receipt_hash_mismatch_rejected","mutation":"receipt_hash_mismatch"},
+    {"code":"CL_QUALIFICATION_REQUIRED","id":"receipt_root_mismatch_rejected","mutation":"receipt_root_mismatch"},
+    {"code":"CL_QUALIFICATION_REQUIRED","id":"manifest_recomputed_root_mismatch_rejected","mutation":"manifest_application_hash_mismatch"},
+    {"code":"CL_QUALIFICATION_REQUIRED","id":"qualification_schema_semantics_mismatch_rejected","mutation":"semantics_hash_mismatch"},
+    {"code":"CL_QUALIFICATION_REQUIRED","id":"qualification_authority_mismatch_rejected","mutation":"authority_mismatch"},
+    {"code":"CL_QUALIFICATION_REQUIRED","id":"coherent_unknown_authority_rejected","mutation":"coherent_unknown_authority"},
+    {"code":"CL_QUALIFICATION_REQUIRED","id":"coherent_rejected_receipt_verdict_rejected","mutation":"coherent_rejected_receipt_verdict"},
+    {"code":"CL_QUALIFICATION_REQUIRED","id":"coherent_rejected_manifest_status_rejected","mutation":"coherent_rejected_manifest_status"},
+    {"code":"CL_QUALIFICATION_REQUIRED","id":"release_qualified_outside_stage_a_rejected","mutation":"coherent_release_qualified"}
+  ],
+  "domain": "clickstack.language-load-program-membership-hostile",
+  "schema_version": 1
+}

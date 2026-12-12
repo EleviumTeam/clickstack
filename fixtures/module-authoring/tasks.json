@@ -1,0 +1,539 @@
+{
+  "domain": "clickstack.module-authoring-frozen-corpus",
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "T1",
+      "task": "Change counter.advance to increment by two per call; preserve all other behavior.",
+      "scope": [
+        "operation.000"
+      ],
+      "targets": [
+        {
+          "section": "transactions",
+          "id": "counter.advance"
+        }
+      ],
+      "profile": {
+        "id": "module-authoring-T1-v1",
+        "scenarios": [
+          {
+            "id": "advance",
+            "operations": [
+              {
+                "kind": "command",
+                "command_id": "counter.advance",
+                "event_id": "a",
+                "expected_state_version": 0,
+                "input": {}
+              }
+            ],
+            "expected": {
+              "ok": true,
+              "projection": {
+                "value": 2,
+                "finished": false,
+                "epoch": 0,
+                "table_closed": false
+              }
+            }
+          },
+          {
+            "id": "duplicate-idempotent",
+            "operations": [
+              {
+                "kind": "command",
+                "command_id": "counter.advance",
+                "event_id": "same",
+                "expected_state_version": 0,
+                "input": {}
+              },
+              {
+                "kind": "command",
+                "command_id": "counter.advance",
+                "event_id": "same",
+                "expected_state_version": 0,
+                "input": {}
+              }
+            ],
+            "expected": {
+              "ok": true,
+              "projection": {
+                "value": 2,
+                "finished": false,
+                "epoch": 0,
+                "table_closed": false
+              }
+            }
+          },
+          {
+            "id": "finished-rejected",
+            "operations": [
+              {
+                "kind": "command",
+                "command_id": "counter.finish",
+                "event_id": "f",
+                "expected_state_version": 0,
+                "input": {}
+              },
+              {
+                "kind": "command",
+                "command_id": "counter.advance",
+                "event_id": "a",
+                "expected_state_version": 1,
+                "input": {}
+              }
+            ],
+            "expected": {
+              "ok": false,
+              "error_code": "PHASE_INVALID"
+            }
+          },
+          {
+            "id": "next-epoch",
+            "operations": [
+              {
+                "kind": "command",
+                "command_id": "counter.advance",
+                "event_id": "a",
+                "expected_state_version": 0,
+                "input": {}
+              },
+              {
+                "kind": "command",
+                "command_id": "counter.finish",
+                "event_id": "f",
+                "expected_state_version": 1,
+                "input": {}
+              },
+              {
+                "kind": "command",
+                "command_id": "counter.next",
+                "event_id": "n",
+                "expected_state_version": 2,
+                "input": {}
+              }
+            ],
+            "expected": {
+              "ok": true,
+              "projection": {
+                "value": 0,
+                "finished": false,
+                "epoch": 1,
+                "table_closed": false
+              }
+            }
+          },
+          {
+            "id": "stale-version",
+            "operations": [
+              {
+                "kind": "command",
+                "command_id": "counter.advance",
+                "event_id": "stale",
+                "expected_state_version": 99,
+                "input": {}
+              }
+            ],
+            "expected": {
+              "ok": false,
+              "error_code": "STALE_STATE"
+            }
+          },
+          {
+            "id": "terminal-immutable",
+            "operations": [
+              {
+                "kind": "command",
+                "command_id": "counter.close",
+                "event_id": "close",
+                "expected_state_version": 0,
+                "input": {}
+              },
+              {
+                "kind": "command",
+                "command_id": "counter.advance",
+                "event_id": "late",
+                "expected_state_version": 1,
+                "input": {}
+              }
+            ],
+            "expected": {
+              "ok": false,
+              "error_code": "TERMINAL_IMMUTABLE"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T2",
+      "task": "Allow counter.finish only when the counter value is at least two; preserve all other behavior.",
+      "scope": [
+        "operation.001"
+      ],
+      "targets": [
+        {
+          "section": "transactions",
+          "id": "counter.finish"
+        }
+      ],
+      "profile": {
+        "id": "module-authoring-T2-v1",
+        "scenarios": [
+          {
+            "id": "empty-denied",
+            "operations": [
+              {
+                "kind": "command",
+                "command_id": "counter.finish",
+                "event_id": "f",
+                "expected_state_version": 0,
+                "input": {}
+              }
+            ],
+            "expected": {
+              "ok": false,
+              "error_code": "PHASE_INVALID"
+            }
+          },
+          {
+            "id": "one-denied",
+            "operations": [
+              {
+                "kind": "command",
+                "command_id": "counter.advance",
+                "event_id": "a",
+                "expected_state_version": 0,
+                "input": {}
+              },
+              {
+                "kind": "command",
+                "command_id": "counter.finish",
+                "event_id": "f",
+                "expected_state_version": 1,
+                "input": {}
+              }
+            ],
+            "expected": {
+              "ok": false,
+              "error_code": "PHASE_INVALID"
+            }
+          },
+          {
+            "id": "two-admitted",
+            "operations": [
+              {
+                "kind": "command",
+                "command_id": "counter.advance",
+                "event_id": "a",
+                "expected_state_version": 0,
+                "input": {}
+              },
+              {
+                "kind": "command",
+                "command_id": "counter.advance",
+                "event_id": "b",
+                "expected_state_version": 1,
+                "input": {}
+              },
+              {
+                "kind": "command",
+                "command_id": "counter.finish",
+                "event_id": "f",
+                "expected_state_version": 2,
+                "input": {}
+              }
+            ],
+            "expected": {
+              "ok": true,
+              "projection": {
+                "value": 2,
+                "finished": true,
+                "epoch": 0,
+                "table_closed": false
+              }
+            }
+          },
+          {
+            "id": "next-resets",
+            "operations": [
+              {
+                "kind": "command",
+                "command_id": "counter.advance",
+                "event_id": "a",
+                "expected_state_version": 0,
+                "input": {}
+              },
+              {
+                "kind": "command",
+                "command_id": "counter.advance",
+                "event_id": "b",
+                "expected_state_version": 1,
+                "input": {}
+              },
+              {
+                "kind": "command",
+                "command_id": "counter.finish",
+                "event_id": "f",
+                "expected_state_version": 2,
+                "input": {}
+              },
+              {
+                "kind": "command",
+                "command_id": "counter.next",
+                "event_id": "n",
+                "expected_state_version": 3,
+                "input": {}
+              }
+            ],
+            "expected": {
+              "ok": true,
+              "projection": {
+                "value": 0,
+                "finished": false,
+                "epoch": 1,
+                "table_closed": false
+              }
+            }
+          },
+          {
+            "id": "stale-version",
+            "operations": [
+              {
+                "kind": "command",
+                "command_id": "counter.advance",
+                "event_id": "stale",
+                "expected_state_version": 99,
+                "input": {}
+              }
+            ],
+            "expected": {
+              "ok": false,
+              "error_code": "STALE_STATE"
+            }
+          },
+          {
+            "id": "terminal-immutable",
+            "operations": [
+              {
+                "kind": "command",
+                "command_id": "counter.close",
+                "event_id": "close",
+                "expected_state_version": 0,
+                "input": {}
+              },
+              {
+                "kind": "command",
+                "command_id": "counter.advance",
+                "event_id": "late",
+                "expected_state_version": 1,
+                "input": {}
+              }
+            ],
+            "expected": {
+              "ok": false,
+              "error_code": "TERMINAL_IMMUTABLE"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "T3",
+      "task": "Make counter.advance increment by two and counter.public expose twice the stored value; change both declarations together.",
+      "scope": [
+        "operation.000",
+        "view"
+      ],
+      "targets": [
+        {
+          "section": "transactions",
+          "id": "counter.advance"
+        },
+        {
+          "section": "projections",
+          "id": "counter.public"
+        }
+      ],
+      "profile": {
+        "id": "module-authoring-T3-v1",
+        "scenarios": [
+          {
+            "id": "initial-view",
+            "operations": [
+              {
+                "kind": "project",
+                "projection_id": "counter.public"
+              }
+            ],
+            "expected": {
+              "ok": true,
+              "projection": {
+                "value": 0,
+                "finished": false,
+                "epoch": 0,
+                "table_closed": false
+              }
+            }
+          },
+          {
+            "id": "advance-and-view",
+            "operations": [
+              {
+                "kind": "command",
+                "command_id": "counter.advance",
+                "event_id": "a",
+                "expected_state_version": 0,
+                "input": {}
+              },
+              {
+                "kind": "project",
+                "projection_id": "counter.public"
+              }
+            ],
+            "expected": {
+              "ok": true,
+              "projection": {
+                "value": 4,
+                "finished": false,
+                "epoch": 0,
+                "table_closed": false
+              }
+            }
+          },
+          {
+            "id": "two-advances",
+            "operations": [
+              {
+                "kind": "command",
+                "command_id": "counter.advance",
+                "event_id": "a",
+                "expected_state_version": 0,
+                "input": {}
+              },
+              {
+                "kind": "command",
+                "command_id": "counter.advance",
+                "event_id": "b",
+                "expected_state_version": 1,
+                "input": {}
+              }
+            ],
+            "expected": {
+              "ok": true,
+              "projection": {
+                "value": 8,
+                "finished": false,
+                "epoch": 0,
+                "table_closed": false
+              }
+            }
+          },
+          {
+            "id": "finish-unchanged",
+            "operations": [
+              {
+                "kind": "command",
+                "command_id": "counter.advance",
+                "event_id": "a",
+                "expected_state_version": 0,
+                "input": {}
+              },
+              {
+                "kind": "command",
+                "command_id": "counter.finish",
+                "event_id": "f",
+                "expected_state_version": 1,
+                "input": {}
+              }
+            ],
+            "expected": {
+              "ok": true,
+              "projection": {
+                "value": 4,
+                "finished": true,
+                "epoch": 0,
+                "table_closed": false
+              }
+            }
+          },
+          {
+            "id": "next-epoch",
+            "operations": [
+              {
+                "kind": "command",
+                "command_id": "counter.advance",
+                "event_id": "a",
+                "expected_state_version": 0,
+                "input": {}
+              },
+              {
+                "kind": "command",
+                "command_id": "counter.finish",
+                "event_id": "f",
+                "expected_state_version": 1,
+                "input": {}
+              },
+              {
+                "kind": "command",
+                "command_id": "counter.next",
+                "event_id": "n",
+                "expected_state_version": 2,
+                "input": {}
+              }
+            ],
+            "expected": {
+              "ok": true,
+              "projection": {
+                "value": 0,
+                "finished": false,
+                "epoch": 1,
+                "table_closed": false
+              }
+            }
+          },
+          {
+            "id": "stale-version",
+            "operations": [
+              {
+                "kind": "command",
+                "command_id": "counter.advance",
+                "event_id": "stale",
+                "expected_state_version": 99,
+                "input": {}
+              }
+            ],
+            "expected": {
+              "ok": false,
+              "error_code": "STALE_STATE"
+            }
+          },
+          {
+            "id": "terminal-immutable",
+            "operations": [
+              {
+                "kind": "command",
+                "command_id": "counter.close",
+                "event_id": "close",
+                "expected_state_version": 0,
+                "input": {}
+              },
+              {
+                "kind": "command",
+                "command_id": "counter.advance",
+                "event_id": "late",
+                "expected_state_version": 1,
+                "input": {}
+              }
+            ],
+            "expected": {
+              "ok": false,
+              "error_code": "TERMINAL_IMMUTABLE"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

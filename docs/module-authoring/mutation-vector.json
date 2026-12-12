@@ -1,0 +1,16 @@
+{
+  "intent": {
+    "domain": "clickstack.module-mutation.intent",
+    "schema_version": 1,
+    "expected_root": {
+      "kind": "HASH",
+      "value": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "candidate_root": {
+      "kind": "HASH",
+      "value": "2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    "verification_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+  },
+  "mutation_id": "d77958a112a693ecfc47055ae7fe67b801e19477f572c8bb7af6ef255bf572c0"
+}

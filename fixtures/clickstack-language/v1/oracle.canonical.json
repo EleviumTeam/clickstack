@@ -1,0 +1,1005 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "deadlines": ["round.deadline"],
+        "error": "WRONG_ROUND",
+        "error_details": {"detail":"require"},
+        "events": [],
+        "receipts": 1,
+        "state": {"internal_marker":1,"misses":0,"round_epoch":1,"shield_remaining":1,"terminal":false},
+        "state_version": 1
+      },
+      "id": "failed_diagnostic_is_atomic_and_preserves_queue",
+      "operations": [
+        {"command_id":"shield.schedule","event_id":"schedule-wrong-round","expected_state_version":0,"input":{"due_at_ms":1000,"event_id":"deadline-wrong-round","marker":1,"round":2},"now_ms":0,"session_id":"diagnostic-atomic"},
+        {"command_id":"shield.submit","event_id":"command-after-due","expected_state_version":1,"input":{"position":3,"round":1},"now_ms":1000,"session_id":"diagnostic-atomic"}
+      ],
+      "program": "application/deadline-shield.click.json"
+    },
+    {
+      "expected": {
+        "events": [
+          "generic.incremented"
+        ],
+        "state": {
+          "bits": 0,
+          "items": [],
+          "terminal": false,
+          "value": 2
+        },
+        "state_version": 1
+      },
+      "id": "generic_increment",
+      "operations": [
+        {
+          "event_id": "e1",
+          "expected_state_version": 0,
+          "input": {
+            "amount": 2
+          },
+          "session_id": "g1",
+          "command_id": "generic.increment"
+        }
+      ],
+      "program": "application/generic-counter.click.json"
+    },
+    {
+      "expected": {
+        "error": "CL_VALUE_OUT_OF_RANGE",
+        "events": [
+          "generic.incremented"
+        ],
+        "state": {
+          "bits": 0,
+          "items": [],
+          "terminal": false,
+          "value": 9
+        },
+        "state_version": 1
+      },
+      "id": "generic_checked_overflow",
+      "operations": [
+        {
+          "command_id": "generic.increment",
+          "event_id": "g2a",
+          "expected_state_version": 0,
+          "input": {
+            "amount": 9
+          },
+          "session_id": "g2"
+        },
+        {
+          "command_id": "generic.increment",
+          "event_id": "g2b",
+          "expected_state_version": 1,
+          "input": {
+            "amount": 1
+          },
+          "session_id": "g2"
+        }
+      ],
+      "program": "application/generic-counter.click.json"
+    },
+    {
+      "expected": {
+        "events": [
+          "generic.appended"
+        ],
+        "projection": {
+          "any_one": true,
+          "contains_one": true,
+          "item_count": 1,
+          "value": 0
+        },
+        "state": {
+          "bits": 0,
+          "items": [
+            {
+              "value": 1
+            }
+          ],
+          "terminal": false,
+          "value": 0
+        },
+        "state_version": 1
+      },
+      "id": "generic_collection_and_field_ops",
+      "operations": [
+        {
+          "event_id": "e1",
+          "expected_state_version": 0,
+          "input": {
+            "item": {
+              "value": 1
+            }
+          },
+          "session_id": "g3",
+          "command_id": "generic.append"
+        }
+      ],
+      "program": "application/generic-counter.click.json"
+    },
+    {
+      "expected": {
+        "projection": {
+          "bit_one": true,
+          "bit_one_as_count": 1
+        },
+        "state": {
+          "bits": 2,
+          "items": [],
+          "terminal": false,
+          "value": 0
+        },
+        "state_version": 1
+      },
+      "id": "generic_bit_operations",
+      "operations": [
+        {
+          "event_id": "b1",
+          "expected_state_version": 0,
+          "input": {
+            "bit": 1
+          },
+          "session_id": "g-bit",
+          "command_id": "generic.set_bit"
+        }
+      ],
+      "program": "application/generic-counter.click.json"
+    },
+    {
+      "expected": {
+        "error": "BIT_INDEX_OUT_OF_RANGE",
+        "state": {
+          "bits": 0,
+          "items": [],
+          "terminal": false,
+          "value": 0
+        },
+        "state_version": 0
+      },
+      "id": "generic_bit_index_out_of_range",
+      "operations": [
+        {
+          "event_id": "b64",
+          "expected_state_version": 0,
+          "input": {
+            "bit": 64
+          },
+          "session_id": "g-bit-64",
+          "command_id": "generic.set_bit"
+        }
+      ],
+      "program": "application/generic-counter.click.json"
+    },
+    {
+      "expected": {
+        "deadlines": [],
+        "state": {
+          "bits": 0,
+          "items": [],
+          "terminal": false,
+          "value": 0
+        },
+        "state_version": 2
+      },
+      "id": "generic_schedule_then_cancel",
+      "operations": [
+        {
+          "event_id": "s1",
+          "expected_state_version": 0,
+          "input": {
+            "due_at_ms": 1000,
+            "event_id": "timeout-1"
+          },
+          "now_ms": 0,
+          "session_id": "g4",
+          "command_id": "generic.schedule"
+        },
+        {
+          "event_id": "c1",
+          "expected_state_version": 1,
+          "input": {},
+          "now_ms": 10,
+          "session_id": "g4",
+          "command_id": "generic.cancel"
+        }
+      ],
+      "program": "application/generic-counter.click.json"
+    },
+    {
+      "expected": {
+        "error": "TERMINAL_IMMUTABLE",
+        "events": [
+          "generic.timed_out"
+        ],
+        "state": {
+          "bits": 0,
+          "items": [],
+          "terminal": true,
+          "value": 0
+        },
+        "state_version": 2
+      },
+      "id": "generic_due_deadline_executes_before_command",
+      "operations": [
+        {
+          "event_id": "s1",
+          "expected_state_version": 0,
+          "input": {
+            "due_at_ms": 1000,
+            "event_id": "timeout-1"
+          },
+          "now_ms": 0,
+          "session_id": "g5",
+          "command_id": "generic.schedule"
+        },
+        {
+          "event_id": "e1",
+          "expected_state_version": 1,
+          "input": {
+            "amount": 1
+          },
+          "now_ms": 1000,
+          "session_id": "g5",
+          "command_id": "generic.increment"
+        }
+      ],
+      "program": "application/generic-counter.click.json"
+    },
+    {
+      "expected": {
+        "deadlines": [
+          "generic.timeout"
+        ],
+        "error": "TERMINAL_IMMUTABLE",
+        "events": [],
+        "state": {
+          "bits": 0,
+          "items": [],
+          "terminal": true,
+          "value": 0
+        },
+        "state_version": 2
+      },
+      "id": "failed_due_preserves_deadline",
+      "operations": [
+        {
+          "event_id": "s1",
+          "expected_state_version": 0,
+          "input": {
+            "due_at_ms": 1000,
+            "event_id": "timeout-1"
+          },
+          "now_ms": 0,
+          "session_id": "g6",
+          "command_id": "generic.schedule"
+        },
+        {
+          "event_id": "f1",
+          "expected_state_version": 1,
+          "input": {},
+          "now_ms": 10,
+          "session_id": "g6",
+          "command_id": "generic.finish"
+        },
+        {
+          "event_id": "e1",
+          "expected_state_version": 2,
+          "input": {
+            "amount": 1
+          },
+          "now_ms": 1000,
+          "session_id": "g6",
+          "command_id": "generic.increment"
+        }
+      ],
+      "program": "application/generic-counter.click.json"
+    },
+    {
+      "expected": {
+        "events": [
+          "shield.consumed"
+        ],
+        "projection": {
+          "misses": 0,
+          "round_epoch": 2,
+          "shield_remaining": 0
+        },
+        "state": {
+          "misses": 0,
+          "round_epoch": 2,
+          "shield_remaining": 0,
+          "terminal": false
+        },
+        "state_version": 1,
+        "receipt_events": [
+          "shield.consumed"
+        ]
+      },
+      "id": "first_deadline_consumes_shield",
+      "operations": [
+        {
+          "event_id": "d1",
+          "expected_state_version": 0,
+          "input": {
+            "due_at_ms": 1000,
+            "round": 1,
+            "marker": 1
+          },
+          "session_id": "s1",
+          "harness_internal_deadline_id": "round.deadline"
+        }
+      ],
+      "program": "application/deadline-shield.click.json"
+    },
+    {
+      "expected": {
+        "events": [
+          "shield.consumed",
+          "shield.miss_applied"
+        ],
+        "state": {
+          "misses": 1,
+          "round_epoch": 3,
+          "shield_remaining": 0,
+          "terminal": false
+        },
+        "state_version": 2
+      },
+      "id": "second_deadline_applies_miss",
+      "operations": [
+        {
+          "event_id": "d1",
+          "expected_state_version": 0,
+          "input": {
+            "due_at_ms": 1000,
+            "round": 1,
+            "marker": 1
+          },
+          "session_id": "s2",
+          "harness_internal_deadline_id": "round.deadline"
+        },
+        {
+          "event_id": "d2",
+          "expected_state_version": 1,
+          "input": {
+            "due_at_ms": 2000,
+            "round": 2,
+            "marker": 1
+          },
+          "session_id": "s2",
+          "harness_internal_deadline_id": "round.deadline"
+        }
+      ],
+      "program": "application/deadline-shield.click.json"
+    },
+    {
+      "expected": {
+        "events": [
+          "shield.consumed"
+        ],
+        "receipts": 1,
+        "state": {
+          "misses": 0,
+          "round_epoch": 2,
+          "shield_remaining": 0,
+          "terminal": false
+        },
+        "state_version": 1
+      },
+      "id": "deadline_retry_replays",
+      "operations": [
+        {
+          "event_id": "d1",
+          "expected_state_version": 0,
+          "input": {
+            "due_at_ms": 1000,
+            "round": 1,
+            "marker": 1
+          },
+          "session_id": "s3",
+          "harness_internal_deadline_id": "round.deadline"
+        },
+        {
+          "event_id": "d1",
+          "expected_state_version": 0,
+          "input": {
+            "due_at_ms": 1000,
+            "round": 1,
+            "marker": 1
+          },
+          "session_id": "s3",
+          "harness_internal_deadline_id": "round.deadline"
+        }
+      ],
+      "program": "application/deadline-shield.click.json"
+    },
+    {
+      "expected": {
+        "error": "IDEMPOTENCY_CONFLICT",
+        "state": {
+          "misses": 0,
+          "round_epoch": 2,
+          "shield_remaining": 0,
+          "terminal": false
+        },
+        "state_version": 1
+      },
+      "id": "duplicate_event_payload_conflict",
+      "operations": [
+        {
+          "event_id": "d1",
+          "expected_state_version": 0,
+          "input": {
+            "due_at_ms": 1000,
+            "round": 1,
+            "marker": 1
+          },
+          "session_id": "s4",
+          "harness_internal_deadline_id": "round.deadline"
+        },
+        {
+          "event_id": "d1",
+          "expected_state_version": 1,
+          "input": {
+            "due_at_ms": 1001,
+            "round": 1,
+            "marker": 1
+          },
+          "session_id": "s4",
+          "harness_internal_deadline_id": "round.deadline"
+        }
+      ],
+      "program": "application/deadline-shield.click.json"
+    },
+    {
+      "expected": {
+        "events": [
+          "shield.consumed"
+        ],
+        "outcomes": [
+          "UNKNOWN",
+          "REPLAY"
+        ],
+        "state": {
+          "misses": 0,
+          "round_epoch": 2,
+          "shield_remaining": 0,
+          "terminal": false
+        },
+        "state_version": 1,
+        "unknown_resolved": true
+      },
+      "id": "lost_response_after_commit",
+      "operations": [
+        {
+          "drop_response_after_commit": true,
+          "event_id": "d1",
+          "expected_state_version": 0,
+          "input": {
+            "due_at_ms": 1000,
+            "round": 1,
+            "marker": 1
+          },
+          "session_id": "s5",
+          "harness_internal_deadline_id": "round.deadline"
+        },
+        {
+          "event_id": "d1",
+          "expected_state_version": 0,
+          "input": {
+            "due_at_ms": 1000,
+            "round": 1,
+            "marker": 1
+          },
+          "session_id": "s5",
+          "harness_internal_deadline_id": "round.deadline"
+        }
+      ],
+      "program": "application/deadline-shield.click.json"
+    },
+    {
+      "expected": {
+        "error": "STALE_STATE",
+        "state": {
+          "misses": 0,
+          "round_epoch": 1,
+          "shield_remaining": 1,
+          "terminal": false
+        },
+        "state_version": 0
+      },
+      "id": "stale_state_rejected",
+      "operations": [
+        {
+          "event_id": "d1",
+          "expected_state_version": 9,
+          "input": {
+            "due_at_ms": 1000,
+            "round": 1,
+            "marker": 1
+          },
+          "session_id": "s6",
+          "harness_internal_deadline_id": "round.deadline"
+        }
+      ],
+      "program": "application/deadline-shield.click.json"
+    },
+    {
+      "expected": {
+        "sessions": {
+          "a": {
+            "misses": 0,
+            "round_epoch": 2,
+            "shield_remaining": 0,
+            "terminal": false
+          },
+          "b": {
+            "misses": 0,
+            "round_epoch": 1,
+            "shield_remaining": 1,
+            "terminal": false
+          }
+        }
+      },
+      "id": "session_isolation",
+      "operations": [
+        {
+          "event_id": "same",
+          "expected_state_version": 0,
+          "input": {
+            "due_at_ms": 1000,
+            "round": 1,
+            "marker": 1
+          },
+          "session_id": "a",
+          "harness_internal_deadline_id": "round.deadline"
+        }
+      ],
+      "program": "application/deadline-shield.click.json",
+      "sessions": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "expected": {
+        "error": "TERMINAL_IMMUTABLE",
+        "state": {
+          "misses": 0,
+          "round_epoch": 1,
+          "shield_remaining": 1,
+          "terminal": true
+        },
+        "state_version": 0
+      },
+      "id": "terminal_immutable",
+      "initial": {
+        "internal_marker": 1,
+        "misses": 0,
+        "round_epoch": 1,
+        "shield_remaining": 1,
+        "terminal": true
+      },
+      "operations": [
+        {
+          "event_id": "d1",
+          "expected_state_version": 0,
+          "input": {
+            "due_at_ms": 1000,
+            "round": 1,
+            "marker": 1
+          },
+          "session_id": "s7",
+          "harness_internal_deadline_id": "round.deadline"
+        }
+      ],
+      "program": "application/deadline-shield.click.json"
+    },
+    {
+      "expected": {
+        "events": [
+          "shield.consumed"
+        ],
+        "receipts": 2,
+        "state": {
+          "misses": 0,
+          "round_epoch": 2,
+          "shield_remaining": 0,
+          "terminal": true
+        },
+        "state_version": 2
+      },
+      "id": "terminal_retry_prior_receipt",
+      "operations": [
+        {
+          "event_id": "d1",
+          "expected_state_version": 0,
+          "input": {
+            "due_at_ms": 1000,
+            "round": 1,
+            "marker": 1
+          },
+          "session_id": "s8",
+          "harness_internal_deadline_id": "round.deadline"
+        },
+        {
+          "event_id": "f1",
+          "expected_state_version": 1,
+          "input": {},
+          "session_id": "s8",
+          "command_id": "shield.finish"
+        },
+        {
+          "event_id": "d1",
+          "expected_state_version": 0,
+          "input": {
+            "due_at_ms": 1000,
+            "round": 1,
+            "marker": 1
+          },
+          "session_id": "s8",
+          "harness_internal_deadline_id": "round.deadline"
+        }
+      ],
+      "program": "application/deadline-shield.click.json"
+    },
+    {
+      "expected": {
+        "error": "TERMINAL_IMMUTABLE",
+        "events": [
+          "shield.consumed"
+        ],
+        "state": {
+          "misses": 0,
+          "round_epoch": 2,
+          "shield_remaining": 0,
+          "terminal": true
+        },
+        "state_version": 2
+      },
+      "id": "terminal_new_event_rejected",
+      "operations": [
+        {
+          "event_id": "d1",
+          "expected_state_version": 0,
+          "input": {
+            "due_at_ms": 1000,
+            "round": 1,
+            "marker": 1
+          },
+          "session_id": "s9",
+          "harness_internal_deadline_id": "round.deadline"
+        },
+        {
+          "event_id": "f1",
+          "expected_state_version": 1,
+          "input": {},
+          "session_id": "s9",
+          "command_id": "shield.finish"
+        },
+        {
+          "event_id": "d2",
+          "expected_state_version": 2,
+          "input": {
+            "due_at_ms": 2000,
+            "round": 2,
+            "marker": 1
+          },
+          "session_id": "s9",
+          "harness_internal_deadline_id": "round.deadline"
+        }
+      ],
+      "program": "application/deadline-shield.click.json"
+    },
+    {
+      "expected": {
+        "error": "STALE_STATE",
+        "events": [
+          "shield.consumed"
+        ],
+        "state": {
+          "misses": 0,
+          "round_epoch": 2,
+          "shield_remaining": 0,
+          "terminal": false
+        },
+        "state_version": 2
+      },
+      "id": "deadline_wins_exact_tie",
+      "operations": [
+        {
+          "event_id": "schedule-1",
+          "expected_state_version": 0,
+          "input": {
+            "due_at_ms": 1000,
+            "event_id": "deadline-1000",
+            "round": 1,
+            "marker": 1
+          },
+          "now_ms": 0,
+          "session_id": "s10",
+          "command_id": "shield.schedule"
+        },
+        {
+          "event_id": "command-1000",
+          "expected_state_version": 1,
+          "input": {
+            "position": 3,
+            "round": 1
+          },
+          "now_ms": 1000,
+          "session_id": "s10",
+          "command_id": "shield.submit"
+        }
+      ],
+      "program": "application/deadline-shield.click.json"
+    },
+    {
+      "expected": {
+        "error": "CL_TYPE_MISMATCH",
+        "state": {
+          "misses": 0,
+          "round_epoch": 1,
+          "shield_remaining": 1,
+          "terminal": false
+        },
+        "state_version": 0
+      },
+      "id": "command_input_wrong_type",
+      "operations": [
+        {
+          "event_id": "c1",
+          "expected_state_version": 0,
+          "input": {
+            "position": "3",
+            "round": 1
+          },
+          "session_id": "s11",
+          "command_id": "shield.submit"
+        }
+      ],
+      "program": "application/deadline-shield.click.json"
+    },
+    {
+      "expected": {
+        "error": "CL_VALUE_OUT_OF_RANGE",
+        "state": {
+          "misses": 0,
+          "round_epoch": 1,
+          "shield_remaining": 1,
+          "terminal": false
+        },
+        "state_version": 0
+      },
+      "id": "command_input_out_of_range",
+      "operations": [
+        {
+          "event_id": "c1",
+          "expected_state_version": 0,
+          "input": {
+            "position": 13,
+            "round": 1
+          },
+          "session_id": "s12",
+          "command_id": "shield.submit"
+        }
+      ],
+      "program": "application/deadline-shield.click.json"
+    },
+    {
+      "expected": {
+        "deadlines": [
+          "round.deadline"
+        ],
+        "events": [
+          "shield.submitted"
+        ],
+        "receipts": 3,
+        "state": {
+          "misses": 0,
+          "round_epoch": 2,
+          "shield_remaining": 1,
+          "terminal": false
+        },
+        "state_version": 3
+      },
+      "id": "timely_submit_cancels_deadline_without_miss",
+      "operations": [
+        {
+          "event_id": "schedule-1",
+          "expected_state_version": 0,
+          "input": {
+            "due_at_ms": 1000,
+            "event_id": "deadline-1000",
+            "round": 1,
+            "marker": 1
+          },
+          "now_ms": 0,
+          "session_id": "s13",
+          "command_id": "shield.schedule"
+        },
+        {
+          "event_id": "submit-1",
+          "expected_state_version": 1,
+          "input": {
+            "position": 3,
+            "round": 1
+          },
+          "now_ms": 500,
+          "session_id": "s13",
+          "command_id": "shield.submit"
+        },
+        {
+          "event_id": "submit-1",
+          "expected_state_version": 1,
+          "input": {
+            "position": 3,
+            "round": 1
+          },
+          "now_ms": 600,
+          "session_id": "s13",
+          "command_id": "shield.submit"
+        },
+        {
+          "event_id": "schedule-2",
+          "expected_state_version": 2,
+          "input": {
+            "due_at_ms": 2000,
+            "event_id": "deadline-2000",
+            "round": 2,
+            "marker": 1
+          },
+          "now_ms": 1001,
+          "session_id": "s13",
+          "command_id": "shield.schedule"
+        }
+      ],
+      "program": "application/deadline-shield.click.json"
+    },
+    {
+      "expected": {
+        "error": "CL_WIRE_INVALID",
+        "state": {
+          "internal_marker": 1,
+          "misses": 0,
+          "round_epoch": 1,
+          "shield_remaining": 1,
+          "terminal": false
+        },
+        "state_version": 0
+      },
+      "id": "client_cannot_invoke_deadline",
+      "operations": [
+        {
+          "event_id": "attack-1",
+          "expected_state_version": 0,
+          "input": {
+            "position": 3,
+            "round": 1
+          },
+          "internal_deadline_id": "round.deadline",
+          "session_id": "s14",
+          "command_id": "shield.submit"
+        }
+      ],
+      "program": "application/deadline-shield.click.json"
+    },
+    {
+      "expected": {
+        "error": "CL_WIRE_INVALID",
+        "state": {
+          "internal_marker": 1,
+          "misses": 0,
+          "round_epoch": 1,
+          "shield_remaining": 1,
+          "terminal": false
+        },
+        "state_version": 0
+      },
+      "id": "client_cannot_select_transaction",
+      "operations": [
+        {
+          "event_id": "attack-2",
+          "expected_state_version": 0,
+          "input": {
+            "position": 3,
+            "round": 1
+          },
+          "session_id": "s15",
+          "transaction": "shield.submit"
+        }
+      ],
+      "program": "application/deadline-shield.click.json"
+    },
+    {
+      "expected": {
+        "error": "CL_WIRE_INVALID",
+        "state": {
+          "internal_marker": 1,
+          "misses": 0,
+          "round_epoch": 1,
+          "shield_remaining": 1,
+          "terminal": false
+        },
+        "state_version": 0
+      },
+      "id": "forged_deadline_authority_rejected",
+      "operations": [
+        {
+          "authority": "INTERNAL_DEADLINE_QUEUE",
+          "command_id": "shield.submit",
+          "event_id": "attack-3",
+          "expected_state_version": 0,
+          "input": {
+            "position": 3,
+            "round": 1
+          },
+          "session_id": "s16"
+        }
+      ],
+      "program": "application/deadline-shield.click.json"
+    },
+    {
+      "expected": {
+        "error": "CL_WIRE_INVALID",
+        "state": {
+          "internal_marker": 1,
+          "misses": 0,
+          "round_epoch": 1,
+          "shield_remaining": 1,
+          "terminal": false
+        },
+        "state_version": 0
+      },
+      "id": "public_command_cannot_consume_deadline",
+      "operations": [
+        {
+          "command_id": "shield.submit",
+          "consume_deadline_id": "round.deadline",
+          "event_id": "attack-4",
+          "expected_state_version": 0,
+          "input": {
+            "position": 3,
+            "round": 1
+          },
+          "session_id": "s17"
+        }
+      ],
+      "program": "application/deadline-shield.click.json"
+    },
+    {
+      "expected": {
+        "events": [
+          "generic.internal"
+        ],
+        "receipt_events": [],
+        "receipts": 1,
+        "state": {
+          "bits": 0,
+          "items": [],
+          "terminal": false,
+          "value": 0
+        },
+        "state_version": 1
+      },
+      "id": "internal_event_persists_without_receipt_leak",
+      "operations": [
+        {
+          "command_id": "generic.internal_event",
+          "event_id": "g-internal-1",
+          "expected_state_version": 0,
+          "input": {
+            "amount": 1
+          },
+          "session_id": "g-internal"
+        }
+      ],
+      "program": "application/generic-counter.click.json"
+    }
+  ],
+  "domain": "clickstack.language-oracle",
+  "schema_version": 1
+}

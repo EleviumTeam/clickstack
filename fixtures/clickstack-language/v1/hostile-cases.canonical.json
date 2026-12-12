@@ -1,0 +1,202 @@
+{
+  "cases": [
+    {
+      "code": "CL_WIRE_INVALID",
+      "id": "invalid_json",
+      "source": "{"
+    },
+    {
+      "code": "CL_UNKNOWN_SCHEMA",
+      "id": "unknown_schema",
+      "patch": {
+        "schema_version": 2
+      }
+    },
+    {
+      "code": "CL_UNKNOWN_KIND",
+      "id": "unknown_type_kind",
+      "patch": {
+        "types.0.kind": "float"
+      }
+    },
+    {
+      "code": "CL_UNKNOWN_KIND",
+      "id": "unknown_expression_kind",
+      "patch": {
+        "projections.0.fields.misses.kind": "eval"
+      }
+    },
+    {
+      "code": "CL_UNKNOWN_KIND",
+      "id": "unknown_update_kind",
+      "patch": {
+        "transactions.0.steps.1.kind": "shield_magic"
+      }
+    },
+    {
+      "code": "CL_DUPLICATE_ID",
+      "id": "duplicate_type",
+      "mutation": "duplicate_first_type"
+    },
+    {
+      "code": "CL_DUPLICATE_ID",
+      "id": "duplicate_transaction",
+      "mutation": "duplicate_first_transaction"
+    },
+    {
+      "code": "CL_UNKNOWN_REFERENCE",
+      "id": "unknown_state_type",
+      "patch": {
+        "state.type": "Missing"
+      }
+    },
+    {
+      "code": "CL_UNKNOWN_REFERENCE",
+      "id": "unknown_input_type",
+      "patch": {
+        "commands.0.input": "Missing",
+        "transactions.0.input": "Missing"
+      }
+    },
+    {
+      "code": "CL_UNKNOWN_REFERENCE",
+      "id": "unknown_transaction",
+      "patch": {
+        "commands.0.transaction": "Missing"
+      }
+    },
+    {
+      "code": "CL_TYPE_MISMATCH",
+      "id": "non_bool_require",
+      "patch": {
+        "transactions.0.steps.0.condition": {
+          "kind": "ref",
+          "path": "state.misses"
+        }
+      }
+    },
+    {
+      "code": "CL_TYPE_MISMATCH",
+      "id": "bad_set_type",
+      "patch": {
+        "transactions.0.steps.1.value": {
+          "kind": "const",
+          "type": "Bool",
+          "value": false
+        }
+      }
+    },
+    {
+      "code": "CL_UNKNOWN_REFERENCE",
+      "id": "bad_projection_type_path",
+      "patch": {
+        "projections.0.fields.misses": {
+          "kind": "ref",
+          "path": "state.missing"
+        }
+      }
+    },
+    {
+      "code": "CL_EFFECT_VIOLATION",
+      "id": "undeclared_write",
+      "mutation": "remove_state_write_effect"
+    },
+    {
+      "code": "CL_EFFECT_VIOLATION",
+      "id": "projection_secret",
+      "patch": {
+        "privacy.fields": {
+          "state.internal_marker": "PRIVATE",
+          "state.misses": "PRIVATE",
+          "state.round_epoch": "PUBLIC",
+          "state.shield_remaining": "PUBLIC",
+          "state.terminal": "PUBLIC"
+        }
+      }
+    },
+    {
+      "code": "CL_EFFECT_VIOLATION",
+      "id": "emit_without_effect",
+      "mutation": "remove_event_emit_effect"
+    },
+    {
+      "code": "CL_RESOURCE_LIMIT",
+      "id": "too_many_steps",
+      "mutation": "steps_65"
+    },
+    {
+      "code": "CL_RESOURCE_LIMIT",
+      "id": "too_deep_expression",
+      "mutation": "expression_depth_33"
+    },
+    {
+      "code": "CL_RESOURCE_LIMIT",
+      "id": "too_many_fields",
+      "mutation": "record_fields_65"
+    },
+    {"code":"CL_RESOURCE_LIMIT","id":"too_many_projection_fields","mutation":"projection_fields_65"},
+    {"code":"CL_RESOURCE_LIMIT","id":"zero_state_byte_limit","patch":{"limits.max_state_bytes":0}},
+    {"code":"CL_RESOURCE_LIMIT","id":"zero_event_limit","patch":{"limits.max_events":0}},
+    {
+      "code": "CL_RESOURCE_LIMIT",
+      "id": "unbounded_collection",
+      "mutation": "unbounded_list"
+    },
+    {
+      "code": "CL_CAPABILITY_GAP",
+      "id": "random_expression",
+      "patch": {
+        "projections.0.fields.random": {
+          "kind": "random"
+        }
+      }
+    },
+    {
+      "code": "CL_CAPABILITY_GAP",
+      "id": "network_effect",
+      "mutation": "add_network_effect"
+    },
+    {
+      "code": "CL_CAPABILITY_GAP",
+      "id": "dynamic_host_call",
+      "mutation": "add_host_call"
+    },
+    {
+      "code": "CL_WIRE_INVALID",
+      "id": "unknown_top_level",
+      "patch": {
+        "magic": true
+      }
+    },
+    {"code":"CL_WIRE_INVALID","id":"unknown_type_field","patch":{"types.0.magic":true}},
+    {"code":"CL_WIRE_INVALID","id":"unknown_command_field","patch":{"commands.0.magic":true}},
+    {"code":"CL_WIRE_INVALID","id":"unknown_event_field","patch":{"events.0.magic":true}},
+    {"code":"CL_UNKNOWN_KIND","id":"unknown_event_visibility","patch":{"events.0.visibility":"SHARED"}},
+    {"code":"CL_WIRE_INVALID","id":"unknown_step_field","patch":{"transactions.0.steps.0.magic":true}},
+    {"code":"CL_WIRE_INVALID","id":"unknown_projection_field","patch":{"projections.0.magic":true}},
+    {"code":"CL_WIRE_INVALID","id":"missing_expression_operand","patch":{"projections.0.fields.misses":{"kind":"ref"}}},
+    {"code":"CL_EFFECT_VIOLATION","id":"public_event_private_taint","patch":{"transactions.0.steps.4.payload.remaining.path":"state.internal_marker"}},
+    {"code":"CL_EFFECT_VIOLATION","id":"deadline_payload_private_taint","patch":{"transactions.0.steps.4.payload.remaining.path":"input.marker","transactions.2.steps.0.input.marker.path":"state.internal_marker"}},
+    {"code":"CL_EFFECT_VIOLATION","id":"mixed_command_deadline_scheduler_private_taint","patch":{"transactions.0.effects":["STATE_READ","STATE_WRITE","EVENT_EMIT","DEADLINE_SCHEDULE"],"transactions.0.steps.4.payload.remaining.path":"input.marker","transactions.0.steps.6":{"deadline_id":"round.deadline","due_at_ms":{"kind":"ref","path":"input.due_at_ms"},"event_id":{"kind":"const","type":"EventId","value":"nested-deadline"},"input":{"due_at_ms":{"kind":"ref","path":"input.due_at_ms"},"marker":{"kind":"ref","path":"state.internal_marker"},"round":{"kind":"ref","path":"input.round"}},"kind":"schedule_deadline","transaction":"shield.deadline"}}},
+    {"code":"CL_EFFECT_VIOLATION","id":"public_state_private_taint","patch":{"transactions.0.steps.1.value":{"kind":"ref","path":"state.internal_marker"}}},
+    {"code":"CL_TYPE_MISMATCH","id":"schedule_targets_command_transaction","patch":{"transactions.2.steps.0.transaction":"shield.submit"}},
+    {"code":"CL_RESOURCE_LIMIT","id":"initial_state_exceeds_byte_limit","patch":{"limits.max_state_bytes":10}},
+    {"code":"CL_TYPE_MISMATCH","id":"source_diagnostic_details_null","patch":{"transactions.0.steps.0.details":null}},
+    {"code":"CL_TYPE_MISMATCH","id":"source_diagnostic_details_false","patch":{"transactions.0.steps.0.details":false}},
+    {"code":"CL_TYPE_MISMATCH","id":"source_diagnostic_details_zero","patch":{"transactions.0.steps.0.details":0}},
+    {"code":"CL_TYPE_MISMATCH","id":"source_diagnostic_details_empty_string","patch":{"transactions.0.steps.0.details":""}},
+    {"code":"CL_TYPE_MISMATCH","id":"kernel_diagnostic_details_null","patch":{"transactions.0.steps.0.code":"TERMINAL_IMMUTABLE","transactions.0.steps.0.details":null}},
+    {"code":"CL_DUPLICATE_ID","id":"source_diagnostic_cannot_override_kernel","mutation":"diagnostic_kernel_override"},
+    {"code":"CL_UNKNOWN_REFERENCE","id":"require_unknown_source_diagnostic","mutation":"unknown_require_code"},
+    {"code":"CL_TYPE_MISMATCH","id":"diagnostic_details_wrong_type","mutation":"wrong_diagnostic_details_type"},
+    {"code":"CL_EFFECT_VIOLATION","id":"deadline_diagnostic_private_taint","mutation":"private_diagnostic_deadline_input"},
+    {
+      "code": "CL_WIRE_INVALID",
+      "id": "missing_transactions",
+      "mutation": "delete_transactions"
+    }
+  ],
+  "domain": "clickstack.language-hostile",
+  "program": "application/deadline-shield.click.json",
+  "schema_version": 1
+}

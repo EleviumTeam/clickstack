@@ -1,0 +1,1 @@
+{"body":{"projections":[{"fields":{"epoch":{"kind":"ref","path":"state.epoch"},"finished":{"kind":"ref","path":"state.finished"},"table_closed":{"kind":"ref","path":"state.table_closed"},"value":{"kind":"ref","path":"state.value"}},"id":"counter.public","visibility":"PUBLIC"}]},"domain":"clickstack.source-module","imports":["state","types"],"name":"view","schema_version":1}

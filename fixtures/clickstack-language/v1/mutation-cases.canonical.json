@@ -1,0 +1,142 @@
+{
+  "cases": [
+    {
+      "expect": "BEHAVIOR_CHANGED",
+      "id": "shield_initial_zero",
+      "patch": {
+        "state.initial.shield_remaining": 0
+      }
+    },
+    {
+      "expect": "REJECTED",
+      "id": "shield_initial_two_rejected",
+      "patch": {
+        "state.initial.shield_remaining": 2
+      }
+    },
+    {
+      "expect": "BEHAVIOR_CHANGED",
+      "id": "first_miss_increments",
+      "patch": {
+        "transactions.0.steps.2.by.else.value": 1
+      }
+    },
+    {
+      "expect": "BEHAVIOR_CHANGED",
+      "id": "second_miss_skipped",
+      "patch": {
+        "transactions.0.steps.2.by.then.value": 0
+      }
+    },
+    {
+      "expect": "BEHAVIOR_CHANGED",
+      "id": "shield_not_consumed",
+      "patch": {
+        "transactions.0.steps.1.value.then.value": 1
+      }
+    },
+    {
+      "expect": "BEHAVIOR_CHANGED",
+      "id": "terminal_finish_disabled",
+      "patch": {"transactions.3.steps.0.value.value": false}
+    },
+    {
+      "expect": "BEHAVIOR_CHANGED",
+      "id": "projection_hides_shield",
+      "mutation": "remove_shield_projection"
+    },
+    {
+      "expect": "BEHAVIOR_CHANGED",
+      "id": "projection_wrong_field",
+      "patch": {
+        "projections.0.fields.shield_remaining.path": "state.terminal"
+      }
+    },
+    {
+      "expect": "REJECTED",
+      "id": "wrong_consumed_event",
+      "patch": {
+        "transactions.0.steps.4.event_type": "shield.miss_applied"
+      }
+    },
+    {
+      "expect": "REJECTED",
+      "id": "wrong_miss_event",
+      "patch": {
+        "transactions.0.steps.5.event_type": "shield.consumed"
+      }
+    },
+    {
+      "expect": "REJECTED",
+      "id": "remove_state_read_effect",
+      "mutation": "remove_state_read_effect"
+    },
+    {
+      "expect": "REJECTED",
+      "id": "remove_state_write_effect",
+      "mutation": "remove_state_write_effect"
+    },
+    {
+      "expect": "REJECTED",
+      "id": "overflow_bound",
+      "patch": {
+        "types.2.max": 0
+      }
+    },
+    {
+      "expect": "REJECTED",
+      "id": "missing_deadline_transaction",
+      "mutation": "remove_deadline_transaction"
+    },
+    {
+      "expect": "REJECTED",
+      "id": "unknown_ref",
+      "patch": {
+        "transactions.0.steps.1.target": "state.nope"
+      }
+    },
+    {
+      "expect": "REJECTED",
+      "id": "wrong_schema",
+      "patch": {
+        "schema_version": 9
+      }
+    },
+    {
+      "expect": "REJECTED",
+      "id": "feature_opcode",
+      "patch": {
+        "transactions.0.steps.1.kind": "consume_shield"
+      }
+    },
+    {
+      "expect": "REJECTED",
+      "id": "secret_projection",
+      "patch": {
+        "privacy.fields": {
+          "state.internal_marker": "PRIVATE",
+          "state.misses": "PRIVATE",
+          "state.round_epoch": "PUBLIC",
+          "state.shield_remaining": "PUBLIC",
+          "state.terminal": "PUBLIC"
+        }
+      }
+    },
+    {
+      "expect": "REJECTED",
+      "id": "unbounded_misses",
+      "patch": {
+        "types.2.kind": "u64"
+      }
+    },
+    {
+      "expect": "REJECTED",
+      "id": "duplicate_event_id",
+      "mutation": "duplicate_first_event"
+    },
+    {"expect":"BEHAVIOR_CHANGED","id":"public_event_becomes_internal","patch":{"events.0.visibility":"INTERNAL"}}
+  ],
+  "domain": "clickstack.language-mutations",
+  "program": "application/deadline-shield.click.json",
+  "schema_version": 1
+}

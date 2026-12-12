@@ -1,0 +1,1 @@
+{"body":{"diagnostics":[{"code":"PHASE_INVALID","default_detail":"phase","details_type":"Detail"}],"events":[]},"domain":"clickstack.source-module","imports":["types"],"name":"shared","schema_version":1}

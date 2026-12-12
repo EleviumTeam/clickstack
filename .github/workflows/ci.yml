@@ -1,0 +1,29 @@
+name: Quickstart and verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@c51defed3c66206641406608e98ae1bd1e8d327f
+        with:
+          node-version: '22'
+      - name: Install Rust
+        run: rustup toolchain install 1.100.1 --profile minimal --component rustfmt
+      - name: Build all local tools from public source
+        run: npm run setup
+      - name: Native library and trust-boundary tests
+        run: cargo test --locked -p click-core --features module-authoring-qualification --lib
+      - name: Opaque-stage compile-fail tests
+        run: cargo test --locked -p click-core --features module-authoring-qualification --doc
+      - name: Public CLI and Native/Wasm quickstart tests
+        run: npm test
+      - name: Reference example
+        run: npm run demo

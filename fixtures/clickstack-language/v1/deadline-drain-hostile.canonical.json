@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "expected": {"deadlines":["same.deadline"],"error":"CL_RESOURCE_LIMIT","events":[],"outcomes":["COMMITTED","CL_RESOURCE_LIMIT"],"receipts":2,"responses":1,"state":{"terminal":false},"state_version":2},
+      "id": "same_identity_self_reschedule_is_bounded",
+      "operations": [
+        {"command_id":"schedule.same","event_id":"schedule-same","expected_state_version":0,"input":{"due_at_ms":1000,"event_id":"same-0","remaining":0},"now_ms":0,"session_id":"same"},
+        {"command_id":"noop","event_id":"after-same","expected_state_version":2,"input":{},"now_ms":1000,"session_id":"same"}
+      ]
+    },
+    {
+      "expected": {"deadlines":[],"events":[],"outcomes":["COMMITTED","COMMITTED"],"receipts":5,"responses":2,"state":{"terminal":false},"state_version":5},
+      "id": "unique_identities_without_emit_finish",
+      "operations": [
+        {"command_id":"schedule.chain","event_id":"schedule-chain-short","expected_state_version":0,"input":{"due_at_ms":1000,"event_id":"chain-2","remaining":2},"now_ms":0,"session_id":"unique-short"},
+        {"command_id":"noop","event_id":"after-chain-short","expected_state_version":4,"input":{},"now_ms":1000,"session_id":"unique-short"}
+      ]
+    },
+    {
+      "expected": {"deadlines":[],"events":[],"outcomes":["COMMITTED","COMMITTED"],"receipts":66,"responses":2,"state":{"terminal":false},"state_version":66},
+      "id": "finite_drain_succeeds_at_attempt_64",
+      "operations": [
+        {"command_id":"schedule.chain","event_id":"schedule-chain-63","expected_state_version":0,"input":{"due_at_ms":1000,"event_id":"chain-63","remaining":63},"now_ms":0,"session_id":"boundary"},
+        {"command_id":"noop","event_id":"after-boundary","expected_state_version":65,"input":{},"now_ms":1000,"session_id":"boundary"}
+      ]
+    },
+    {
+      "expected": {"deadlines":["chain.deadline"],"error":"CL_RESOURCE_LIMIT","events":[],"outcomes":["COMMITTED","CL_RESOURCE_LIMIT"],"receipts":65,"responses":1,"state":{"terminal":false},"state_version":65},
+      "id": "due_after_attempt_64_returns_resource_limit",
+      "operations": [
+        {"command_id":"schedule.chain","event_id":"schedule-chain-64","expected_state_version":0,"input":{"due_at_ms":1000,"event_id":"chain-64","remaining":64},"now_ms":0,"session_id":"overflow"},
+        {"command_id":"noop","event_id":"after-overflow","expected_state_version":65,"input":{},"now_ms":1000,"session_id":"overflow"}
+      ]
+    }
+  ],
+  "domain": "clickstack.language-deadline-drain-hostile",
+  "schema_version": 1
+}

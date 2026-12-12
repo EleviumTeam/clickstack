@@ -16,8 +16,9 @@ It does not include an LLM or require an API key to run the example.
 
 Requirements: **macOS or Linux**, Git, Python 3, Node.js 22+, and Rust/rustup.
 Windows users can use a Linux environment through WSL. Native Windows support
-has not been validated. Setup installs the pinned Rust WebAssembly target and
-builds the tools from this repository; it needs network access for Rust packages.
+has not been validated. Setup installs the pinned Rust toolchain and WebAssembly
+target, then builds the tools from this repository. It needs network access for
+the Rust toolchain and packages.
 
 ```bash
 git clone https://github.com/EleviumTeam/clickstack.git

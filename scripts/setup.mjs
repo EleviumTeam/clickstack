@@ -7,7 +7,7 @@ try{
  if(process.platform==='win32')throw new Error('Use Linux through WSL; native Windows is not supported in this release');
  if(Number(process.versions.node.split('.')[0])<22)throw new Error('Node.js 22 or newer is required');
  const env={...process.env,CARGO_TARGET_DIR:path.join(root,'target'),CARGO_BUILD_JOBS:process.env.CARGO_BUILD_JOBS??'2'};
- command('rustup',['target','add','wasm32-unknown-unknown','--toolchain','1.100.1'],{env,inherit:true});
+ command('rustup',['toolchain','install','1.100.1','--profile','minimal','--component','rustfmt','--target','wasm32-unknown-unknown','--no-self-update'],{env,inherit:true});
  command('cargo',['build','--locked','--release','-p','click-core','--features','module-authoring-qualification','--bins'],{env,inherit:true});
  const wasmEnv={...env,CLICKSTACK_LANGUAGE_CONTRACT_TEST:'1',CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS:'-C link-arg=--initial-memory=1179648 -C link-arg=--max-memory=67108864'};
  delete wasmEnv.CARGO_ENCODED_RUSTFLAGS;delete wasmEnv.RUSTFLAGS;

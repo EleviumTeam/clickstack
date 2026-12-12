@@ -1,0 +1,22 @@
+{
+  "packet": "P03a-contract",
+  "verdict": "ACCEPT",
+  "reviewer": "module_contract_review",
+  "commit": "fd142e1860c0a70e117f67701f73a38c1f8c72b9",
+  "design": "3911ce21f46b7767325cb44e5886578dc2b868fb",
+  "code": "c0754e3a16b06072a2b30c49a1b7b747652466b9",
+  "findings": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "independent_checks": [
+    "bounded successor diff read",
+    "reference 1 positive / 27 negative PASS",
+    "exact manifest byte boundary PASS",
+    "registry 27 pins PASS",
+    "Node source tests 2/2 PASS",
+    "diff check PASS; clean worktree"
+  ],
+  "opened_scope": "P03a checked immutable source data only"
+}

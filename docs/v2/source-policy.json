@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "code_baseline": "559cdeeec864c9810994baa35830d7f68a37f502",
+  "sources": [
+    {"id":"architecture","base":"design","path":"docs/v2/ARCHITECTURE.md","role":"normative","precedence":10},
+    {"id":"backlog","base":"design","path":"docs/v2/BACKLOG.md","role":"normative","precedence":20},
+    {"id":"trust","base":"code","path":"SECURITY.md","role":"normative","precedence":30},
+    {"id":"workflow","base":"code","path":"docs/WORKFLOW.md","role":"normative","precedence":40},
+    {"id":"language","base":"code","path":"docs/LANGUAGE.md","role":"normative","precedence":50},
+    {"id":"bundle","base":"code","path":"crates/click-core/src/module_authoring/bundle.rs","role":"accepted_evidence","precedence":60},
+    {"id":"session","base":"code","path":"crates/click-core/src/module_authoring/mod.rs","role":"accepted_evidence","precedence":70},
+    {"id":"adapter","base":"code","path":"tools/module-authoring/workflow.mjs","role":"accepted_evidence","precedence":80},
+    {"id":"runtime","base":"code","path":"crates/click-core/src/language/runtime.rs","role":"accepted_evidence","precedence":90},
+    {"id":"ci","base":"code","path":".github/workflows/ci.yml","role":"accepted_evidence","precedence":100}
+  ]
+}

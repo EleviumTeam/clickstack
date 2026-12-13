@@ -144,3 +144,13 @@ nested busy-state entry. Both P05 v1 compatibility and P06 v2 verification must
 check complete forbidden-role MEMBER closure. Each new table joins that guard's
 owner/privilege checks. No contradiction with the native data-only boundary was
 found; database-derived vectors cannot construct any opaque native token.
+
+The existing model host has no Node executable on its operator PATH. For live
+synthetic proof only, a bounded one-shot transport can reuse its documented SSH
+operator path to run Python standard-library HTTP requests on that same host,
+returning the real status/body to the unchanged Node protocol validator. No
+new listener/tunnel/proxy/runtime is installed. This is separate transport proof
+from the default direct HTTP client (tested against a local fixture server).
+Pass only synthetic records/query; preserve request/response caps and no retries.
+The core provider factory may accept a test-only request adapter to exercise
+real responses; that adapter supplies data only and cannot create native tokens.

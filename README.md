@@ -36,7 +36,7 @@ and team grow. Version 2.0 delivers the supported foundation for that workflow.*
 
 ## Try version 2.0
 
-Requirements: macOS or Linux, Git, Python3, Node.js22+ and Rust/rustup. Setup
+Requirements: macOS or Linux, Git, Python 3, Node.js 22+ and Rust/rustup. Setup
 installs the pinned Rust toolchain/WebAssembly target and builds from this public
 source. Initial package/toolchain installation needs internet access.
 
@@ -120,7 +120,7 @@ old conversations to read the accepted rules and reasons stored in the project.
 
 ## Optional shared memory and Ollama
 
-Use [PostgreSQL19 with pgvector](docs/TEAM-MEMORY.md) to retain exact revisions,
+Use [PostgreSQL 19 with pgvector](docs/TEAM-MEMORY.md) to retain exact revisions,
 accepted reasons and reverified change history across machines. Configure a
 scoped login; the adapter enforces authenticated project access and immutable
 revision identity.
@@ -152,12 +152,12 @@ proposals and actual Native/Wasm tools. It is a functional test, not a model ben
 - [Logical-state evolution](docs/STATE-EVOLUTION.md): exact plans for unchanged declared interfaces or one private scalar-field addition, with typed state and all accepted rules checked before/after.
 - [Language](docs/LANGUAGE.md): supported typed source structures and execution semantics.
 - [Change history and retrieval](docs/TEAM-MEMORY.md): optional revision-scoped shared memory and audit.
-- [Changelog](CHANGELOG.md): what changed in2.0.
+- [Changelog](CHANGELOG.md): what changed in 2.0.
 
 ## Supported scope
 
-Version2.0 verifies supported bounded module projects and frozen scenario prefixes.
-Existing source limits remain2MiB bundles,1MiB executable programs and64modules;
+Version 2.0 verifies supported bounded module projects and frozen scenario prefixes.
+Existing source limits remain 2 MiB bundles, 1 MiB executable programs and 64 modules;
 views/mandatory context have explicit byte budgets and refuse overflow. Ordinary
 edits replace existing declarations. Logical-state conversion is data-only; live
 session checkpoints and deployment belong to applications. Module composition

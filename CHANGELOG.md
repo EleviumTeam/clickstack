@@ -2,7 +2,7 @@
 
 ## 2.0.0 — Project continuity for AI programmers
 
-ClickStack2.0 connects typed source, accepted project knowledge and actual change
+ClickStack 2.0 connects typed source, accepted project knowledge and actual change
 verification so agents can keep working across sessions and team contributions.
 
 - Versioned accepted rules, decisions, reasons, provenance and supersession.
@@ -13,7 +13,7 @@ verification so agents can keep working across sessions and team contributions.
 - Actual Native/Wasm candidate qualification with linked rule guards on scenario
   transitions, including private state hidden from public projections.
 - Durable v2 candidate/receipt readback, checked Git staging and exact retries.
-- Optional PostgreSQL19/pgvector shared revision memory with authenticated project
+- Optional PostgreSQL 19/pgvector shared revision memory with authenticated project
   scope, immutable records, idempotent audit ingestion and UNKNOWN reconciliation.
 - Explicit pinned existing-Ollama embeddings and revision-scoped advisory search.
 - Checked logical-state snapshots and exact supported conversion plans.

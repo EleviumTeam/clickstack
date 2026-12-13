@@ -16,7 +16,7 @@ accepted knowledge changes; retain the complete mandatory context.
 Current composition uses whole-candidate qualification and conservative full-root
 invalidation. An individual module PASS or a stable interface does not establish
 behavioral independence. No independently reusable behavioral proofs, incremental
-verification cache or selective scenario skipping is implemented in2.0. All pinned
+verification cache or selective scenario skipping is implemented in 2.0. All pinned
 checks still run. The profile remains bounded by the documented source/context
 limits; no large-project performance claim follows from modular structure alone.
 

@@ -5,8 +5,8 @@ connection lets a team retain and fetch exact project revisions, including their
 typed rules and accepted reasons, across machines and agent sessions.
 
 Install pinned dependencies with `npm ci --ignore-scripts` and build the native
-tools with `npm run setup`. The supported database profile is PostgreSQL19 with
-pgvector1.0.0, durable WAL/fsync settings, and a dedicated ClickStack database.
+tools with `npm run setup`. The supported database profile is PostgreSQL 19 with
+pgvector 1.0.0, durable WAL/fsync settings, and a dedicated ClickStack database.
 The adapter installs no server and makes no connection during ordinary editing
 or `npm test`.
 
@@ -67,7 +67,7 @@ operation or fetch that exact root. Source and derived rows commit together.
 The adapter checks complete source-derived records and rejects poisoned or
 oversized derived data before exporting a checked snapshot.
 
-Fetch creates a new mode0600 ProjectSource JSON file and refuses an existing
+Fetch creates a new mode 0600 ProjectSource JSON file and refuses an existing
 output. `SOURCE_DATA_ONLY` identifies stored data; it is not an edit-verification
 receipt. Choose the trusted revision and use the normal prepared/qualified editing
 workflow to accept changes. This packet does not automatically apply fetched

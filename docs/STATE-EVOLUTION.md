@@ -22,7 +22,7 @@ Examples and closed wire schemas are under `docs/v2/state-evolution*` and
 
 The operator supplies a plan with the two source roots, two state-schema hashes
 and complete interface-delta hash returned by analysis. The domain is
-`clickstack.logical-state-evolution-plan`, schema version1, with the project ID
+`clickstack.logical-state-evolution-plan`, schema version 1, with the project ID
 and an explicit operation:
 
 - `{"kind":"same_declared_interface"}` preserves the logical state when all

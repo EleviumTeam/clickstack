@@ -41,7 +41,8 @@ SQL writer/admin is not cryptographically attested by these recorded data.
 
 ## Compatibility and checks
 
-- Ordinary offline `npm test`:43/43 PASS, including existing actual apply,
+- Ordinary offline `npm test`:43/43 PASS before the identity correction; the
+  four affected real recording groups passed again afterward, including actual apply,
   frozen context, Native/Wasm qualification and new recording tests.
 - Four real local recording boundary groups PASS: valid/historical replay,
   hidden-rule/saved-PASS rejection, actual depth64 admission/deeper audit,
@@ -49,8 +50,8 @@ SQL writer/admin is not cryptographically attested by these recorded data.
 - The complete new audit wire uses explicit depth128 and the same bounded parser
   before persistence/fetch. The positive deep audit really exceeds64; a separate
   over128 input is rejected. Source/preparation bounds are unchanged.
-- Final standalone dedicated PostgreSQL19.0/pgvector1.0.0 profile:43 groups PASS,
-  including existing25 source-memory groups and18 audit/integration/failure groups.
+- Final standalone dedicated PostgreSQL19.0/pgvector1.0.0 profile:44 groups PASS,
+  including existing25 source-memory groups and19 audit/integration/failure groups.
 - Combined memory/retrieval/history profile:61 groups PASS before two additional
   audit regression groups were added; those two also passed in the final43-group
   audit profile. The production implementation was unchanged between these runs.
@@ -66,3 +67,13 @@ call, download, source-application repository or public release was involved.
 Independent exact-commit code/security review remains required. On-demand views,
 evolution, combined-current-root convergence, compositional verification,
 fresh cross-platform acceptance and version2.0 publication remain separate.
+
+The first exact implementation review rejected76b4483 for one P2 recorded-data
+identity gap. The correction recomputes both native operation and receipt IDs
+from exact RootRefs, verification bytes and the original P04c receipt algorithm,
+before SQL and on fetch. Actual qualified payloads with either substituted ID
+are refused. A real low-privilege SQL insert with matching row/body/payload SHA
+but substituted native IDs is also refused by checked fetch. The corrected four
+local groups and complete44-group dedicated DB profile pass. This remains data
+consistency checking, not qualification or attestation from serialized JSON.
+The successor exact-commit independent review is pending.

@@ -4,6 +4,16 @@ import {need,rootId,projectId} from './config.mjs';
 import {inspectSource} from './source.mjs';
 const fields=['domain','schema_version','project_id','mutation_id','receipt_id','base_project_root','candidate_project_root','knowledge_revision','preparation_id','proof_level','verification','authority','release_authorized','git_application'];
 const verificationFields=['domain','schema_version','authority','release_authorized','status','preparation_id','base_project_root','candidate_project_root','knowledge_revision','module_verification','rule_check'];
+// Data-only identity reconstruction mirrors mutation/project.rs::receipt.
+// Matching hashes cannot reconstruct its opaque ProjectVerification token.
+function nativeIdentities(value){
+ const expected_root={kind:'HASH',value:value.base_project_root},candidate_root={kind:'HASH',value:value.candidate_project_root},verification=value.verification,encoded=canonical(verification);
+ need(value.base_project_root!==value.candidate_project_root&&Buffer.byteLength(encoded)<=262144,'CM_CHANGE_VERIFICATION');
+ const mutation_id=sha(canonical({domain:'clickstack.project-mutation.intent',schema_version:2,expected_root,candidate_root,verification_sha256:sha(encoded)}));
+ const checks=['project.source','project.knowledge','project.evidence','project.scenarios','project.rules','object.persisted'].map(id=>({id,result:'PASS'}));
+ const receipt={candidate_root,checker_version:'clickproject-authoring-v2',checks,domain:'clickstack.project-mutation.receipt',expected_root,mutation_id,proof_level:'PROJECT_VERIFIED_CANDIDATE_COMMIT',schema_version:2,verification};
+ need(value.mutation_id===mutation_id&&value.receipt_id===sha(canonical(receipt)),'CM_CHANGE_OPERATION_IDENTITY');
+}
 export function parseChange(bytes,pid,mutation){
  try{
   need(Buffer.isBuffer(bytes)&&bytes.length>0&&bytes.length<=294912,'CM_CHANGE_LIMIT');
@@ -13,7 +23,7 @@ export function parseChange(bytes,pid,mutation){
   for(const key of ['mutation_id','receipt_id','base_project_root','candidate_project_root','knowledge_revision','preparation_id'])rootId(value[key]);
   const v=value.verification;exact(v,verificationFields);
   need(v.domain==='clickstack.project-verification'&&v.schema_version===1&&v.authority==='TEST_ONLY_ADMITTED_ROOT'&&v.release_authorized===false&&v.status==='PASS'&&v.preparation_id===value.preparation_id&&v.base_project_root===value.base_project_root&&v.candidate_project_root===value.candidate_project_root&&v.knowledge_revision===value.knowledge_revision,'CM_CHANGE_VERIFICATION');
-  need(v.module_verification?.status==='PASS'&&['SCENARIO_TRANSITION_RULE_CHECKS','NO_SELECTED_RULES'].includes(v.rule_check?.proof_level),'CM_CHANGE_VERIFICATION');return value;
+  need(v.module_verification?.status==='PASS'&&['SCENARIO_TRANSITION_RULE_CHECKS','NO_SELECTED_RULES'].includes(v.rule_check?.proof_level),'CM_CHANGE_VERIFICATION');nativeIdentities(value);return value;
  }catch(error){if(error.message.startsWith('CM_'))throw error;throw new Error('CM_CHANGE_INVALID');}
 }
 export function bindChange(value,base,candidate){

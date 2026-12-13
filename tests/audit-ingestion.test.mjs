@@ -23,6 +23,7 @@ test('actual depth64 run and NUL/unicode knowledge survive the new depth128 audi
  const p=createAuditFixture(d,{deep:true,nul:true}),before=auditSnapshot(p),body=makeChange(record(p));assert.ok(body.base.knowledge.includes(Buffer.from('\\u0000')));assert.ok(body.bytes.length<294912);assert.throws(()=>parseCanonical(Buffer.concat([body.bytes,Buffer.from('\n')]),{maxBytes:294913,maxDepth:64}),/MOD_PARSE_RESOURCE/);assert.deepEqual(auditSnapshot(p),before);assert.deepEqual(parseChange(body.bytes,'counter',body.value.mutation_id),body.value);assert.deepEqual(makeChange(record(p)).bytes,body.bytes);
  const bad=Buffer.from(canonical({...body.value,release_authorized:true}));assert.throws(()=>parseChange(bad,'counter',body.value.mutation_id),/CM_CHANGE_INVALID/);
  assert.throws(()=>parseChange(body.bytes,'other',body.value.mutation_id),/CM_CHANGE_IDENTITY/);
+ for(const field of ['mutation_id','receipt_id']){const spoof={...body.value,[field]:sha('spoof-'+field+body.value[field])};assert.throws(()=>parseChange(Buffer.from(canonical(spoof)),'counter',spoof.mutation_id),/CM_CHANGE_OPERATION_IDENTITY/);}
  assert.throws(()=>parseChange(Buffer.concat([body.bytes,Buffer.from(' ')]),'counter',body.value.mutation_id),/CM_CHANGE_INVALID/);
  const oversized=structuredClone(body.value);let extra=0;for(let i=0;i<129;i++)extra={nested:extra};oversized.verification.module_verification.extra=extra;assert.throws(()=>parseChange(Buffer.from(canonical(oversized)),'counter',body.value.mutation_id),/CM_CHANGE_INVALID/);
 }));

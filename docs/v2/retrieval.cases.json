@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "authority": "DESIGN_MODEL_ONLY",
+  "cases": [
+    {"name":"complete new profile","events":["source","provider","begin","insert","commit_ack"],"result":"INDEXED"},
+    {"name":"exact immutable retry","events":["source","provider","begin","identical","commit_ack"],"result":"ALREADY_INDEXED"},
+    {"name":"source poison before provider","events":["bad_source"],"result":"REJECT"},
+    {"name":"foreign scope before provider","events":["foreign"],"result":"REJECT"},
+    {"name":"oversize complete record","events":["source","oversize"],"result":"REJECT"},
+    {"name":"missing installed model","events":["source","model_missing"],"result":"REJECT"},
+    {"name":"model digest changed","events":["source","digest_changed"],"result":"REJECT"},
+    {"name":"embedding outage","events":["source","outage"],"result":"REJECT"},
+    {"name":"wrong vector dimension","events":["source","bad_vector"],"result":"REJECT"},
+    {"name":"partial embedding batch","events":["source","partial_batch"],"result":"REJECT"},
+    {"name":"conflicting immutable index","events":["source","provider","begin","conflict"],"result":"REJECT"},
+    {"name":"transaction failure","events":["source","provider","begin","insert","sql_failure"],"result":"REJECT"},
+    {"name":"lost durable acknowledgement","events":["source","provider","begin","insert","commit_lost"],"result":"UNKNOWN"},
+    {"name":"reconcile identical persisted batch","events":["source","provider","begin","identical","commit_ack"],"result":"ALREADY_INDEXED"},
+    {"name":"no provider request inside transaction","events":["source","begin"],"result":"INVALID_TRACE"},
+    {"name":"cannot omit source check","events":["provider"],"result":"INVALID_TRACE"},
+    {"name":"cannot commit partial batch","events":["source","provider","begin","commit_ack"],"result":"INVALID_TRACE"}
+  ]
+}

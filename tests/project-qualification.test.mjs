@@ -97,6 +97,25 @@ test('guarded qualification evaluates every primitive operator across private br
  assert.equal(result.payload.verification.rule_check.proof_level,'SCENARIO_TRANSITION_RULE_CHECKS');
 }));
 
+test('deadline transitions carry complete typed TIME_ADVANCED receipts and enforce the private rule',()=>temporary('clickstack-rule-deadlines-',dir=>{
+ const p=project(dir,({manifest,modules,task})=>{
+  const body=modules['operation.000'].body;
+  body.deadlines.push({id:'counter.timeout',event_type:'counter.timer',payload:'Empty'});
+  body.transactions.push({id:'counter.timer',input:'Empty',trigger:{deadline:'counter.timeout'},effects:['STATE_READ','STATE_WRITE'],
+   steps:[{kind:'increment_checked',target:'state.value',by:{kind:'const',type:'Count',value:1}}]});
+  body.transactions[0].effects.push('DEADLINE_SCHEDULE');
+  body.transactions[0].steps.push({kind:'schedule_deadline',deadline_id:'counter.timeout',transaction:'counter.timer',input:{},
+   due_at_ms:{kind:'const',type:'Count',value:1},event_id:{kind:'const',type:'EventId',value:'guard-tick'}});
+  manifest.link_order.deadlines.push('counter.timeout');manifest.link_order.transactions.push('counter.timer');
+  task.task='Change the deadline increment while preserving the admitted state invariant.';
+  task.targets=[{section:'transactions',id:'counter.timer'}];
+  task.profile.scenarios[0].operations.push({kind:'advance_time',authoritative_now_ms:1});
+ });
+ const accepted=host('qualify',p.admission,proposal(p.template,2));assert.equal(accepted.exit,0,JSON.stringify(accepted));
+ assert.ok(accepted.payload.verification.rule_check.execution.successful_receipts_observed>=2);
+ const rejected=host('qualify',p.admission,proposal(p.template,5));assert.equal(rejected.exit,1);assert.equal(rejected.diagnostic.code,'PA_RULE_VIOLATION');
+}));
+
 test('candidate dependencies add frozen obligations and removed edges cannot drop base obligations',()=>temporary('clickstack-rule-edges-',dir=>{
  const added=path.join(dir,'added');fs.mkdirSync(added);
  const p=project(added,({manifest,modules,knowledge})=>{

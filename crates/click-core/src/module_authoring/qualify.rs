@@ -325,11 +325,38 @@ pub(crate) struct ExecutionReport {
 fn semantic_envelope(value: &Value, root: &str) -> Option<(Value, usize)> {
     let mut value = value.clone();
     if value["ok"] == false {
+        super::bundle::exact(&value, &["ok", "diagnostics"]).ok()?;
+        let diagnostics = value["diagnostics"].as_array()?;
+        if diagnostics.len() != 1 {
+            return None;
+        }
+        super::bundle::exact(&diagnostics[0], &["code", "details", "message", "path"]).ok()?;
+        let diagnostic: crate::language::Diagnostic =
+            serde_json::from_value(diagnostics[0].clone()).ok()?;
+        if diagnostic.code.is_empty() || diagnostic.message.is_empty() || diagnostic.path.is_empty()
+        {
+            return None;
+        }
         return Some((value, 0));
+    }
+    super::bundle::exact(&value, &["ok", "diagnostics", "payload"]).ok()?;
+    if value["ok"] != true || !value["diagnostics"].as_array()?.is_empty() {
+        return None;
     }
     let mut receipts = 0;
     fn receipt(value: &mut Value, root: &str) -> Option<()> {
-        if value["program_root"] != root {
+        let typed: crate::language::Receipt = serde_json::from_value(value.clone()).ok()?;
+        if typed.program_root != root
+            || typed.event_id.is_empty()
+            || typed.session_id.is_empty()
+            || typed.sequence == 0
+            || typed.state_version == 0
+            || typed.input_hash.len() != 64
+            || !typed
+                .input_hash
+                .bytes()
+                .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+        {
             return None;
         }
         value.as_object_mut()?.remove("program_root");
@@ -337,17 +364,24 @@ fn semantic_envelope(value: &Value, root: &str) -> Option<(Value, usize)> {
     }
     match value["payload"]["kind"].as_str()? {
         "COMMAND_APPLIED" => {
+            super::bundle::exact(&value["payload"], &["kind", "projection", "receipt"]).ok()?;
+            value["payload"]["projection"].as_object()?;
             receipt(&mut value["payload"]["receipt"], root)?;
             receipts = 1;
         }
         "TIME_ADVANCED" => {
+            super::bundle::exact(&value["payload"], &["kind", "projection", "receipts"]).ok()?;
+            value["payload"]["projection"].as_object()?;
             let values = value["payload"]["receipts"].as_array_mut()?;
             receipts = values.len();
             for value in values {
                 receipt(value, root)?;
             }
         }
-        "PROJECTION" => {}
+        "PROJECTION" => {
+            super::bundle::exact(&value["payload"], &["kind", "projection"]).ok()?;
+            value["payload"]["projection"].as_object()?;
+        }
         _ => return None,
     }
     Some((value, receipts))
@@ -534,7 +568,8 @@ mod tests {
         let envelope = |root: &str| {
             json!({"ok":true,"diagnostics":[],"program_root":root,"payload":{"kind":"COMMAND_APPLIED",
             "projection":{"program_root":"business root","receipt":{"program_root":"business receipt"}},
-            "receipt":{"program_root":root,"state_version":1,"emitted":[{"payload":{"program_root":"business event"}}]}}})
+            "receipt":{"program_root":root,"state_version":1,"sequence":1,"event_id":"event","session_id":"session","input_hash":"c".repeat(64),
+              "emitted":[{"type":"event","payload":{"program_root":"business event"}}]}}})
         };
         let original = normalize(envelope(&original_root), &original_root).unwrap();
         let guarded = normalize(envelope(&guarded_root), &guarded_root).unwrap();
@@ -560,8 +595,75 @@ mod tests {
         assert!(semantic_envelope(&invalid, &guarded_root).is_none());
         let invalid = json!({"ok":true,"payload":{"kind":"UNSUPPORTED"}});
         assert!(semantic_envelope(&invalid, &guarded_root).is_none());
-        let error = json!({"ok":false,"diagnostics":[{"code":"SOURCE_ERROR","details":{"program_root":"business error root"}}]});
+        let error = json!({"ok":false,"diagnostics":[{"code":"SOURCE_ERROR","message":"SOURCE_ERROR","path":"$","details":{"program_root":"business error root"}}]});
         assert_eq!(semantic_envelope(&error, &guarded_root), Some((error, 0)));
+    }
+    #[test]
+    fn malformed_semantic_frames_never_establish_coverage_or_transaction_observations() {
+        let root = "a".repeat(64);
+        let receipt = json!({"program_root":root,"state_version":1,"sequence":1,"event_id":"event","session_id":"session","input_hash":"b".repeat(64),"emitted":[{"type":"event","payload":{"program_root":"business"}}]});
+        let frame = json!({"ok":true,"diagnostics":[],"payload":{"kind":"COMMAND_APPLIED","projection":{},"receipt":receipt}});
+        assert!(semantic_envelope(&frame, &root).is_some());
+        for field in [
+            "program_root",
+            "state_version",
+            "sequence",
+            "event_id",
+            "session_id",
+            "input_hash",
+            "emitted",
+        ] {
+            let mut bad = frame.clone();
+            bad["payload"]["receipt"]
+                .as_object_mut()
+                .unwrap()
+                .remove(field);
+            assert!(semantic_envelope(&bad, &root).is_none(), "{field}");
+        }
+        for (field, wrong) in [
+            ("state_version", json!("1")),
+            ("state_version", json!(0)),
+            ("sequence", json!(-1)),
+            ("event_id", json!(null)),
+            ("input_hash", json!("not-a-digest")),
+            ("emitted", json!([{"payload":{}}])),
+            (
+                "emitted",
+                json!([{"type":"event","payload":{},"extra":true}]),
+            ),
+        ] {
+            let mut bad = frame.clone();
+            bad["payload"]["receipt"][field] = wrong;
+            assert!(semantic_envelope(&bad, &root).is_none(), "{field}");
+        }
+        let mut bad = frame.clone();
+        bad["payload"]["receipt"]["extra"] = json!(true);
+        assert!(semantic_envelope(&bad, &root).is_none());
+        let mut bad = frame.clone();
+        bad["payload"]["projection"] = json!([]);
+        assert!(semantic_envelope(&bad, &root).is_none());
+        let mut bad = frame.clone();
+        bad["payload"].as_object_mut().unwrap().remove("projection");
+        assert!(semantic_envelope(&bad, &root).is_none());
+        let mut bad = frame.clone();
+        bad["diagnostics"] = json!([{}]);
+        assert!(semantic_envelope(&bad, &root).is_none());
+        let mut bad = frame.clone();
+        bad["payload"]["extra"] = json!(true);
+        assert!(semantic_envelope(&bad, &root).is_none());
+        let mut bad = frame.clone();
+        bad["extra"] = json!(true);
+        assert!(semantic_envelope(&bad, &root).is_none());
+        for bad in [
+            json!({"ok":true,"diagnostics":[],"payload":{"kind":"PROJECTION"}}),
+            json!({"ok":false,"diagnostics":[]}),
+            json!({"ok":false,"diagnostics":[{"code":"ERROR","details":{}}]}),
+            json!({"ok":false,"diagnostics":[{"code":"ERROR","message":"ERROR","path":"$","details":{},"extra":true}]}),
+        ] {
+            assert!(semantic_envelope(&bad, &root).is_none());
+        }
+        let time = json!({"ok":true,"diagnostics":[],"payload":{"kind":"TIME_ADVANCED","projection":{},"receipts":[receipt]}});
+        assert_eq!(semantic_envelope(&time, &root).unwrap().1, 1);
     }
     #[test]
     fn child_failure_output_and_timeout_never_return_pass() {

@@ -1,7 +1,7 @@
 {
   "name": "@elevium/clickstack",
-  "version": "0.1.1",
-  "description": "An AI-native programming stack for vibe coding: typed modules, focused agent context, structured edits, and Native/Wasm verification",
+  "version": "2.0.0",
+  "description": "An AI-native language and stack for long-lived projects: versioned rules, reasons, verified edits and shared team memory",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -16,7 +16,8 @@
     "test:retrieval": "node scripts/tests/team-memory-db.mjs --retrieval",
     "test:ollama": "node scripts/tests/team-memory-db.mjs --live-ollama",
     "test:audit": "node scripts/tests/team-memory-db.mjs --audit",
-    "test:team": "node scripts/tests/team-convergence.mjs"
+    "test:team": "node scripts/tests/team-convergence.mjs",
+    "demo:v2": "node bin/clickstack.mjs demo-v2"
   },
   "dependencies": {
     "pg": "8.23.1"

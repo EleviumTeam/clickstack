@@ -25,7 +25,7 @@ Mode before source acceptance: BACKLOG_PREPARATION_ONLY.
 
 No parallel builders before P01 is independently accepted. Read-only reviews may
 run alongside the single writer. Later non-overlapping implementation lanes need
-explicit frozen shared contracts. No game repository edits, infrastructure
+explicit frozen shared contracts. No other application edits, infrastructure
 migration, shared DB changes, new paid models or background runners are included.
 The user authorized the existing Ollama integration and eventual public v2 release.
 

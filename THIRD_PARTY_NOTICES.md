@@ -40,3 +40,26 @@ redistributing a compiled bundle.
 | windows-link | 0.2.1 | MIT OR Apache-2.0 | [source](https://github.com/microsoft/windows-rs) |
 | windows-sys | 0.61.2 | MIT OR Apache-2.0 | [source](https://github.com/microsoft/windows-rs) |
 | zmij | 1.0.23 | MIT | [source](https://github.com/dtolnay/zmij) |
+
+## Optional Node team-memory adapter
+
+`npm ci --ignore-scripts` downloads the following pinned packages. Their licenses
+apply to those packages; package-lock.json retains exact versions and integrities.
+No Node dependency source is vendored in the ClickStack source archive.
+
+| Package | Version | Declared license | Upstream package |
+| --- | --- | --- | --- |
+| pg | 8.23.1 | MIT | [source](https://www.npmjs.com/package/pg/v/8.23.1) |
+| pg-cloudflare | 1.4.1 | MIT | [source](https://www.npmjs.com/package/pg-cloudflare/v/1.4.1) |
+| pg-connection-string | 2.14.1 | MIT | [source](https://www.npmjs.com/package/pg-connection-string/v/2.14.1) |
+| pg-int8 | 1.0.1 | ISC | [source](https://www.npmjs.com/package/pg-int8/v/1.0.1) |
+| pg-pool | 3.14.0 | MIT | [source](https://www.npmjs.com/package/pg-pool/v/3.14.0) |
+| pg-protocol | 1.16.1 | MIT | [source](https://www.npmjs.com/package/pg-protocol/v/1.16.1) |
+| pg-types | 2.2.0 | MIT | [source](https://www.npmjs.com/package/pg-types/v/2.2.0) |
+| pgpass | 1.0.5 | MIT | [source](https://www.npmjs.com/package/pgpass/v/1.0.5) |
+| postgres-array | 2.0.0 | MIT | [source](https://www.npmjs.com/package/postgres-array/v/2.0.0) |
+| postgres-bytea | 1.0.1 | MIT | [source](https://www.npmjs.com/package/postgres-bytea/v/1.0.1) |
+| postgres-date | 1.0.7 | MIT | [source](https://www.npmjs.com/package/postgres-date/v/1.0.7) |
+| postgres-interval | 1.2.0 | MIT | [source](https://www.npmjs.com/package/postgres-interval/v/1.2.0) |
+| split2 | 4.2.0 | ISC | [source](https://www.npmjs.com/package/split2/v/4.2.0) |
+| xtend | 4.0.2 | MIT | [source](https://www.npmjs.com/package/xtend/v/4.0.2) |

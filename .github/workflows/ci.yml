@@ -10,6 +10,9 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: actions/setup-node@c51defed3c66206641406608e98ae1bd1e8d327f
@@ -25,7 +28,16 @@ jobs:
         run: cargo test --locked -p click-core --features module-authoring-qualification --lib
       - name: Opaque-stage compile-fail tests
         run: cargo test --locked -p click-core --features module-authoring-qualification --doc
+      - name: Explicit source-built continuation and guard profiles
+        env:
+          CLICKSTACK_REAL_TOOLCHAIN: ${{ github.workspace }}/.clickstack/project-toolchain.json
+        run: cargo test --locked -p click-core --features module-authoring-qualification --lib -- --ignored
       - name: Public CLI and Native/Wasm quickstart tests
         run: npm test
       - name: Reference example
-        run: npm run demo
+        run: npm run demo:v2
+      - name: Dedicated PostgreSQL19, pgvector, retrieval and audit
+        if: matrix.os == 'ubuntu-latest'
+        env:
+          CLICKSTACK_MEMORY_TEST_IMAGE: pgvector/pgvector@sha256:982950097fbc56a7e66f3e2a064d767c7421bd58cf879d9ea1e4be403e2bb837
+        run: node scripts/tests/team-memory-db.mjs --retrieval --audit

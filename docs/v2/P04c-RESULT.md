@@ -2,7 +2,7 @@
 
 This packet adds the local Rust project-store API. The public CLI still prepares
 and qualifies projects; applying source and staging Git remains the next packet.
-No database, model call, game edit or public release is part of this result.
+No database, model call, other application edit or public release is part of this result.
 
 ## Executed user scenario
 

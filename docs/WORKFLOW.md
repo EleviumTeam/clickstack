@@ -129,3 +129,15 @@ the accepted knowledge or oracle to pass.
 Use one source writer per worktree. V2 local application uses the existing
 supported declaration-edit scope; shared team acceptance and network retrieval
 are separate integration stages. No model or network call runs during this flow.
+
+## Version2 quickstart and team integrations
+
+Start with `npm ci --ignore-scripts`, `npm run setup` and `npm run demo:v2`. The
+v2 demo exercises actual behavior/rule rejection, durable receipts and exact
+retry. Legacy demo/commands retain their existing formats.
+
+For focused exploration read [project views](PROJECT-VIEWS.md). For multiple
+contributors use [team integration](TEAM-WORKFLOW.md) and [checked composition](COMPOSITION.md).
+[Logical-state conversion](STATE-EVOLUTION.md) is a separate data operation.
+[Shared memory and explicit Ollama search](TEAM-MEMORY.md) are optional and cannot
+replace mandatory context or actual qualification.

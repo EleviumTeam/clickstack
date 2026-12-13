@@ -1,43 +1,92 @@
-# ClickStack
+# ClickStack 2.0
 
-## The AI-native programming stack for vibe coding
+## Programming built for AI. Project knowledge built to last.
 
-**Programming, built for AI agents.**
+**An AI-native language and development stack for building and maintaining
+projects with coding agents.**
 
-ClickStack is a new programming stack designed around **AI as the primary
-programmer**. People define the outcome. Agents work with typed program
-structures, focused context, explicit edit contracts, and executable checks.
+People define the outcome. AI is the primary programmer. ClickStack gives it typed
+program structures, explicit dependencies, versioned rules and reasons, precise
+edit boundaries, and executable acceptance checks.
 
-The idea is simple: give AI its own programming model and a complete path from
-understanding a program to making a verified change.
+Writing a feature is only the beginning. As a project grows, agents change,
+conversations end and more people contribute. The next agent still needs to know
+**what the project does, what depends on its change, and which rules must hold**.
+ClickStack puts that knowledge in the project: structured, versioned, inspectable
+and connected to the code's acceptance path.
 
-**Programs are structured data. Agents get an editing protocol for that
-structure.** The same program representation drives execution, dependency
-context, typed edits, and verification.
+**Typed modules → dependencies and accepted knowledge → focused agent context →
+structured edits → real Native/Wasm checks → durable receipt → Git.**
 
-**AI-native source → focused context → structured edits → Native/Wasm checks → Git.**
+## Why a stack for AI?
 
-## Why a stack built for AI?
+A coding agent needs a reliable way to recover project context and make a change
+without silently discarding related requirements. ClickStack's program format,
+semantic graph, knowledge records, edit protocol, interpreter and verifier share
+explicit identities. A source change and its accepted knowledge belong to one
+versioned project root.
 
-To make a useful change, an agent needs the program's structure, types,
-dependencies, edit boundaries, and expected behavior. Reconstructing that context
-is part of the work every time the agent approaches an unfamiliar project.
+An agent can inspect a declaration and its consumers, read the applicable rules
+and their reasons, fill an exact proposal template and receive executable feedback.
+Required rules participate in actual candidate verification. The checked result
+and its receipt can be retained for the next contributor.
 
-ClickStack makes those inputs explicit. Application logic lives in typed,
-machine-readable modules. Context is derived from the program structure. Edits
-target named declarations. The runtime checks the candidate against the frozen
-task scenarios before the tool updates the source files.
+**The goal is continuity: AI can keep developing a project as its code, logic
+and team grow. Version 2.0 delivers the supported foundation for that workflow.**
 
-**The problem we solve: how to turn an AI-generated edit into a focused,
-inspectable program change with an executable acceptance check.**
+## Try version 2.0
 
-This goes beyond prompting an agent to be careful: the source format, context
-builder, edit protocol, interpreter, verifier, and Git workflow work together.
+Requirements: macOS or Linux, Git, Python3, Node.js22+ and Rust/rustup. Setup
+installs the pinned Rust toolchain/WebAssembly target and builds from this public
+source. Initial package/toolchain installation needs internet access.
+
+```bash
+git clone https://github.com/EleviumTeam/clickstack.git
+cd clickstack
+npm ci --ignore-scripts
+npm run setup
+npm run demo:v2
+```
+
+The v2 demo creates two fresh reference projects. It rejects incorrect behavior,
+rejects a private-state rule violation even though the public projection looks
+valid, accepts the correct changes, reads back durable receipts and repeats the
+commands safely. It prints paths so you can inspect the staged source. No model,
+API key or team database is needed for the demo.
+
+## Give your agent a real task
+
+```bash
+node bin/clickstack.mjs init-v2 ./my-project my-project
+node bin/clickstack.mjs prepare-v2 ./my-project tasks/increment-by-two.json
+```
+
+Preparation returns `context.json`, a `proposal-template.json`, an exact run hash
+and the apply command. Give these to your coding agent and have it read the
+starter's **AGENTS.md**. The agent fills only the replacement declarations and
+runs the returned `apply-v2` command. ClickStack rechecks the full candidate on
+Native and Wasm, checks the applicable frozen rules, retains the receipt and
+stages the exact source changes. Review the diff and commit the checked result.
+
+The task owner freezes scope, targets, rules, scenarios and expected behavior
+before the proposal. Instructions explain the workflow; actual checks enforce
+its bindings when invoked. Your review/release path decides which result to ship.
+See [the workflow](docs/WORKFLOW.md) and [the trust model](SECURITY.md).
 
 ## What you gain
 
 | Advantage | What ClickStack gives your agent and your project |
 | --- | --- |
+| **Rules that survive agent sessions** | Typed accepted invariants are versioned with project source and included in its identity. |
+| **The reasons behind the rules** | Accepted decisions, provenance and supersession stay available to the next agent. |
+| **Complete mandatory context** | Applicable rules are derived deterministically; semantic search cannot remove them. |
+| **Source-derived relationships** | Declaration, type, state, event, deadline and conservative interference edges are inspectable. |
+| **Focused exploration** | Request interface, body, consumers, effects or knowledge views for a named node. |
+| **Private-state invariant checks** | Linked rules run on real scenario transitions, including state hidden from public projections. |
+| **Shared team memory** | Optional PostgreSQL/pgvector stores exact revisions, reasons and reverified change history with project-scoped access. |
+| **Search your existing knowledge** | Explicit pinned Ollama embeddings provide revision-scoped advisory retrieval. |
+| **Checked logical-state conversion** | Freeze an exact plan and validate old/new typed values against every accepted rule for supported profiles. |
+| **Checked team integration** | Separate worktrees contribute through fresh qualification of the complete combined candidate. |
 | **A programming model built for agents** | Typed, machine-readable modules with explicit identities, imports, and declarations. |
 | **Context from the program itself** | Target modules, transitive dependencies, language schema, semantics, and impact information. |
 | **A precise place to make the change** | Named declaration targets with their current content hashes. |
@@ -65,76 +114,69 @@ builder, edit protocol, interpreter, verifier, and Git workflow work together.
 | **A free reference demo** | Try the complete edit/check/save/retry cycle without a paid model or an API key. |
 | **Open source under MIT** | Read the implementation, adapt it, build on it, and contribute. |
 
-You bring a coding agent, such as Codex or Claude Code. ClickStack gives it the
-programming structure and tools to work through this workflow.
+Bring the coding agent you use. ClickStack supplies the program structure,
+project knowledge and verified editing path. Agent sessions do not need to share
+old conversations to read the accepted rules and reasons stored in the project.
 
-## Try it
+## Optional shared memory and Ollama
 
-Requirements: **macOS or Linux**, Git, Python 3, Node.js 22+, and Rust/rustup.
-Windows users can use a Linux environment through WSL. Native Windows support
-has not been validated. Setup installs the pinned Rust toolchain and WebAssembly
-target, then builds the tools from this repository. It needs network access for
-the Rust toolchain and packages.
+Use [PostgreSQL19 with pgvector](docs/TEAM-MEMORY.md) to retain exact revisions,
+accepted reasons and reverified change history across machines. Configure a
+scoped login; the adapter enforces authenticated project access and immutable
+revision identity.
 
-```bash
-git clone https://github.com/EleviumTeam/clickstack.git
-cd clickstack
-npm run setup
-npm run demo
-```
+Connect an [existing Ollama embedding model](docs/TEAM-MEMORY.md#search-accepted-decisions-by-meaning) for
+revision-scoped semantic search. Its model digest and dimensions are explicit.
+Search helps discover relevant knowledge; deterministic mandatory context still
+contains every applicable accepted rule. Normal editing/verification works locally.
+The SDK is a CLI you build and run; team services are optional explicit connections.
 
-The demo creates an isolated counter project, rejects an incorrect change,
-accepts a change from increment-by-one to increment-by-two after Native/Wasm
-verification, stages the source changes, and safely repeats the accepted edit.
-It prints the project path and verification receipt so you can inspect them.
-This is a deterministic reference example, not a claim about AI success rates.
+## Working as a team
 
-## Use your own agent
+[Separate executor worktrees](docs/TEAM-WORKFLOW.md) contribute through one checked
+integration path. A stale proposal is refused; fresh preparation and qualification
+check the actual combined project. Different modules can share state and rules.
 
 ```bash
-node bin/clickstack.mjs init ./my-counter
-node bin/clickstack.mjs prepare ./my-counter tasks/increment-by-two.json
+npm run test:team
 ```
 
-The second command prints an absolute run path, its SHA-256, and the apply
-command. Give that command and the generated `context.json` and
-`proposal-template.json` to your agent. Ask it to change the replacement
-declarations in a separate `proposal.json` and run the printed apply command.
-The starter contains an `AGENTS.md` explaining this process.
+This reference profile demonstrates accepted combined edits, stale-run rejection,
+shared-state conflict rejection, exact retries, preserved unrelated work and
+[checked module composition](docs/COMPOSITION.md). It uses explicit reference
+proposals and actual Native/Wasm tools. It is a functional test, not a model benchmark.
 
-The task owner fixes the task, permitted modules, exact targets, scenarios and
-expected results **before** the agent writes its proposal. The proposal cannot
-change these inputs. Never weaken the expected results to make an edit pass.
+## Explore and evolve
 
-After application, inspect the staged diff and run your wider application
-checks before committing or releasing. See [the workflow](docs/WORKFLOW.md),
-[the language guide](docs/LANGUAGE.md), and [the trust model](SECURITY.md).
+- [On-demand views](docs/PROJECT-VIEWS.md): interfaces, bodies, consumers, effects and complete applicable knowledge.
+- [Logical-state evolution](docs/STATE-EVOLUTION.md): exact plans for unchanged declared interfaces or one private scalar-field addition, with typed state and all accepted rules checked before/after.
+- [Language](docs/LANGUAGE.md): supported typed source structures and execution semantics.
+- [Change history and retrieval](docs/TEAM-MEMORY.md): optional revision-scoped shared memory and audit.
+- [Changelog](CHANGELOG.md): what changed in2.0.
 
-## A complete development loop
+## Supported scope
 
-1. **Define the outcome.** Freeze the task, permitted declarations, and expected behavior.
-2. **Give the agent the context.** ClickStack derives the relevant modules and exact edit template.
-3. **Let the agent propose the change.** The proposal expresses replacements in the language's typed structure.
-4. **Execute the checks.** ClickStack validates the candidate and runs the frozen scenarios on Native and Wasm.
-5. **Keep the verified result.** Inspect the receipt and staged diff, run wider application checks, and commit.
+Version2.0 verifies supported bounded module projects and frozen scenario prefixes.
+Existing source limits remain2MiB bundles,1MiB executable programs and64modules;
+views/mandatory context have explicit byte budgets and refuse overflow. Ordinary
+edits replace existing declarations. Logical-state conversion is data-only; live
+session checkpoints and deployment belong to applications. Module composition
+retains whole-candidate checks and conservative full-root invalidation.
 
-**Public preview:** version 0.1 is experimental and intended for local
-development. Verification establishes the behavior checked by your frozen
-scenarios. For the supported edit scope and trust model, see
-[the workflow](docs/WORKFLOW.md) and [SECURITY.md](SECURITY.md).
+Large-project capacity, independently reusable behavioral proofs and comparative
+AI success rates need further evidence. The foundation and exact demonstrated
+scope are documented; a development receipt does not authorize production release.
+Legacy `init`, `prepare`, `apply` and `demo` commands remain available.
 
-## Tell us what happened
+## Help shape the next version
 
-This is an early public release. We especially want reports from a fresh machine:
+Tell us whether a fresh download worked, whether your agent understood the
+context, and which capability you need to build or maintain your project.
 
-- Could you run the quickstart without help?
-- Did your agent understand the context and proposal template?
-- What useful change did the language or verifier prevent you from expressing?
-
-[Report a bug](https://github.com/EleviumTeam/clickstack/issues/new?template=bug.yml),
-[share your first run](https://github.com/EleviumTeam/clickstack/issues/new?template=feedback.yml),
+[Share your first run](https://github.com/EleviumTeam/clickstack/issues/new?template=feedback.yml),
+[report a bug](https://github.com/EleviumTeam/clickstack/issues/new?template=bug.yml),
 or [suggest a capability](https://github.com/EleviumTeam/clickstack/issues/new?template=feature.yml).
-Please remove credentials and private program data from reports.
+Remove private source and credentials from reports.
 
-Contributions are welcome; start with [CONTRIBUTING.md](CONTRIBUTING.md).
-Released under the [MIT license](LICENSE).
+Created by **EleviumTeam**. Free and open source under [MIT](LICENSE).
+Contributions: [CONTRIBUTING.md](CONTRIBUTING.md).

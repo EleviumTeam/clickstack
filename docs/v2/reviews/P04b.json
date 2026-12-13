@@ -1,0 +1,41 @@
+{
+  "packet": "P04b",
+  "verdict": "ACCEPT",
+  "reviewer": "module_contract_review",
+  "commit": "f683cf633d605c5fbe5223cce45d01eb3968a156",
+  "base": "2bc9a9f",
+  "findings": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "supersedes_rejected": "a71546d3d6727c301450c54fc6deaf7ef2f0dc68",
+  "resolved_finding": "malformed runtime frames establish no coverage; validate exact known shapes and typed receipts before stripping provenance/counting",
+  "independent_checks": [
+    "complete original 12-file bounded diff read",
+    "successor semantic positive/malformed matrix PASS",
+    "actual Native/Wasm qualification 6/6 PASS including deadlines",
+    "earlier focused Rust 16+1 PASS",
+    "actual source-built integration 2/2 PASS",
+    "opaque compile-fail PASS",
+    "whole P04b diff check PASS"
+  ],
+  "root_checks": [
+    "97 native lib tests PASS; 2 explicit source-built profiles ignored in default suite",
+    "both explicit source-built profiles separately PASS",
+    "9 compile-fail tests PASS",
+    "fresh npm run setup and npm test 17/17 PASS before typed-frame followup",
+    "successor semantic tests PASS; fresh setup PASS; actual qualification 6/6 PASS",
+    "independent lowering model 1350 numeric / 20 Bool cases PASS"
+  ],
+  "runtime": {
+    "native_sha256": "dea8c4c79313bd5495742021a07cf7aeaaf6bc68b78b6396229e1c4a82008934",
+    "wasm_sha256": "ca78c2e614424d585bcabb9bb301739b2b5def587d9b231985114efa16fcc2a2"
+  },
+  "limits": [
+    "finite frozen-scenario transition evidence, not universal execution proof",
+    "initial state evaluation remains explicitly typed-data evidence",
+    "read-only qualification; no candidate save/Git application yet",
+    "no DB/provider/publication"
+  ]
+}

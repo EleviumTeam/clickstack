@@ -105,10 +105,38 @@ normalization and product oracle. A narrowly crate-private execute-checked-
 program seam may extract the existing driver; the v1 wrapper/result must stay
 byte-compatible. No new Wasm export, ABI, memory profile or loader authority.
 
-Any emitted internal guard diagnostic is a rule violation, even if a task's
-expected error happens to name it. Check this before product-oracle acceptance;
-map it to the exact rule ID. Compiler codes cannot collide with original source
-diagnostics. Other errors/resources/divergence keep the existing failure rules.
+On EVERY guarded prefix, any emitted internal guard diagnostic is a rule
+violation, even if a task's expected error happens to name it. Any guarded
+CL_RESOURCE_LIMIT is fatal regardless of the oracle; host time/output failures
+remain fatal too. An expected original resource failure cannot excuse lost
+guard coverage. Check these before product-oracle acceptance. Map guard failures
+to the exact rule ID; compiler codes cannot collide with original diagnostics.
+
+Also compare the original and guarded semantic prefix traces, not just their
+last expected result. The driver computes an internal fingerprint over the
+canonical ordered [{scenario,prefix,envelope}] frames for every frozen prefix.
+Version `clickstack.module-prefix-semantics/1` removes only provenance:
+the already-validated envelope program_root, and validated program_root on the
+documented COMMAND_APPLIED payload.receipt or TIME_ADVANCED payload.receipts.
+Each removed receipt root must equal that execution's actual backend root.
+Preserve ALL business projection/event/diagnostic keys, even if named
+program_root or receipt. Error envelopes retain their complete diagnostics.
+An unsupported/malformed semantic frame establishes no coverage.
+
+Keep the original execution fingerprint as a PRIVATE, nonserialized field of
+the actual ModuleVerification token. Old audit/id/wire/receipt values remain
+unchanged. An internal execution report can carry audit plus an optional
+fingerprint; an unavailable fingerprint does not alter v1 audit behavior, but
+cannot qualify a guarded v2 change. Compare this actual original token's
+fingerprint to the actual guarded execution fingerprint; require equality.
+Never obtain either from a saved/caller-supplied audit.
+
+For a nonempty rule union, require at least one successful observed transaction
+receipt in the guarded traces (COMMAND_APPLIED, or nonempty TIME_ADVANCED
+receipts). A project-only profile establishes no actual require execution and
+must fail guarded coverage. The observation count may include replayed prefixes;
+it is not a count of distinct operations. Existing v1 and empty-union profiles
+retain their previous behavior. Other errors/divergence preserve existing checks.
 Tools are checked before/after both executions. No provider, network or DB calls.
 An empty rule union runs the original qualification, records no guarded execution
 and explicitly says NO_SELECTED_RULES; it is not presented as nonempty rule proof.
@@ -127,7 +155,11 @@ decision_ids, base_graph_id, candidate_graph_id, initial, guarded_program_sha256
 execution, proof_level. Sorted IDs; selection_sha256 hashes the complete canonical
 union object above. For a nonempty union: initial has exactly mode=
 INITIAL_TYPED_RULE_EVALUATION, all_hold=true and state_sha256; execution is the
-actual guarded-driver audit, guarded_program_sha256 hashes canonical verified
+actual guarded-driver audit, augmented with semantic_trace_schema,
+original_semantic_trace_sha256, semantic_trace_sha256 and
+successful_receipts_observed (positive integer). Both semantic digests must match
+under the exact schema above. Guarded checks include STATE_RULE_GUARDS.
+guarded_program_sha256 hashes canonical verified
 program bytes, proof_level=SCENARIO_TRANSITION_RULE_CHECKS. For no rules,
 initial/guarded_program_sha256/execution are null and proof_level=NO_SELECTED_RULES.
 Raw source and state are not copied into the verification audit.
@@ -142,7 +174,8 @@ frozen revision does not assert that a current Git worktree still has that base.
 Diagnostics: PA_PROPOSAL_INVALID, PA_STALE_PREPARATION,
 PA_CANDIDATE_INVALID, PA_RULE_SELECTION_LIMIT, PA_RULE_COMPILER_INVALID,
 PA_RULE_NAMESPACE_COLLISION, PA_RULE_INITIAL_FAILED, PA_RULE_VIOLATION,
-PA_MODULE_QUALIFICATION and PA_RULE_EXECUTION; preserve nested existing codes and
+PA_MODULE_QUALIFICATION, PA_RULE_EXECUTION, PA_RULE_COVERAGE_GAP and
+PA_RULE_RESOURCE_LIMIT; preserve nested existing codes and
 the rule ID on an actual guard violation. No raw private values in diagnostics.
 
 ## Scope and proof
@@ -150,7 +183,8 @@ the rule ID on an actual guard violation. No raw private values in diagnostics.
 Allowed: project_authoring/verification.rs and tests; private stage access seams
 in preparation.rs, cli.rs, mod.rs and the existing project host; project_knowledge/
 guards.rs, guard compiler tests and narrow read-only/evaluator seams; a strictly
-internal driver extraction in module_authoring/qualify.rs and mod.rs. Focused
+internal driver extraction/private nonserialized fingerprint field in
+module_authoring/qualify.rs and mod.rs. Focused
 reference fixtures/tests/docs. No AST/wire/lifecycle changes, v1 receipt or store
 changes, application/Git writes, runtime semantics/Wasm changes, DB or publication.
 
@@ -161,6 +195,9 @@ state multi-module fixture where local oracle passes a bad proposal but a frozen
 linked rule rejects it; valid non-no-op candidate passes both actual executions;
 new dependency introduces mandatory rule and removed edge cannot drop one;
 initial failure, namespace/resource failures, empty union, spoofed oracle error,
+expected source resource errors with earlier guard-induced exhaustion; every-
+prefix outcome parity and preservation of business keys during normalization;
+project-only profiles without a successful guarded transaction;
 source/knowledge/task/target/profile/tool/outer pin tampering; opaque compile-fail;
 no store/Git writes; v1 regression and fresh source build. Independent exact
 source/contract and code reviews precede integration. No benchmark superiority

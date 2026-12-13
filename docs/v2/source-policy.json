@@ -393,6 +393,13 @@
       "path": "crates/click-core/src/project_knowledge/evaluate.rs",
       "role": "accepted_evidence",
       "precedence": 241
+    },
+    {
+      "id": "guard-coverage-witness",
+      "base": "design",
+      "path": "docs/v2/guard-coverage-witness.json",
+      "role": "accepted_evidence",
+      "precedence": 235
     }
   ]
 }

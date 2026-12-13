@@ -1,0 +1,110 @@
+{
+  "domain": "clickstack.guard-coverage-witness",
+  "schema_version": 1,
+  "verdict": "FALSE_COVERAGE_IN_REJECTED_CONTRACT",
+  "source_candidate": "a8044d9139105af8485049af26498d8576017f5e",
+  "reviewer": "module_contract_review",
+  "recipe": {
+    "advance_initial_and_items": 4090,
+    "advance_increment": 5,
+    "finish_and_item_counts": [
+      3000,
+      3000
+    ],
+    "rule_bound": 4,
+    "expected_final_error": "CL_RESOURCE_LIMIT",
+    "positive_initial_project": true
+  },
+  "programs": [
+    {
+      "kind": "original",
+      "program_sha256": "0799bcb9dd85bf81d461cfb786a9a57c6c33306bed72a22a46b5bd959ba851c5"
+    },
+    {
+      "kind": "guarded",
+      "program_sha256": "80245f69a39d4e9bd017fa737cb7c7aa7cc7c20128e9e1e8788f88a96f651037"
+    }
+  ],
+  "observations": [
+    {
+      "program": "original",
+      "prefix": 0,
+      "backends_equal_after_envelope_root_normalization": true,
+      "ok": true,
+      "error_code": null,
+      "projection": {
+        "epoch": 0,
+        "finished": false,
+        "table_closed": false,
+        "value": 0
+      },
+      "native_envelope_sha256": "6c477add4b43e3c80e6a57b84f855f36e9e9d4ce2c6cc737dd0af5d033336d7e",
+      "wasm_envelope_sha256": "6c477add4b43e3c80e6a57b84f855f36e9e9d4ce2c6cc737dd0af5d033336d7e"
+    },
+    {
+      "program": "original",
+      "prefix": 1,
+      "backends_equal_after_envelope_root_normalization": true,
+      "ok": true,
+      "error_code": null,
+      "projection": {
+        "epoch": 0,
+        "finished": false,
+        "table_closed": false,
+        "value": 5
+      },
+      "native_envelope_sha256": "27e0ed8e345bf0b29ddb369643eb73550ea874db62fc4aa14752c6c0b1feb4ac",
+      "wasm_envelope_sha256": "27e0ed8e345bf0b29ddb369643eb73550ea874db62fc4aa14752c6c0b1feb4ac"
+    },
+    {
+      "program": "original",
+      "prefix": 2,
+      "backends_equal_after_envelope_root_normalization": true,
+      "ok": false,
+      "error_code": "CL_RESOURCE_LIMIT",
+      "projection": null,
+      "native_envelope_sha256": "76e3f351e614071f9e886f4cd58069a33c95475315cd9c949f79670dc07a8c5a",
+      "wasm_envelope_sha256": "6af397e92b142e23d18089b53d8b91fd89b7d42f56c561c43211cbcc13f81cf6"
+    },
+    {
+      "program": "guarded",
+      "prefix": 0,
+      "backends_equal_after_envelope_root_normalization": true,
+      "ok": true,
+      "error_code": null,
+      "projection": {
+        "epoch": 0,
+        "finished": false,
+        "table_closed": false,
+        "value": 0
+      },
+      "native_envelope_sha256": "f624facb7f70291fbbb5cf03ed785f853971f77865b6777ff6c26b150b7e420f",
+      "wasm_envelope_sha256": "f624facb7f70291fbbb5cf03ed785f853971f77865b6777ff6c26b150b7e420f"
+    },
+    {
+      "program": "guarded",
+      "prefix": 1,
+      "backends_equal_after_envelope_root_normalization": true,
+      "ok": false,
+      "error_code": "CL_RESOURCE_LIMIT",
+      "projection": null,
+      "native_envelope_sha256": "76e3f351e614071f9e886f4cd58069a33c95475315cd9c949f79670dc07a8c5a",
+      "wasm_envelope_sha256": "ac36272703c522cb9cbd7525b3ba869e06f0a9b293c51e31db8ebdf2b3094889"
+    },
+    {
+      "program": "guarded",
+      "prefix": 2,
+      "backends_equal_after_envelope_root_normalization": true,
+      "ok": false,
+      "error_code": "CL_RESOURCE_LIMIT",
+      "projection": null,
+      "native_envelope_sha256": "76e3f351e614071f9e886f4cd58069a33c95475315cd9c949f79670dc07a8c5a",
+      "wasm_envelope_sha256": "ac36272703c522cb9cbd7525b3ba869e06f0a9b293c51e31db8ebdf2b3094889"
+    }
+  ],
+  "required_fix": [
+    "every guarded resource error fatal regardless oracle",
+    "semantic prefix coverage matches actual original execution",
+    "nonempty rules require observed successful guarded transaction"
+  ]
+}

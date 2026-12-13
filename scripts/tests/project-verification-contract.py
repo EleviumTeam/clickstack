@@ -39,6 +39,9 @@ def reference(value):
         assert check['initial']['all_hold'] is True
         assert check['guarded_program_sha256'] is not None and check['execution'] is not None
         assert 'STATE_RULE_GUARDS' in check['execution']['checks']
+        assert check['execution']['semantic_trace_schema'] == 'clickstack.module-prefix-semantics/1'
+        assert check['execution']['semantic_trace_sha256'] == check['execution']['original_semantic_trace_sha256']
+        assert type(check['execution']['successful_receipts_observed']) is int and check['execution']['successful_receipts_observed'] > 0
     else:
         assert check['proof_level'] == 'NO_SELECTED_RULES'
         assert check['initial'] is None and check['execution'] is None and check['guarded_program_sha256'] is None
@@ -68,6 +71,9 @@ cases=[
     (['verification','rule_check','execution'],None),
     (['verification','rule_check','guarded_program_sha256'],None),
     (['verification','rule_check','proof_level'],'UNIVERSAL_PROOF'),
+    (['verification','rule_check','execution','semantic_trace_sha256'],'f'*64),
+    (['verification','rule_check','execution','semantic_trace_schema'],'unreviewed'),
+    (['verification','rule_check','execution','successful_receipts_observed'],0),
     (['selection','rules',0,'status'],'proposed'),
 ]
 for keys,replacement in cases:

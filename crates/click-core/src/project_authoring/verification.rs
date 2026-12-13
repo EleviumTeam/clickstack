@@ -15,6 +15,42 @@ pub struct ProjectVerification {
     module: ModuleVerification,
 }
 impl ProjectVerification {
+    pub(super) fn check_commit_binding(&self, preparation: &ProjectPreparation) -> Result<()> {
+        let context = preparation.context();
+        let module = self.module.audit();
+        let valid = self.value["preparation_id"] == preparation.id()
+            && self.value["base_project_root"] == preparation.source.root()
+            && self.value["candidate_project_root"] == self.candidate.root()
+            && self.value["knowledge_revision"] == preparation.source.knowledge().revision()
+            && self.candidate.knowledge().audit() == preparation.source.knowledge().audit()
+            && self.candidate.project_id() == preparation.source.project_id()
+            && self.value["module_verification"] == module
+            && module["base_root"] == preparation.source.module_bundle().root()
+            && module["candidate_root"] == self.candidate.module_bundle().root()
+            && module["source_root"] == self.candidate.module_bundle().source_root()
+            && module["flat_sha256"]
+                == crate::hex_sha256(&self.candidate.module_bundle().program_bytes())
+            && module["chain"]["candidate_root"] == self.candidate.module_bundle().root()
+            && module["chain"]["intent_id"] == preparation.intent.id()
+            && module["chain"]["context_id"] == preparation.module_context.id()
+            && module["task_sha256"] == context["task_sha256"]
+            && crate::hex_sha256(&canonical(&module["profile"])) == context["profile_sha256"]
+            && module["toolchain"]
+                == serde_json::to_value(preparation.session.project_tools()).expect("tools")
+            && self.value["status"] == "PASS"
+            && module["status"] == "PASS";
+        if !valid {
+            return Err(error(
+                "PA_VERIFICATION_BINDING",
+                "qualification belongs to another preparation or candidate",
+            ));
+        }
+        preparation
+            .session
+            .project_tools()
+            .verify()
+            .map_err(|e| nested("PA_TOOLCHAIN_INVALID", &e.code))
+    }
     pub fn candidate(&self) -> &ProjectSource {
         &self.candidate
     }

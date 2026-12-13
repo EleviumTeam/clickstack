@@ -572,6 +572,8 @@ enum ObjectKind {
     Graph,
     #[cfg(feature = "module-authoring-qualification")]
     ModuleBundle,
+    #[cfg(feature = "module-authoring-qualification")]
+    ProjectSource,
 }
 
 #[cfg(not(target_arch = "wasm32"))]
@@ -579,6 +581,8 @@ enum VerifiedObject<'a> {
     Graph(&'a ValidatedGraph),
     #[cfg(feature = "module-authoring-qualification")]
     ModuleBundle(&'a module_authoring::ModuleBundle),
+    #[cfg(feature = "module-authoring-qualification")]
+    ProjectSource(&'a project_authoring::ProjectSource),
 }
 
 #[cfg(not(target_arch = "wasm32"))]
@@ -600,6 +604,8 @@ fn store_verified_at_with_sync(
             bundle.canonical_bytes(),
             ObjectKind::ModuleBundle,
         ),
+        #[cfg(feature = "module-authoring-qualification")]
+        VerifiedObject::ProjectSource(source) => (source.root(), source.canonical_bytes(), ObjectKind::ProjectSource),
     };
     validate_object_id(object_id)?;
     let shard = open_store_shard_at(root, &object_id[..2], true)?;
@@ -690,6 +696,8 @@ fn verify_relative(
         ObjectKind::Graph => MAX_GRAPH_BYTES,
         #[cfg(feature = "module-authoring-qualification")]
         ObjectKind::ModuleBundle => module_authoring::MAX_MODULE_BUNDLE_BYTES,
+        #[cfg(feature = "module-authoring-qualification")]
+        ObjectKind::ProjectSource => project_authoring::MAX_PROJECT_SOURCE_BYTES,
     };
     let bytes = read_limited(File::from(fd), limit)?;
     let actual = hex_sha256(&bytes);
@@ -724,6 +732,11 @@ fn verify_relative(
         ObjectKind::ModuleBundle => {
             module_authoring::ModuleBundle::parse(&bytes)?;
             1
+        }
+        #[cfg(feature = "module-authoring-qualification")]
+        ObjectKind::ProjectSource => {
+            project_authoring::ProjectSource::parse_stored(&bytes).map_err(|e| ClickError::new(e.code, e.detail))?;
+            2
         }
     };
     Ok(ObjectReceipt {

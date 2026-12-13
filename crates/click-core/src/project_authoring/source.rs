@@ -3,7 +3,7 @@ use crate::{module_authoring::ModuleBundle, project_knowledge::ProjectKnowledge}
 use serde_json::{Value, json};
 use std::collections::BTreeSet;
 
-const MAX_SOURCE: usize = 4 * 1024 * 1024;
+pub const MAX_PROJECT_SOURCE_BYTES: usize = 4 * 1024 * 1024;
 const MAX_MANIFEST_FILE: usize = 262_144;
 
 /// A checked data snapshot, not an accepted edit or an owner approval.
@@ -20,8 +20,28 @@ pub struct ProjectSource {
     knowledge: ProjectKnowledge,
 }
 impl ProjectSource {
+    pub fn project_id(&self) -> &str {
+        self.value["manifest"]["project_id"]
+            .as_str()
+            .expect("checked project ID")
+    }
+    // Data validation only. The repository separately checks its pinned project.
+    pub(crate) fn parse_stored(bytes: &[u8]) -> Result<Self> {
+        if bytes.len() > MAX_PROJECT_SOURCE_BYTES {
+            return Err(error("PA_RESOURCE_LIMIT", "source bytes"));
+        }
+        crate::check_json_depth(bytes).map_err(|_| error("PA_RESOURCE_LIMIT", "JSON depth"))?;
+        let strict: crate::StrictValue = serde_json::from_slice(bytes)
+            .map_err(|_| error("PA_WIRE_INVALID", "strict stored JSON"))?;
+        let value = strict.to_json();
+        let id = value["manifest"]["project_id"]
+            .as_str()
+            .ok_or_else(|| error("PA_PROJECT_MISMATCH", "stored project ID"))?;
+        Self::parse(bytes, id)
+    }
+
     pub fn parse(bytes: &[u8], expected_project_id: &str) -> Result<Self> {
-        if bytes.len() > MAX_SOURCE {
+        if bytes.len() > MAX_PROJECT_SOURCE_BYTES {
             return Err(error("PA_RESOURCE_LIMIT", "source bytes"));
         }
         crate::check_json_depth(bytes).map_err(|_| error("PA_RESOURCE_LIMIT", "JSON depth"))?;

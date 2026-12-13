@@ -3,7 +3,11 @@ mod cli;
 mod preparation;
 #[cfg(test)]
 mod preparation_tests;
+mod repository;
+#[cfg(test)]
+mod repository_tests;
 mod source;
+pub use repository::{ProjectRepository, initialize_project_test_repository};
 mod verification;
 pub use verification::ProjectVerification;
 #[cfg(test)]
@@ -13,7 +17,7 @@ pub use cli::{PROJECT_ADMISSION_MAX_BYTES, prepare_admission_test, qualify_admis
 pub use preparation::ProjectPreparation;
 use serde::Serialize;
 use serde_json::Value;
-pub use source::ProjectSource;
+pub use source::{MAX_PROJECT_SOURCE_BYTES, ProjectSource};
 
 #[derive(Debug, Clone, Serialize, PartialEq, Eq)]
 pub struct ProjectError {

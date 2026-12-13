@@ -19,6 +19,46 @@ const RECEIPT_DOMAIN: &str = "clickstack.mutation.receipt";
 const CHECKER_VERSION: &str = "clickstruct-v1";
 const PROOF_LEVEL: &str = "STRUCTURAL_ONLY";
 const MAX_STATE_BYTES: usize = 16 * 1024;
+#[cfg(feature = "module-authoring-qualification")]
+mod project;
+#[cfg(feature = "module-authoring-qualification")]
+pub(crate) use project::{
+    commit_project, open_project_repository, read_project_receipt, read_project_repository,
+};
+
+#[derive(Debug)]
+enum RootProfile {
+    Legacy,
+    #[cfg(feature = "module-authoring-qualification")]
+    Project(String),
+}
+impl RootProfile {
+    fn receipt_limit(&self) -> usize {
+        match self {
+            Self::Legacy => MAX_STATE_BYTES,
+            #[cfg(feature = "module-authoring-qualification")]
+            Self::Project(_) => 294_912,
+        }
+    }
+    fn encode_root(&self, root: &RootRef) -> Result<Vec<u8>, ClickError> {
+        let value = match self {
+            Self::Legacy => serde_json::to_value(RootFile { domain: ROOT_DOMAIN.into(), root: root.clone(), schema_version: 1 }),
+            #[cfg(feature = "module-authoring-qualification")]
+            Self::Project(id) => Ok(serde_json::json!({"domain":"clickstack.project-root-ref", "schema_version":2, "project_id":id,"root":root})),
+        }.map_err(|e| ClickError::new("CANONICAL_ENCODING_FAILED", e.to_string()))?;
+        let mut bytes = serde_json::to_vec(&value)
+            .map_err(|e| ClickError::new("CANONICAL_ENCODING_FAILED", e.to_string()))?;
+        bytes.push(b'\n');
+        Ok(bytes)
+    }
+    fn validate_receipt(&self, body: &ReceiptBody) -> Result<(), ClickError> {
+        match self {
+            Self::Legacy => validate_receipt_shape(body),
+            #[cfg(feature = "module-authoring-qualification")]
+            Self::Project(id) => project::validate_receipt(body, id),
+        }
+    }
+}
 static MUTATION_TEMP_SEQUENCE: AtomicU64 = AtomicU64::new(0);
 
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq, Eq)]
@@ -101,6 +141,7 @@ pub(crate) struct MutationRepositoryHandle {
     state: OwnedFd,
     lock: OwnedFd,
     local_lock: std::sync::Mutex<()>,
+    profile: RootProfile,
     #[cfg(feature = "module-authoring-qualification")]
     display: std::path::PathBuf,
 }
@@ -131,6 +172,7 @@ fn open_repository_in(
         state,
         lock,
         local_lock: std::sync::Mutex::new(()),
+        profile: RootProfile::Legacy,
         #[cfg(feature = "module-authoring-qualification")]
         display: _path.to_path_buf(),
     })
@@ -216,6 +258,7 @@ struct ReceiptContext<'a> {
     name: &'a str,
     bytes: &'a [u8],
     durability: &'a dyn ReceiptDurability,
+    profile: &'a RootProfile,
 }
 
 pub fn mutation_id(expected_root: &RootRef, candidate_root: &str) -> Result<String, ClickError> {
@@ -325,8 +368,13 @@ fn commit_prepared(
         .map_err(|error| ClickError::new("CANONICAL_ENCODING_FAILED", error.to_string()))?;
     let receipt_id = hex_sha256(&receipt_bytes);
     let (receipt_shard, receipt_name) = receipt_location(receipts_fd, supplied_mutation_id)?;
-    let stored_receipt = classify_receipt(&receipt_shard, &receipt_name, &receipt_bytes)?;
-    let current_root = read_root(state_fd)?;
+    let stored_receipt = classify_receipt(
+        &receipt_shard,
+        &receipt_name,
+        &receipt_bytes,
+        &repository.profile,
+    )?;
+    let current_root = read_root_profile(state_fd, &repository.profile)?;
 
     if matches!(
         stored_receipt,
@@ -343,6 +391,7 @@ fn commit_prepared(
                 &receipt_name,
                 &receipt_bytes,
                 receipt_durability,
+                &repository.profile,
             )?;
         } else {
             observe_exact_receipt(
@@ -351,6 +400,7 @@ fn commit_prepared(
                 &receipt_name,
                 &receipt_bytes,
                 receipt_durability,
+                &repository.profile,
             )?;
         }
         let receipt_context = ReceiptContext {
@@ -359,6 +409,7 @@ fn commit_prepared(
             name: &receipt_name,
             bytes: &receipt_bytes,
             durability: receipt_durability,
+            profile: &repository.profile,
         };
         replace_root(state_fd, &candidate_root, &receipt_context, root_io)?;
         return Ok(CommitReceipt {
@@ -384,6 +435,7 @@ fn commit_prepared(
             &receipt_name,
             &receipt_bytes,
             receipt_durability,
+            &repository.profile,
         )?;
         sync_directory_os(state_fd)?;
         return Ok(CommitReceipt {
@@ -613,6 +665,7 @@ fn classify_receipt(
     shard: &OwnedFd,
     name: &str,
     expected: &[u8],
+    profile: &RootProfile,
 ) -> Result<StoredReceipt, ClickError> {
     let fd = match rfs::openat(
         shard,
@@ -628,7 +681,7 @@ fn classify_receipt(
     if FileType::from_raw_mode(stat.st_mode) != FileType::RegularFile {
         return Ok(StoredReceipt::Corrupt);
     }
-    let bytes = match read_bounded(File::from(fd), MAX_STATE_BYTES) {
+    let bytes = match read_bounded(File::from(fd), profile.receipt_limit()) {
         Ok(bytes) => bytes,
         Err(error) if error.code == "RESOURCE_LIMIT_EXCEEDED" => {
             return Ok(StoredReceipt::Corrupt);
@@ -652,7 +705,7 @@ fn classify_receipt(
     if serde_json::to_vec(&body).ok().as_deref() != Some(bytes.as_slice()) {
         return Ok(StoredReceipt::Corrupt);
     }
-    if validate_receipt_shape(&body).is_err() {
+    if profile.validate_receipt(&body).is_err() {
         Ok(StoredReceipt::Corrupt)
     } else {
         Ok(StoredReceipt::Conflicting)
@@ -716,6 +769,7 @@ fn persist_receipt(
     name: &str,
     bytes: &[u8],
     durability: &dyn ReceiptDurability,
+    profile: &RootProfile,
 ) -> Result<(), ClickError> {
     let (temporary_name, temporary_fd) = create_temp(shard, name)?;
     let result = (|| {
@@ -727,12 +781,12 @@ fn persist_receipt(
             Ok(()) => {}
             Err(Errno::EXIST) => {
                 rfs::unlinkat(shard, &temporary_name, AtFlags::empty()).map_err(rustix_error)?;
-                return observe_exact_receipt(receipts, shard, name, bytes, durability);
+                return observe_exact_receipt(receipts, shard, name, bytes, durability, profile);
             }
             Err(error) => return Err(rustix_error(error)),
         }
         rfs::unlinkat(shard, &temporary_name, AtFlags::empty()).map_err(rustix_error)?;
-        observe_exact_receipt(receipts, shard, name, bytes, durability)
+        observe_exact_receipt(receipts, shard, name, bytes, durability, profile)
     })();
     if result.is_err() {
         let _ = rfs::unlinkat(shard, &temporary_name, AtFlags::empty());
@@ -746,6 +800,7 @@ fn observe_exact_receipt(
     name: &str,
     expected: &[u8],
     durability: &dyn ReceiptDurability,
+    profile: &RootProfile,
 ) -> Result<(), ClickError> {
     let fd = rfs::openat(
         shard,
@@ -762,18 +817,20 @@ fn observe_exact_receipt(
         ));
     }
     let file = File::from(fd);
-    let bytes = read_bounded(file.try_clone().map_err(super::io_error)?, MAX_STATE_BYTES).map_err(
-        |error| {
-            if error.code == "RESOURCE_LIMIT_EXCEEDED" {
-                ClickError::new("RECEIPT_CORRUPT", "stored receipt exceeds its byte budget")
-            } else {
-                error
-            }
-        },
-    )?;
+    let bytes = read_bounded(
+        file.try_clone().map_err(super::io_error)?,
+        profile.receipt_limit(),
+    )
+    .map_err(|error| {
+        if error.code == "RESOURCE_LIMIT_EXCEEDED" {
+            ClickError::new("RECEIPT_CORRUPT", "stored receipt exceeds its byte budget")
+        } else {
+            error
+        }
+    })?;
     if bytes != expected {
         return Err(receipt_integrity_error(classify_receipt(
-            shard, name, expected,
+            shard, name, expected, profile,
         )?));
     }
     durability.sync_file(&file)?;
@@ -787,14 +844,7 @@ fn replace_root(
     receipt: &ReceiptContext<'_>,
     root_io: &dyn RootCommitIo,
 ) -> Result<(), ClickError> {
-    let root = RootFile {
-        domain: ROOT_DOMAIN.to_owned(),
-        root: candidate.clone(),
-        schema_version: 1,
-    };
-    let mut bytes = serde_json::to_vec(&root)
-        .map_err(|error| ClickError::new("CANONICAL_ENCODING_FAILED", error.to_string()))?;
-    bytes.push(b'\n');
+    let bytes = receipt.profile.encode_root(candidate)?;
     let (temporary_name, temporary_fd) = create_temp(state, "root")?;
     let mut file = File::from(temporary_fd);
     file.write_all(&bytes).map_err(super::io_error)?;
@@ -828,9 +878,9 @@ fn reconcile_candidate(
     receipt: &ReceiptContext<'_>,
     root_io: &dyn RootCommitIo,
 ) -> Result<(), ClickError> {
-    if read_root(state)? != *candidate
+    if read_root_profile(state, receipt.profile)? != *candidate
         || !matches!(
-            classify_receipt(receipt.shard, receipt.name, receipt.bytes)?,
+            classify_receipt(receipt.shard, receipt.name, receipt.bytes, receipt.profile)?,
             StoredReceipt::Exact
         )
     {
@@ -845,11 +895,15 @@ fn reconcile_candidate(
         receipt.name,
         receipt.bytes,
         receipt.durability,
+        receipt.profile,
     )?;
     root_io.sync_state_during_reconcile(state)
 }
 
 fn read_root(state: &OwnedFd) -> Result<RootRef, ClickError> {
+    read_root_profile(state, &RootProfile::Legacy)
+}
+fn read_root_profile(state: &OwnedFd, profile: &RootProfile) -> Result<RootRef, ClickError> {
     let fd = open_regular_at(state, "root", false)?;
     let bytes = read_bounded(File::from(fd), MAX_STATE_BYTES).map_err(|error| {
         if error.code == "RESOURCE_LIMIT_EXCEEDED" {
@@ -877,6 +931,11 @@ fn read_root(state: &OwnedFd) -> Result<RootRef, ClickError> {
             "root file is not canonical",
         ));
     }
+    #[cfg(feature = "module-authoring-qualification")]
+    if let RootProfile::Project(id) = profile {
+        return project::decode_root(value, id);
+    }
+    let _ = profile;
     let root: RootFile = serde_json::from_value(value)
         .map_err(|_| ClickError::new("UNSAFE_REPOSITORY_PATH", "root schema is invalid"))?;
     if root.domain != ROOT_DOMAIN || root.schema_version != 1 {
@@ -1085,7 +1144,7 @@ mod tests {
         )
         .unwrap();
         assert!(matches!(
-            classify_receipt(&shard, &name, b"different").unwrap(),
+            classify_receipt(&shard, &name, b"different", &RootProfile::Legacy).unwrap(),
             StoredReceipt::Corrupt
         ));
     }
@@ -1250,7 +1309,15 @@ mod tests {
         .unwrap();
         let durability = CountingReceiptDurability::default();
 
-        persist_receipt(&receipts, &shard, &name, &bytes, &durability).unwrap();
+        persist_receipt(
+            &receipts,
+            &shard,
+            &name,
+            &bytes,
+            &durability,
+            &RootProfile::Legacy,
+        )
+        .unwrap();
 
         assert_eq!(durability.files.load(AtomicOrdering::SeqCst), 1);
         assert_eq!(durability.shards.load(AtomicOrdering::SeqCst), 1);

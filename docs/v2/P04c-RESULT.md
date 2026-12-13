@@ -19,6 +19,17 @@ identical calls have one commit and one replay; a missing receipt for a current
 candidate refuses; and changing a test-owned runner after qualification refuses
 before persistence. Configured tool files are never modified by these tests.
 
+## Boundary correction from independent review
+
+The first code candidate allowed an actual admitted profile of depth64 to qualify
+and commit, but recorded receipt readback rejected its extra wrapper depth66.
+The exact actual Native/Wasm qualification/save/read regression failed at recorded
+read before the fix. Project receipts now use the same finite JSON-parser budget
+for validation before persistence, classification and readback. Source/admission
+depth64 and legacy bounds are unchanged. The actual depth64 admission now passes
+qualification, save/readback and exact retry; unreadable audit depth is rejected
+before publication. This is a fixed correctness defect, not a new proof claim.
+
 ## Storage and compatibility evidence
 
 - V2 root/receipt golden identities agree with the independent precode model.
@@ -36,7 +47,11 @@ before persistence. Configured tool files are never modified by these tests.
 - Actual structural and v1 module writes cannot downgrade a v2 project root.
   Legacy graph/module goldens and the original source-built quickstart pass.
 
-## Root verification commands
+After the depth fix: the strengthened actual source-built integration PASS
+(positive plus deeply nested negative input, save/read, retry/races); all five
+focused project-storage tests PASS, including unreadable-depth rejection.
+
+## Root verification commands before the depth followup
 
 - `npm run setup`: PASS, source-built Native and Wasm.
 - `npm test`: 18/18 PASS.

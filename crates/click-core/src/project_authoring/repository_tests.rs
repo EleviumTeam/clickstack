@@ -200,6 +200,18 @@ fn actual_qualified_private_state_project_save_read_and_exact_retry() {
     let profile:VerifierProfile=serde_json::from_value(json!({"id":"private-state-rule-store","scenarios":[{"id":"advance","operations":[{"kind":"command","command_id":"counter.advance","event_id":"a","expected_state_version":0,"input":{}}],"expected":{"ok":true,"projection":{"value":0,"finished":false,"epoch":0,"table_closed":false}}}]})).unwrap();
     let targets: Vec<DeclarationTarget> =
         serde_json::from_value(json!([{"section":"transactions","id":"counter.advance"}])).unwrap();
+    // Actual admitted depth64 becomes evidence65 and receipt66. Both the
+    // successful scenario and the typed-input rejection execute on Native/Wasm.
+    let mut profile = profile;
+    let mut nested = json!(0);
+    for _ in 0..57 {
+        nested = json!({"a":nested});
+    }
+    profile.scenarios.push(serde_json::from_value(json!({"id":"bad-deep-input","operations":[{"kind":"command","command_id":"counter.advance","event_id":"deep","expected_state_version":0,"input":{"unexpected":nested}}],"expected":{"ok":false,"error_code":"CL_TYPE_MISMATCH"}})).unwrap());
+    let admitted = json!({"domain":"clickstack.project-admission","schema_version":2,"authority":"TEST_ONLY_ADMITTED_ROOT","release_authorized":false,"project_id":"counter","source":source.audit(),"task":"Change private increment safely","scope":["operation.000"],"targets":targets,"profile":profile,"toolchain":tools});
+    let admitted_bytes = canonical(&admitted);
+    crate::check_json_depth(&admitted_bytes).unwrap();
+    super::prepare_admission_test(&admitted_bytes, &crate::hex_sha256(&admitted_bytes)).unwrap();
     let prepare = || {
         ProjectPreparation::prepare_test(
             source.clone(),

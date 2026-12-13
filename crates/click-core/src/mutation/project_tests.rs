@@ -288,3 +288,24 @@ fn project_receipts_have_their_own_budget_and_closed_evidence() {
     bad["rule_check"]["execution"]["semantic_trace_sha256"] = json!("b".repeat(64));
     assert!(validate_receipt(&receipt(&body.expected_root, root, &bad, false), "counter").is_err());
 }
+
+#[test]
+fn unreadable_project_audit_depth_is_rejected_before_publication() {
+    let body: ReceiptBody = serde_json::from_value(fixture()["verified_receipt"].clone()).unwrap();
+    let RootRef::Hash { value: root } = &body.candidate_root else {
+        panic!()
+    };
+    let mut evidence = body.verification.clone().unwrap();
+    let mut nested = json!(0);
+    for _ in 0..130 {
+        nested = json!({"a":nested});
+    }
+    evidence["module_verification"]["profile"]["scenarios"][0]["operations"][0]["input"] = nested;
+    assert!(
+        validate_receipt(
+            &receipt(&body.expected_root, root, &evidence, false),
+            "counter"
+        )
+        .is_err()
+    );
+}

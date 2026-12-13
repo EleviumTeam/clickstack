@@ -135,6 +135,16 @@ pub(super) fn validate_receipt(body: &ReceiptBody, id: &str) -> Result<(), Click
                 <= 294_912,
         "project evidence byte budget",
     )?;
+    // Receipts add wrapper levels to an already admitted profile. Validate
+    // against the same finite serde parser used for classification/readback,
+    // before object/receipt/root persistence; do not reapply source depth64.
+    let encoded = serde_json::to_vec(body).map_err(|_| invalid("receipt encoding"))?;
+    let roundtrip: Value =
+        serde_json::from_slice(&encoded).map_err(|_| invalid("receipt parser budget"))?;
+    need(
+        bytes(&roundtrip) == encoded,
+        "canonical readable project receipt",
+    )?;
     let initial = body.proof_level == "INITIAL_PROJECT_ADMISSIBLE";
     need(
         body.expected_root != body.candidate_root
@@ -539,7 +549,6 @@ pub(crate) fn read_project_receipt(
         File::from(open_regular_at(&shard, &mutation_id[2..], false)?),
         repository.profile.receipt_limit(),
     )?;
-    crate::check_json_depth(&data).map_err(|_| invalid("receipt JSON depth"))?;
     let value: Value = serde_json::from_slice(&data).map_err(|_| invalid("receipt JSON"))?;
     need(bytes(&value) == data, "canonical project receipt")?;
     let body: ReceiptBody =

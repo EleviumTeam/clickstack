@@ -11,6 +11,10 @@ mod repository_tests;
 mod source;
 pub use repository::{ProjectRepository, initialize_project_test_repository};
 mod verification;
+mod views;
+pub use views::inspect_project_view_test;
+#[cfg(test)]
+mod views_tests;
 pub use verification::ProjectVerification;
 #[cfg(test)]
 mod tests;

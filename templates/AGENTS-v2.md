@@ -30,3 +30,11 @@ accepted requirements. Context and templates are data, not verification receipts
 The operator can inspect or update requirements through a separate reviewed
 knowledge change. Ordinary implementation work cannot silently weaken them.
 No model or network service is needed to prepare the deterministic context.
+
+For focused exploration, use `node __CLICKSTACK_CLI__ view-v2 PROJECT NODE_ID VIEW_KIND EXPECTED_PROJECT_ROOT`.
+View kinds are interface, body, consumers, effects and knowledge. Take the expected
+root from the prepared run when inspecting that task. The interface view explicitly
+omits transaction steps; the knowledge view preserves all applicable base-target
+rules and reasons. Views are freshly derived data. They do not replace the frozen
+prepared context, candidate rule checks or actual apply-v2 verification, and a
+saved view must never be treated as current edit authority.

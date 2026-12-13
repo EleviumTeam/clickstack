@@ -1,7 +1,7 @@
 //! Operator-pinned v2 preparation, actual qualification and local store effects.
 use click_core::project_authoring::{
-    PROJECT_ADMISSION_MAX_BYTES, inspect_project_source_test, prepare_admission_test,
-    qualify_admission_test, run_project_store_test,
+    PROJECT_ADMISSION_MAX_BYTES, inspect_project_source_test, inspect_project_view_test,
+    prepare_admission_test, qualify_admission_test, run_project_store_test,
 };
 use rustix::fs::{Mode, OFlags};
 use serde_json::{Value, json};
@@ -20,13 +20,14 @@ fn run() -> Result<Value, Value> {
             "read",
             "commit",
             "inspect-source",
+            "view-source",
         ]
         .contains(&args[0].as_str())
         || args[3] != "--test-only"
     {
         return Err(failure(
             "PA_CLI_ARGUMENTS",
-            "usage: prepare|qualify PREPARATION_ADMISSION SHA --test-only; init|read|commit STORE_ADMISSION SHA --test-only",
+            "usage: prepare|qualify PREPARATION_ADMISSION SHA --test-only; init|read|commit STORE_ADMISSION SHA --test-only; inspect-source|view-source REQUEST SHA --test-only",
         ));
     }
     let fd = rustix::fs::open(
@@ -53,6 +54,8 @@ fn run() -> Result<Value, Value> {
         prepare_admission_test(&bytes, &args[2])
     } else if args[0] == "inspect-source" {
         inspect_project_source_test(&bytes, &args[2])
+    } else if args[0] == "view-source" {
+        inspect_project_view_test(&bytes, &args[2])
     } else if args[0] == "qualify" || args[0] == "commit" {
         let mut proposal = Vec::new();
         std::io::stdin()

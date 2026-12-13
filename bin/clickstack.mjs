@@ -69,10 +69,11 @@ function demo(destination){
 try{
  const [action,...args]=process.argv.slice(2);
  if(!action||action==='--help'||action==='help'){
-  console.log('ClickStack 0.1 — verified module edits for coding agents\n\nSetup: npm run setup\nDemo: npm run demo\n\nCommands:\n  init DIRECTORY\n  prepare PROJECT TASK_JSON\n  apply RUN_JSON RUN_SHA256 PROPOSAL_JSON\n  demo [FRESH_DIRECTORY]\n\nV2 project workflow:\n  init-v2 DIRECTORY PROJECT_ID\n  prepare-v2 PROJECT TASK_JSON\n  apply-v2 RUN_JSON RUN_SHA256 PROPOSAL_JSON\n\nOptional team memory:\n  memory migrate\n  memory status PROJECT_ID\n  memory put-revision PROJECT\n  memory get-revision PROJECT_ID PROJECT_ROOT NEW_OUTPUT_JSON\n  memory ingest-run RUN_JSON RUN_SHA256 PROPOSAL_JSON\n  memory get-change PROJECT_ID MUTATION_ID\n  memory model-status\n  memory index-revision PROJECT_ID PROJECT_ROOT\n  memory search PROJECT_ID PROJECT_ROOT QUERY [LIMIT]\n\nSee README.md and docs/WORKFLOW.md.');
+  console.log('ClickStack 0.1 — verified module edits for coding agents\n\nSetup: npm run setup\nDemo: npm run demo\n\nCommands:\n  init DIRECTORY\n  prepare PROJECT TASK_JSON\n  apply RUN_JSON RUN_SHA256 PROPOSAL_JSON\n  demo [FRESH_DIRECTORY]\n\nV2 project workflow:\n  init-v2 DIRECTORY PROJECT_ID\n  view-v2 PROJECT NODE_ID VIEW_KIND [EXPECTED_PROJECT_ROOT]\n  prepare-v2 PROJECT TASK_JSON\n  apply-v2 RUN_JSON RUN_SHA256 PROPOSAL_JSON\n\nOptional team memory:\n  memory migrate\n  memory status PROJECT_ID\n  memory put-revision PROJECT\n  memory get-revision PROJECT_ID PROJECT_ROOT NEW_OUTPUT_JSON\n  memory ingest-run RUN_JSON RUN_SHA256 PROPOSAL_JSON\n  memory get-change PROJECT_ID MUTATION_ID\n  memory model-status\n  memory index-revision PROJECT_ID PROJECT_ROOT\n  memory search PROJECT_ID PROJECT_ROOT QUERY [LIMIT]\n\nSee README.md and docs/WORKFLOW.md.');
  }else{
   let value;
   if(action==='memory')value=await (await import('../tools/team-memory/cli.mjs')).runMemory(args);
+  else if(action==='view-v2'&&(args.length===3||args.length===4))value=await (await import('../tools/project-authoring/views.mjs')).viewProject(...args);
   else if(action==='init-v2'&&args.length===2)value=initProject(...args);
   else if(action==='prepare-v2'&&args.length===2)value=prepareProject(...args);
   else if(action==='apply-v2'&&args.length===3)value=applyProject(...args);

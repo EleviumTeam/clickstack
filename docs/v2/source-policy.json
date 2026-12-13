@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "code_baseline": "e221a22fed8631160a276be076aa0546b7c324ca",
+  "code_baseline": "0f48a398179da4d37fc9b284a915852d3b6a83b9",
   "sources": [
     {
       "id": "architecture",
@@ -904,6 +904,62 @@
       "path": "crates/click-core/src/module_authoring/tests.rs",
       "role": "accepted_evidence",
       "precedence": 425
+    },
+    {
+      "id": "release-reproducibility-contract",
+      "base": "design",
+      "path": "docs/v2/P12-RELEASE-REPRODUCIBILITY.md",
+      "role": "normative",
+      "precedence": 440
+    },
+    {
+      "id": "workspace-cargo",
+      "base": "code",
+      "path": "Cargo.toml",
+      "role": "accepted_evidence",
+      "precedence": 441
+    },
+    {
+      "id": "workspace-cargo-lock",
+      "base": "code",
+      "path": "Cargo.lock",
+      "role": "accepted_evidence",
+      "precedence": 442
+    },
+    {
+      "id": "node-lock",
+      "base": "code",
+      "path": "package-lock.json",
+      "role": "accepted_evidence",
+      "precedence": 443
+    },
+    {
+      "id": "public-readme",
+      "base": "code",
+      "path": "README.md",
+      "role": "accepted_evidence",
+      "precedence": 444
+    },
+    {
+      "id": "legacy-demo-test",
+      "base": "code",
+      "path": "tests/workflow.test.mjs",
+      "role": "accepted_evidence",
+      "precedence": 445
+    },
+    {
+      "id": "current-db-harness",
+      "base": "code",
+      "path": "scripts/tests/team-memory-db.mjs",
+      "role": "accepted_evidence",
+      "precedence": 446
+    },
+    {
+      "id": "current-pinned-dependencies",
+      "base": "code",
+      "path": "docs/v2/P05-DEPENDENCIES.json",
+      "role": "accepted_evidence",
+      "precedence": 447
     }
   ]
 }

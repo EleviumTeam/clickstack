@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "code_baseline": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
+  "code_baseline": "522073efd5d24ba29b15a38b8734ee36428fccfc",
   "sources": [
     {
       "id": "architecture",
@@ -295,6 +295,55 @@
       "path": "bin/clickstack.mjs",
       "role": "accepted_evidence",
       "precedence": 194
+    },
+    {
+      "id": "rule-evaluation-contract",
+      "base": "design",
+      "path": "docs/v2/P04-VERIFICATION.md",
+      "role": "normative",
+      "precedence": 210
+    },
+    {
+      "id": "rule-evaluation-schema",
+      "base": "design",
+      "path": "docs/v2/state-rule-evaluation.schema.json",
+      "role": "normative",
+      "precedence": 211
+    },
+    {
+      "id": "rule-evaluation-fixture",
+      "base": "design",
+      "path": "docs/v2/state-rule-evaluation.fixture.json",
+      "role": "accepted_evidence",
+      "precedence": 212
+    },
+    {
+      "id": "rule-evaluation-cases",
+      "base": "design",
+      "path": "docs/v2/state-rule-evaluation.cases.json",
+      "role": "accepted_evidence",
+      "precedence": 213
+    },
+    {
+      "id": "rule-evaluation-reference",
+      "base": "design",
+      "path": "scripts/tests/state-rule-evaluation-contract.py",
+      "role": "normative",
+      "precedence": 214
+    },
+    {
+      "id": "state-model",
+      "base": "code",
+      "path": "crates/click-core/src/language/model.rs",
+      "role": "accepted_evidence",
+      "precedence": 220
+    },
+    {
+      "id": "state-api",
+      "base": "code",
+      "path": "crates/click-core/src/language/mod.rs",
+      "role": "accepted_evidence",
+      "precedence": 221
     }
   ]
 }

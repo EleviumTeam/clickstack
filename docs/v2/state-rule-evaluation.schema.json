@@ -1,0 +1,67 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "domain",
+    "schema_version",
+    "source_root",
+    "knowledge_revision",
+    "state_sha256",
+    "checks",
+    "all_hold",
+    "complete",
+    "proof_level"
+  ],
+  "properties": {
+    "domain": {
+      "const": "clickstack.state-rule-evaluation"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "source_root": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "knowledge_revision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "state_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "checks": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rule_id",
+          "holds"
+        ],
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]{1,96}$"
+          },
+          "holds": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "all_hold": {
+      "type": "boolean"
+    },
+    "complete": {
+      "const": true
+    },
+    "proof_level": {
+      "const": "TYPED_STATE_RULE_EVALUATION_NOT_EXECUTION"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clickstack.dev/contracts/state-rule-evaluation.schema.json"
+}

@@ -1,0 +1,394 @@
+[
+  {
+    "id": "bool-false",
+    "predicate": {
+      "kind": "bool",
+      "value": false
+    },
+    "state": {
+      "epoch": 0,
+      "finished": false,
+      "table_closed": false,
+      "value": 0
+    },
+    "expected": false
+  },
+  {
+    "id": "not-false",
+    "predicate": {
+      "kind": "not",
+      "value": {
+        "kind": "bool",
+        "value": false
+      }
+    },
+    "state": {
+      "epoch": 0,
+      "finished": false,
+      "table_closed": false,
+      "value": 0
+    },
+    "expected": true
+  },
+  {
+    "id": "all",
+    "predicate": {
+      "kind": "all",
+      "values": [
+        {
+          "kind": "bool",
+          "value": true
+        },
+        {
+          "kind": "not",
+          "value": {
+            "kind": "bool",
+            "value": false
+          }
+        }
+      ]
+    },
+    "state": {
+      "epoch": 0,
+      "finished": false,
+      "table_closed": false,
+      "value": 0
+    },
+    "expected": true
+  },
+  {
+    "id": "any",
+    "predicate": {
+      "kind": "any",
+      "values": [
+        {
+          "kind": "bool",
+          "value": false
+        },
+        {
+          "kind": "bool",
+          "value": true
+        }
+      ]
+    },
+    "state": {
+      "epoch": 0,
+      "finished": false,
+      "table_closed": false,
+      "value": 0
+    },
+    "expected": true
+  },
+  {
+    "id": "eq-numeric",
+    "predicate": {
+      "kind": "eq",
+      "left": {
+        "kind": "state",
+        "field": "value"
+      },
+      "right": {
+        "kind": "u64",
+        "value": 0
+      }
+    },
+    "state": {
+      "epoch": 0,
+      "finished": false,
+      "table_closed": false,
+      "value": 0
+    },
+    "expected": true
+  },
+  {
+    "id": "eq-bool",
+    "predicate": {
+      "kind": "eq",
+      "left": {
+        "kind": "state",
+        "field": "finished"
+      },
+      "right": {
+        "kind": "bool",
+        "value": false
+      }
+    },
+    "state": {
+      "epoch": 0,
+      "finished": false,
+      "table_closed": false,
+      "value": 0
+    },
+    "expected": true
+  },
+  {
+    "id": "lt",
+    "predicate": {
+      "kind": "lt",
+      "left": {
+        "kind": "state",
+        "field": "value"
+      },
+      "right": {
+        "kind": "u64",
+        "value": 1
+      }
+    },
+    "state": {
+      "epoch": 0,
+      "finished": false,
+      "table_closed": false,
+      "value": 0
+    },
+    "expected": true
+  },
+  {
+    "id": "lte",
+    "predicate": {
+      "kind": "lte",
+      "left": {
+        "kind": "state",
+        "field": "value"
+      },
+      "right": {
+        "kind": "u64",
+        "value": 0
+      }
+    },
+    "state": {
+      "epoch": 0,
+      "finished": false,
+      "table_closed": false,
+      "value": 0
+    },
+    "expected": true
+  },
+  {
+    "id": "is-true",
+    "predicate": {
+      "kind": "is_true",
+      "value": {
+        "kind": "state",
+        "field": "finished"
+      }
+    },
+    "state": {
+      "epoch": 0,
+      "finished": false,
+      "table_closed": false,
+      "value": 0
+    },
+    "expected": false
+  },
+  {
+    "id": "outside-bound-constant",
+    "predicate": {
+      "kind": "lte",
+      "left": {
+        "kind": "state",
+        "field": "value"
+      },
+      "right": {
+        "kind": "u64",
+        "value": 200
+      }
+    },
+    "state": {
+      "epoch": 0,
+      "finished": false,
+      "table_closed": false,
+      "value": 0
+    },
+    "expected": true
+  },
+  {
+    "id": "outside-bound-constant-left",
+    "predicate": {
+      "kind": "lt",
+      "left": {
+        "kind": "u64",
+        "value": 200
+      },
+      "right": {
+        "kind": "state",
+        "field": "value"
+      }
+    },
+    "state": {
+      "epoch": 0,
+      "finished": false,
+      "table_closed": false,
+      "value": 0
+    },
+    "expected": false
+  },
+  {
+    "id": "wrong-family",
+    "predicate": {
+      "kind": "eq",
+      "left": {
+        "kind": "state",
+        "field": "finished"
+      },
+      "right": {
+        "kind": "u64",
+        "value": 0
+      }
+    },
+    "state": {
+      "epoch": 0,
+      "finished": false,
+      "table_closed": false,
+      "value": 0
+    },
+    "expected": "ERROR"
+  },
+  {
+    "id": "unknown-field",
+    "predicate": {
+      "kind": "eq",
+      "left": {
+        "kind": "state",
+        "field": "missing"
+      },
+      "right": {
+        "kind": "u64",
+        "value": 0
+      }
+    },
+    "state": {
+      "epoch": 0,
+      "finished": false,
+      "table_closed": false,
+      "value": 0
+    },
+    "expected": "ERROR"
+  },
+  {
+    "id": "hidden-bad-branch",
+    "predicate": {
+      "kind": "any",
+      "values": [
+        {
+          "kind": "bool",
+          "value": true
+        },
+        {
+          "kind": "eq",
+          "left": {
+            "kind": "state",
+            "field": "missing"
+          },
+          "right": {
+            "kind": "u64",
+            "value": 0
+          }
+        }
+      ]
+    },
+    "state": {
+      "epoch": 0,
+      "finished": false,
+      "table_closed": false,
+      "value": 0
+    },
+    "expected": "ERROR"
+  },
+  {
+    "id": "unknown-operator",
+    "predicate": {
+      "kind": "host_call"
+    },
+    "state": {
+      "epoch": 0,
+      "finished": false,
+      "table_closed": false,
+      "value": 0
+    },
+    "expected": "ERROR"
+  },
+  {
+    "id": "missing-state-field",
+    "predicate": {
+      "kind": "lte",
+      "left": {
+        "kind": "state",
+        "field": "value"
+      },
+      "right": {
+        "kind": "u64",
+        "value": 4
+      }
+    },
+    "state": {
+      "epoch": 0,
+      "table_closed": false,
+      "value": 0
+    },
+    "expected": "ERROR"
+  },
+  {
+    "id": "extra-state-field",
+    "predicate": {
+      "kind": "lte",
+      "left": {
+        "kind": "state",
+        "field": "value"
+      },
+      "right": {
+        "kind": "u64",
+        "value": 4
+      }
+    },
+    "state": {
+      "epoch": 0,
+      "finished": false,
+      "table_closed": false,
+      "value": 0,
+      "extra": 0
+    },
+    "expected": "ERROR"
+  },
+  {
+    "id": "wrong-state-type",
+    "predicate": {
+      "kind": "lte",
+      "left": {
+        "kind": "state",
+        "field": "value"
+      },
+      "right": {
+        "kind": "u64",
+        "value": 4
+      }
+    },
+    "state": {
+      "epoch": 0,
+      "finished": false,
+      "table_closed": false,
+      "value": "0"
+    },
+    "expected": "ERROR"
+  },
+  {
+    "id": "out-of-range-state",
+    "predicate": {
+      "kind": "lte",
+      "left": {
+        "kind": "state",
+        "field": "value"
+      },
+      "right": {
+        "kind": "u64",
+        "value": 4
+      }
+    },
+    "state": {
+      "epoch": 0,
+      "finished": false,
+      "table_closed": false,
+      "value": 101
+    },
+    "expected": "ERROR"
+  }
+]

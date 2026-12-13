@@ -64,7 +64,8 @@ were used; they were stopped afterward.001/002 migration bytes/checksums and
 Rust/native/Wasm semantics are unchanged. No shared DB, customer chat, real model
 call, download, source-application repository or public release was involved.
 
-Independent exact-commit code/security review remains required. On-demand views,
+Independent code/security review accepted exacte8877b90fc2b8862d7b316656dd98a2e45ff8b9f
+with zero P0/P1/P2 findings after the identity correction. On-demand views,
 evolution, combined-current-root convergence, compositional verification,
 fresh cross-platform acceptance and version2.0 publication remain separate.
 
@@ -76,4 +77,5 @@ are refused. A real low-privilege SQL insert with matching row/body/payload SHA
 but substituted native IDs is also refused by checked fetch. The corrected four
 local groups and complete44-group dedicated DB profile pass. This remains data
 consistency checking, not qualification or attestation from serialized JSON.
-The successor exact-commit independent review is pending.
+The successor exact-commit independent review accepted the correction and
+independently passed all44 real DB groups and four local Native/Wasm groups.

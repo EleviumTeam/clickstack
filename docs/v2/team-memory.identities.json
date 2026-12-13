@@ -1,0 +1,20 @@
+{
+  "request_sha256": "6981b58b92015375ad80e8612902073dbd235c17f489e779b45bb3136b36e983",
+  "summary_sha256": "dfe30ffef1e68ec354f9afd9eebe35d2936ffc1c9434b9bab3e8f64f57be8a34",
+  "project_root": "9f43d0c5e7289dbd4deaf8d9a1d862b1d0eb1465fe1046e172d0ab52ba32b231",
+  "knowledge_revision": "f7ef5873b67dc325f3489222e42359fa8cc6a4fffa3d22e65a0fbe0d7a09620e",
+  "records": [
+    {
+      "kind": "decision",
+      "id": "decision.value-limit",
+      "status": "accepted",
+      "content_sha256": "d29b3452e980c35403c71d044c870cf8a7dc6096951ecd9e98b00b322092d874"
+    },
+    {
+      "kind": "rule",
+      "id": "rule.value-limit",
+      "status": "accepted",
+      "content_sha256": "d487a9ee8ececc5e854faffa7b52e1460ceb1a8c86695257acafb8c49dfb3aac"
+    }
+  ]
+}

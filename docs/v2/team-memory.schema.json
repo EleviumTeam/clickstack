@@ -1,0 +1,87 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request",
+    "summary"
+  ],
+  "properties": {
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "schema_version",
+        "project_id",
+        "source"
+      ],
+      "properties": {
+        "domain": {
+          "const": "clickstack.project-source-inspection"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]{1,96}$"
+        },
+        "source": {
+          "$ref": "project-source.schema.json"
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "schema_version",
+        "project_id",
+        "project_root",
+        "module_root",
+        "module_source_root",
+        "knowledge_revision",
+        "authority",
+        "release_authorized"
+      ],
+      "properties": {
+        "domain": {
+          "const": "clickstack.project-source-summary"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]{1,96}$"
+        },
+        "project_root": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "module_root": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "module_source_root": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "knowledge_revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "authority": {
+          "const": "DATA_SNAPSHOT_ONLY"
+        },
+        "release_authorized": {
+          "const": false
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clickstack.dev/contracts/team-memory.schema.json",
+  "description": "Native source inspection and derived revision data. No qualification or database authorization is encoded here."
+}

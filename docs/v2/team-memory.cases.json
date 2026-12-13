@@ -1,0 +1,182 @@
+{
+  "memberships": [
+    {
+      "principal": "writer-counter",
+      "project_id": "counter",
+      "can_write": true
+    },
+    {
+      "principal": "writer-other",
+      "project_id": "other",
+      "can_write": true
+    },
+    {
+      "principal": "reader-counter",
+      "project_id": "counter",
+      "can_write": false
+    }
+  ],
+  "authorization": [
+    {
+      "principal": "writer-counter",
+      "project_id": "counter",
+      "action": "read",
+      "allowed": true
+    },
+    {
+      "principal": "writer-counter",
+      "project_id": "counter",
+      "action": "insert",
+      "allowed": true
+    },
+    {
+      "principal": "writer-counter",
+      "project_id": "other",
+      "action": "read",
+      "allowed": false
+    },
+    {
+      "principal": "writer-counter",
+      "project_id": "other",
+      "action": "insert",
+      "allowed": false
+    },
+    {
+      "principal": "writer-other",
+      "project_id": "other",
+      "action": "insert",
+      "allowed": true
+    },
+    {
+      "principal": "writer-other",
+      "project_id": "counter",
+      "action": "read",
+      "allowed": false
+    },
+    {
+      "principal": "reader-counter",
+      "project_id": "counter",
+      "action": "read",
+      "allowed": true
+    },
+    {
+      "principal": "reader-counter",
+      "project_id": "counter",
+      "action": "insert",
+      "allowed": false
+    },
+    {
+      "principal": "outsider",
+      "project_id": "counter",
+      "action": "read",
+      "allowed": false
+    },
+    {
+      "principal": "outsider",
+      "project_id": "counter",
+      "action": "insert",
+      "allowed": false
+    },
+    {
+      "principal": "writer-counter",
+      "project_id": "counter",
+      "action": "update",
+      "allowed": false
+    },
+    {
+      "principal": "writer-counter",
+      "project_id": "counter",
+      "action": "delete",
+      "allowed": false
+    },
+    {
+      "principal": "writer-counter",
+      "project_id": "counter",
+      "action": "truncate",
+      "allowed": false
+    },
+    {
+      "principal": "writer-counter",
+      "project_id": "counter",
+      "action": "grant",
+      "allowed": false
+    },
+    {
+      "principal": "writer-counter",
+      "project_id": "counter",
+      "action": "ddl",
+      "allowed": false
+    },
+    {
+      "principal": "writer-counter",
+      "effective_role": "writer-other",
+      "caller_project_guc": "other",
+      "project_id": "other",
+      "action": "read",
+      "allowed": false
+    },
+    {
+      "principal": "outsider",
+      "caller_principal": "writer-counter",
+      "project_id": "counter",
+      "action": "read",
+      "allowed": false
+    }
+  ],
+  "transactions": [
+    {
+      "existing": "absent",
+      "records": "absent",
+      "effect": "committed",
+      "expected": "STORED"
+    },
+    {
+      "existing": "exact",
+      "records": "complete",
+      "effect": "committed",
+      "expected": "ALREADY_STORED"
+    },
+    {
+      "existing": "exact",
+      "records": "missing",
+      "effect": "committed",
+      "expected": "STORED"
+    },
+    {
+      "existing": "conflicting",
+      "records": "complete",
+      "effect": "not_attempted",
+      "expected": "CONFLICT"
+    },
+    {
+      "existing": "exact",
+      "records": "conflicting",
+      "effect": "not_attempted",
+      "expected": "CONFLICT"
+    },
+    {
+      "existing": "absent",
+      "records": "absent",
+      "effect": "rolled_back_before_commit",
+      "expected": "FAILED"
+    },
+    {
+      "existing": "absent",
+      "records": "absent",
+      "effect": "commit_ack_lost",
+      "expected": "OUTCOME_UNKNOWN"
+    },
+    {
+      "existing": "exact",
+      "records": "complete",
+      "effect": "commit_ack_lost",
+      "expected": "OUTCOME_UNKNOWN"
+    },
+    {
+      "existing": "exact",
+      "records": "complete",
+      "effect": "known_reject",
+      "expected": "FAILED"
+    }
+  ]
+}

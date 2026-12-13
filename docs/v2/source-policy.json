@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "code_baseline": "93290fa901349c606c9a4c74ae316d6f6659fe93",
+  "code_baseline": "961edf49a28d3b0f70b20e6b914a5fcc658dc041",
   "sources": [
     {
       "id": "architecture",
@@ -547,6 +547,83 @@
       "path": "docs/v2/P04c-RESULT.md",
       "role": "accepted_evidence",
       "precedence": 287
+    },
+    {
+      "id": "team-memory-contract",
+      "base": "design",
+      "path": "docs/v2/P05-TEAM-MEMORY.md",
+      "role": "normative",
+      "precedence": 300
+    },
+    {
+      "id": "team-memory-schema",
+      "base": "design",
+      "path": "docs/v2/team-memory.schema.json",
+      "role": "normative",
+      "precedence": 301
+    },
+    {
+      "id": "team-memory-fixture",
+      "base": "design",
+      "path": "docs/v2/team-memory.fixture.json",
+      "role": "accepted_evidence",
+      "precedence": 302
+    },
+    {
+      "id": "team-memory-identities",
+      "base": "design",
+      "path": "docs/v2/team-memory.identities.json",
+      "role": "accepted_evidence",
+      "precedence": 303
+    },
+    {
+      "id": "team-memory-model-cases",
+      "base": "design",
+      "path": "docs/v2/team-memory.cases.json",
+      "role": "accepted_evidence",
+      "precedence": 304
+    },
+    {
+      "id": "team-memory-reference",
+      "base": "design",
+      "path": "scripts/tests/team-memory-contract.py",
+      "role": "normative",
+      "precedence": 305
+    },
+    {
+      "id": "team-memory-dependencies",
+      "base": "design",
+      "path": "docs/v2/P05-DEPENDENCIES.json",
+      "role": "normative",
+      "precedence": 306
+    },
+    {
+      "id": "node-package-baseline",
+      "base": "code",
+      "path": "package.json",
+      "role": "accepted_evidence",
+      "precedence": 310
+    },
+    {
+      "id": "project-node-guards",
+      "base": "code",
+      "path": "tools/project-authoring/common.mjs",
+      "role": "accepted_evidence",
+      "precedence": 311
+    },
+    {
+      "id": "project-node-application",
+      "base": "code",
+      "path": "tools/project-authoring/application.mjs",
+      "role": "accepted_evidence",
+      "precedence": 312
+    },
+    {
+      "id": "project-application-accepted-evidence",
+      "base": "code",
+      "path": "docs/v2/P04d-RESULT.md",
+      "role": "accepted_evidence",
+      "precedence": 313
     }
   ]
 }

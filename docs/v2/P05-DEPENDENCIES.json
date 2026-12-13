@@ -1,0 +1,22 @@
+{
+  "verified_date": "2026-12-13",
+  "driver": {
+    "package": "pg",
+    "version": "8.23.1",
+    "integrity": "sha512-aL96AHANtWjPLDOLqnhx+ngp9+UK7ETEU8VJrDCGvsSSi/mGLcWYsS6Herg7lmaBJe4uwrfqsa7gTEFaSizDoQ==",
+    "engines_node": ">=16.0.0",
+    "source": "https://registry.npmjs.org/pg/8.23.1"
+  },
+  "database_profile": {
+    "postgres_major": 19,
+    "pgvector": "1.0.0",
+    "image_tag": "pgvector/pgvector:1.0.0-pg19",
+    "image_index": "pgvector/pgvector@sha256:982950097fbc56a7e66f3e2a064d767c7421bd58cf879d9ea1e4be403e2bb837",
+    "platform_digests": {
+      "linux/amd64": "sha256:c71e395d8274c161cbf7007138594676f3821bcab233632d51183cc996e63c40",
+      "linux/arm64": "sha256:7bf7f2ab25798b54990a32f6cce30b1327cad7b7eade4bc7354bbcbab19999cd"
+    },
+    "source": "https://github.com/pgvector/pgvector",
+    "proof": "REGISTRY_METADATA_ONLY_NOT_RUNNING_DATABASE"
+  }
+}

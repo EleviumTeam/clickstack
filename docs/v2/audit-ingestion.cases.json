@@ -1,0 +1,23 @@
+{
+  "schema_version":1,
+  "authority":"DESIGN_MODEL_ONLY",
+  "cases":[
+    {"name":"missing configuration","events":["preflight_deny"],"result":"NOT_COMMITTED"},
+    {"name":"foreign scope","events":["preflight_deny"],"result":"NOT_COMMITTED"},
+    {"name":"read-only scope","events":["preflight_deny"],"result":"NOT_COMMITTED"},
+    {"name":"schema2 requires explicit upgrade","events":["preflight_deny"],"result":"NOT_COMMITTED"},
+    {"name":"hidden rule fails native execution","events":["preflight","native_reject"],"result":"NOT_COMMITTED"},
+    {"name":"lost local acknowledgement","events":["preflight","native_unknown"],"result":"LOCAL_OUTCOME_UNKNOWN"},
+    {"name":"DB begin fails after local proof","events":["preflight","native_ack","db_failure"],"result":"LOCAL_VERIFIED_MEMORY_PENDING"},
+    {"name":"membership revoked after preflight","events":["preflight","native_ack","begin","db_failure"],"result":"LOCAL_VERIFIED_MEMORY_PENDING"},
+    {"name":"candidate rows fail","events":["preflight","native_ack","begin","sources","db_failure"],"result":"LOCAL_VERIFIED_MEMORY_PENDING"},
+    {"name":"audit duplicate conflicts","events":["preflight","native_ack","begin","sources","conflict"],"result":"LOCAL_VERIFIED_MEMORY_PENDING"},
+    {"name":"successful atomic source/audit","events":["preflight","native_ack","begin","sources","audit","commit_ack"],"result":"RECORDED"},
+    {"name":"lost database acknowledgement","events":["preflight","native_ack","begin","sources","audit","commit_unknown"],"result":"LOCAL_VERIFIED_MEMORY_UNKNOWN"},
+    {"name":"reconcile complete identical rows","events":["preflight","native_ack","begin","identical","commit_ack"],"result":"ALREADY_RECORDED"},
+    {"name":"cannot import audit JSON as native proof","events":["preflight","serialized_pass"],"result":"INVALID_TRACE"},
+    {"name":"cannot ingest before local proof","events":["preflight","begin"],"result":"INVALID_TRACE"},
+    {"name":"cannot commit sources without audit","events":["preflight","native_ack","begin","sources","commit_ack"],"result":"INVALID_TRACE"},
+    {"name":"cannot claim audit without sources","events":["preflight","native_ack","begin","audit"],"result":"INVALID_TRACE"}
+  ]
+}

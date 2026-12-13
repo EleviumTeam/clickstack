@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "code_baseline": "2db66f9bd0d1c1986d8a41931c0bf600d4cc721d",
+  "code_baseline": "0ef66feefd2df100cd6717138288017e3c38af57",
   "sources": [
     {
       "id": "architecture",
@@ -701,6 +701,48 @@
       "path": "scripts/tests/team-memory-db.mjs",
       "role": "accepted_evidence",
       "precedence": 336
+    },
+    {
+      "id": "audit-ingestion-contract",
+      "base": "design",
+      "path": "docs/v2/P07-AUDIT-INGESTION.md",
+      "role": "normative",
+      "precedence": 340
+    },
+    {
+      "id": "audit-ingestion-cases",
+      "base": "design",
+      "path": "docs/v2/audit-ingestion.cases.json",
+      "role": "accepted_evidence",
+      "precedence": 341
+    },
+    {
+      "id": "audit-ingestion-model",
+      "base": "design",
+      "path": "scripts/tests/audit-ingestion-contract.py",
+      "role": "normative",
+      "precedence": 342
+    },
+    {
+      "id": "memory-schema-v2",
+      "base": "code",
+      "path": "tools/team-memory/migrations/002-embeddings.sql",
+      "role": "accepted_evidence",
+      "precedence": 350
+    },
+    {
+      "id": "memory-retrieval",
+      "base": "code",
+      "path": "tools/team-memory/retrieval.mjs",
+      "role": "accepted_evidence",
+      "precedence": 351
+    },
+    {
+      "id": "shared-canonical-parser",
+      "base": "code",
+      "path": "tools/modules/source.mjs",
+      "role": "accepted_evidence",
+      "precedence": 352
     }
   ]
 }

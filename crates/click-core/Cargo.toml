@@ -31,5 +31,10 @@ required-features = ["module-authoring-qualification"]
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 rustix.workspace = true
 
+[[bin]]
+name = "clickstack-project-authoring"
+path = "src/bin/clickstack-project-authoring.rs"
+required-features = ["module-authoring-qualification"]
+
 [dev-dependencies]
 tempfile.workspace = true

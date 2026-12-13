@@ -4,6 +4,7 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {root,canonical,sha,read,load,gitEnv,command,privateDir} from '../scripts/common.mjs';
 import {exact} from '../tools/modules/source.mjs';
+import {initProject,prepareProject} from '../tools/project-authoring/workflow.mjs';
 
 const workflow=path.join(root,'tools/module-authoring/workflow.mjs');
 const cli=path.join(root,'bin/clickstack.mjs');
@@ -67,10 +68,12 @@ function demo(destination){
 try{
  const [action,...args]=process.argv.slice(2);
  if(!action||action==='--help'||action==='help'){
-  console.log('ClickStack 0.1 — verified module edits for coding agents\n\nSetup: npm run setup\nDemo: npm run demo\n\nCommands:\n  init DIRECTORY\n  prepare PROJECT TASK_JSON\n  apply RUN_JSON RUN_SHA256 PROPOSAL_JSON\n  demo [FRESH_DIRECTORY]\n\nSee README.md and docs/WORKFLOW.md.');
+  console.log('ClickStack 0.1 — verified module edits for coding agents\n\nSetup: npm run setup\nDemo: npm run demo\n\nCommands:\n  init DIRECTORY\n  prepare PROJECT TASK_JSON\n  apply RUN_JSON RUN_SHA256 PROPOSAL_JSON\n  demo [FRESH_DIRECTORY]\n\nExperimental v2 preparation:\n  init-v2 DIRECTORY PROJECT_ID\n  prepare-v2 PROJECT TASK_JSON\n\nSee README.md and docs/WORKFLOW.md.');
  }else{
   let value;
-  if(action==='init'&&args.length===1)value=init(...args);
+  if(action==='init-v2'&&args.length===2)value=initProject(...args);
+  else if(action==='prepare-v2'&&args.length===2)value=prepareProject(...args);
+  else if(action==='init'&&args.length===1)value=init(...args);
   else if(action==='prepare'&&args.length===2)value=prepare(...args);
   else if(action==='apply'&&args.length===3)value=invoke('apply',args);
   else if(action==='demo'&&args.length<=1)value=demo(...args);

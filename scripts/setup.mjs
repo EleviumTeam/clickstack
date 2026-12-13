@@ -24,5 +24,8 @@ try{
    wasm_identity:pin(path.join(runtime,'wasm-identity.json')),runner:pin(path.join(root,'tools/wasm/run-clickstack-language.mjs')),
    runner_helper:pin(path.join(root,'tools/wasm/language-build-profile.mjs'))}};
  fs.writeFileSync(path.join(local,'toolchain.json'),canonical(config)+'\n',{mode:0o600});
+ const projectConfig={domain:'clickstack.project-tools',schema_version:2,
+  host:pin(path.join(root,'target/release/clickstack-project-authoring')),toolchain:config.toolchain};
+ fs.writeFileSync(path.join(local,'project-toolchain.json'),canonical(projectConfig)+'\n',{mode:0o600});
  console.log(canonical({ok:true,status:'READY',next:'npm run demo',native_sha256:config.toolchain.native.sha256,wasm_sha256:config.toolchain.wasm.sha256}));
 }catch(error){console.error(error.message);process.exitCode=1;}

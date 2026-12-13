@@ -1,0 +1,196 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "selection",
+    "verification"
+  ],
+  "properties": {
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rules",
+        "decisions"
+      ],
+      "properties": {
+        "rules": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "knowledge-contract.schema.json#/$defs/rule"
+          }
+        },
+        "decisions": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "knowledge-contract.schema.json#/$defs/decision"
+          }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "schema_version",
+        "authority",
+        "release_authorized",
+        "status",
+        "preparation_id",
+        "base_project_root",
+        "candidate_project_root",
+        "knowledge_revision",
+        "module_verification",
+        "rule_check"
+      ],
+      "properties": {
+        "domain": {
+          "const": "clickstack.project-verification"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "authority": {
+          "const": "TEST_ONLY_ADMITTED_ROOT"
+        },
+        "release_authorized": {
+          "const": false
+        },
+        "status": {
+          "const": "PASS"
+        },
+        "preparation_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "base_project_root": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "candidate_project_root": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "knowledge_revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "module_verification": {
+          "type": "object"
+        },
+        "rule_check": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "compiler_version",
+            "selection_sha256",
+            "rule_ids",
+            "decision_ids",
+            "base_graph_id",
+            "candidate_graph_id",
+            "initial",
+            "guarded_program_sha256",
+            "execution",
+            "proof_level"
+          ],
+          "properties": {
+            "compiler_version": {
+              "const": "clickstack.rule-guards/1"
+            },
+            "selection_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "rule_ids": {
+              "type": "array",
+              "maxItems": 256,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._-]{1,96}$"
+              }
+            },
+            "decision_ids": {
+              "type": "array",
+              "maxItems": 256,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9._-]{1,96}$"
+              }
+            },
+            "base_graph_id": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "candidate_graph_id": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "initial": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "mode",
+                    "all_hold",
+                    "state_sha256"
+                  ],
+                  "properties": {
+                    "mode": {
+                      "const": "INITIAL_TYPED_RULE_EVALUATION"
+                    },
+                    "all_hold": {
+                      "const": true
+                    },
+                    "state_sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  }
+                }
+              ]
+            },
+            "guarded_program_sha256": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              ]
+            },
+            "execution": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object"
+                }
+              ]
+            },
+            "proof_level": {
+              "enum": [
+                "SCENARIO_TRANSITION_RULE_CHECKS",
+                "NO_SELECTED_RULES"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clickstack.dev/contracts/project-verification.schema.json",
+  "description": "Synthetic qualification audit/selection shape. Serialized PASS data grants no checked-stage authority; actual construction runs source-built Native/Wasm."
+}

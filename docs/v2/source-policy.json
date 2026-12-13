@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "code_baseline": "522073efd5d24ba29b15a38b8734ee36428fccfc",
+  "code_baseline": "73c0eee50b32084e806ebfaea5cddbd7669c5e62",
   "sources": [
     {
       "id": "architecture",
@@ -344,6 +344,55 @@
       "path": "crates/click-core/src/language/mod.rs",
       "role": "accepted_evidence",
       "precedence": 221
+    },
+    {
+      "id": "guarded-qualification-contract",
+      "base": "design",
+      "path": "docs/v2/P04b-GUARDED-QUALIFICATION.md",
+      "role": "normative",
+      "precedence": 230
+    },
+    {
+      "id": "verification-schema",
+      "base": "design",
+      "path": "docs/v2/project-verification.schema.json",
+      "role": "normative",
+      "precedence": 231
+    },
+    {
+      "id": "verification-fixture",
+      "base": "design",
+      "path": "docs/v2/project-verification.fixture.json",
+      "role": "accepted_evidence",
+      "precedence": 232
+    },
+    {
+      "id": "verification-reference",
+      "base": "design",
+      "path": "scripts/tests/project-verification-contract.py",
+      "role": "normative",
+      "precedence": 233
+    },
+    {
+      "id": "guard-lowering-model",
+      "base": "design",
+      "path": "scripts/tests/rule-guard-lowering.py",
+      "role": "normative",
+      "precedence": 234
+    },
+    {
+      "id": "qualification-driver",
+      "base": "code",
+      "path": "crates/click-core/src/module_authoring/qualify.rs",
+      "role": "accepted_evidence",
+      "precedence": 240
+    },
+    {
+      "id": "state-rule-evaluator",
+      "base": "code",
+      "path": "crates/click-core/src/project_knowledge/evaluate.rs",
+      "role": "accepted_evidence",
+      "precedence": 241
     }
   ]
 }

@@ -74,9 +74,30 @@ function conflict(directory){
  const rejected=apply(fresh,file);assert.equal(rejected.exit,1);assert.match(rejected.error,/PA_RULE_VIOLATION/);assert.equal(rejected.stage,'NO_LOCAL_COMMIT');assert.deepEqual(state(app),before);assert.deepEqual(storeRoot(fresh),root);sentinel(app);
  return{separate_candidates_passed:true,distinct_modules:['operation.000','operation.003'],shared_state:'value',combined_rule_rejected:true,saved_pass_ignored:true,no_effects:true};
 }
+function composition(directory){
+ const f=fixture(directory),app=f.main;
+ const t=task('combined','operation.000','advance',[scenario('too-early',['finish'],phase()),scenario('ready',['advance','finish'],ok(projection(2,true))),scenario('twice',['advance','advance','finish'],ok(projection(4,true)))]);
+ t.scope=['operation.000','operation.001'];t.targets.push({section:'transactions',id:'counter.finish'});freeze(app,'combined',t);f.finish();
+ const prepared=prepare(app,'combined'),node='decl/transactions/counter.advance';
+ const view=(kind,expected)=>auditCLI(['view-v2',app,node,kind,...(expected?[expected]:[])]);
+ const beforeInterface=good(view('interface',prepared.project_root)).view,beforeBody=good(view('body',prepared.project_root)).view;
+ const p=load(prepared.proposal_template);assert.equal(p.plan.operations.length,2);
+ const advance=p.plan.operations.find(o=>o.id==='counter.advance').replacement,finish=p.plan.operations.find(o=>o.id==='counter.finish').replacement;
+ advance.steps[1].by.value=2;finish.steps.unshift({kind:'require',code:'PHASE_INVALID',condition:{kind:'lte',left:{kind:'const',type:'Count',value:2},right:{kind:'ref',path:'state.value'}}});
+ const file=path.join(directory,'combined.json'),wrongFile=path.join(directory,'wrong.json');write(file,p);const wrong=structuredClone(p);wrong.plan.operations.find(o=>o.id==='counter.advance').replacement.steps[1].by.value=3;write(wrongFile,wrong);
+ const before=state(app),root=storeRoot(prepared),bad=apply(prepared,wrongFile);assert.equal(bad.exit,1);assert.match(bad.error,/MA_ORACLE_FAILED/);assert.equal(bad.stage,'NO_LOCAL_COMMIT');assert.deepEqual(state(app),before);assert.deepEqual(storeRoot(prepared),root);
+ const result=saved(prepared,file,true);assert.deepEqual(result.changed_modules,['operation.000','operation.001']);
+ const receipt=load(path.join(path.dirname(prepared.run),'repository/receipts',result.mutation_id.slice(0,2),result.mutation_id.slice(2)),294912),verification=receipt.verification;
+ for(const execution of[verification.module_verification.execution,verification.rule_check.execution]){assert.ok(execution.checks.includes('NATIVE_EXECUTION'));assert.ok(execution.checks.includes('WASM_DIFFERENTIAL'));assert.match(execution.native_trace_sha256,/^[a-f0-9]{64}$/);assert.match(execution.wasm_trace_sha256,/^[a-f0-9]{64}$/);}
+ assert.deepEqual(verification.rule_check.rule_ids,['rule.value-limit']);assert.equal(verification.rule_check.execution.semantic_trace_sha256,verification.rule_check.execution.original_semantic_trace_sha256);
+ assert.equal(view('interface',prepared.project_root).error,'PV_CLI_STALE_SOURCE');const afterInterface=good(view('interface',result.project_root)).view,afterBody=good(view('body',result.project_root)).view;assert.deepEqual(afterInterface.data,beforeInterface.data);assert.notEqual(afterInterface.view_id,beforeInterface.view_id);assert.notDeepEqual(afterBody.data,beforeBody.data);
+ const consumers=good(view('consumers',result.project_root)).view;assert.ok(consumers.data.impact.affected_nodes.includes('decl/transactions/counter.finish'));
+ commitSource(app,'Accept two-module checked composition');sentinel(app);const fresh=prepare(app,'combined'),context=load(fresh.context,524288);assert.equal(fresh.project_root,result.project_root);assert.deepEqual(context.knowledge_context.mandatory_rules.map(r=>r.id),['rule.value-limit']);assert.equal(context.knowledge_context.decisions[0].reason,snapshotProject(app).source.knowledge.decisions[0].reason);
+ return{two_modules_accepted:true,wrong_combination_rejected:true,full_candidate_native_wasm:true,actual_rule_guards:true,old_view_refused:true,unchanged_interface_invalidated:true,body_change_visible:true,mandatory_context_retained:true,independent_behavioral_proofs:false,incremental_proof_reuse:false,scenarios:result.scenarios,prefixes:result.prefixes};
+}
 export function runTeamProfile(){
  const d=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'clickstack-team-profile-')));
- try{return{ok:true,result:'TEAM_CONVERGENCE_PASS',authority:'FINITE_FUNCTIONAL_ACCEPTANCE_ONLY',release_authorized:false,positive:positive(path.join(d,'positive')),conflict:conflict(path.join(d,'conflict')),network_used:false,model_benchmark:false};}
+ try{return{ok:true,result:'TEAM_CONVERGENCE_PASS',authority:'FINITE_FUNCTIONAL_ACCEPTANCE_ONLY',release_authorized:false,positive:positive(path.join(d,'positive')),conflict:conflict(path.join(d,'conflict')),composition:composition(path.join(d,'composition')),network_used:false,model_benchmark:false};}
  finally{fs.rmSync(d,{recursive:true});}
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){

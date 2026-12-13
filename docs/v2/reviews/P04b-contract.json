@@ -1,0 +1,32 @@
+{
+  "packet": "P04b-contract",
+  "verdict": "ACCEPT",
+  "reviewer": "module_contract_review",
+  "commit": "89448b4f66f0e4149f1086ac5a0d4ed921afa4d0",
+  "design": "34782560bfb4119868b50a8cabbeb0ec00aba65b",
+  "code": "73c0eee50b32084e806ebfaea5cddbd7669c5e62",
+  "findings": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "supersedes_rejected": "a8044d9139105af8485049af26498d8576017f5e",
+  "resolved_finding": "guard-induced resource failure must never hide original prefix coverage behind an expected final error",
+  "independent_checks": [
+    "contract against actual driver/model/effects reviewed",
+    "wire reference 2 positive / 23 negative PASS",
+    "lowering 1350 numeric / 20 Bool reference cases PASS",
+    "source registry 57 pins PASS",
+    "Node source tests 2/2 PASS",
+    "actual independent witness hashes and normalized backend pairs verified",
+    "diff check PASS; clean worktree"
+  ],
+  "implementation_requirements": [
+    "every guarded resource failure fatal regardless oracle",
+    "actual original token-private prefix fingerprint equals actual guarded fingerprint",
+    "narrow provenance normalization preserves business keys",
+    "nonempty rules require observed successful guarded transaction",
+    "old v1 audit/id/wire unchanged"
+  ],
+  "opened_scope": "P04b real read-only guarded qualification only"
+}

@@ -4,14 +4,14 @@
   "branch": "feat/ai-project-memory-v2",
   "code_baseline": "e8877b90fc2b8862d7b316656dd98a2e45ff8b9f",
   "design_baseline": "e62a3e35bc6c2e9e4979b8c9766cf45d88961327",
-  "source_gate": "ACCEPT_CANDIDATE",
-  "implementation_gate": "HOLD_PENDING_NEXT_SOURCE_ACCEPT",
+  "source_gate": "ACCEPT",
+  "implementation_gate": "READY_FOR_IMPLEMENTATION",
   "next_packet": "P08",
   "single_writer": "root",
   "reviewer": "module_contract_review",
   "review_evidence": {
-    "path": "docs/v2/reviews/P07.json",
-    "sha256": "5f2af3bed1941015a71492213dfd3bba12f2f05fc9bfa2a051d2d9bb6d594fd0"
+    "path": "docs/v2/reviews/P08-contract.json",
+    "sha256": "9ec053dfa156fd6c54630457fa60ec69b07a865fc27f9fb653b5496207b97efd"
   },
   "accepted_packets": [
     {
@@ -85,8 +85,8 @@
     "background runners",
     "publication before acceptance"
   ],
-  "source_authority_commit": "65e2b2ec799c6dbdd83eab5b65612f5c0ab4aabc",
-  "implementation_base": "65e2b2ec799c6dbdd83eab5b65612f5c0ab4aabc",
-  "active_packet": null,
+  "source_authority_commit": "6f3269288021a11a15a8f37a20e0e8a57fbccf88",
+  "implementation_base": "6f3269288021a11a15a8f37a20e0e8a57fbccf88",
+  "active_packet": "P08",
   "initial_code_baseline": "559cdeeec864c9810994baa35830d7f68a37f502"
 }

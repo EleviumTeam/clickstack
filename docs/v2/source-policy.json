@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "code_baseline": "e8877b90fc2b8862d7b316656dd98a2e45ff8b9f",
+  "code_baseline": "2a47ed565316b2f65f4c1e4e64a2e8e470d4470e",
   "sources": [
     {
       "id": "architecture",
@@ -778,6 +778,69 @@
       "path": "scripts/tests/project-view-contract.py",
       "role": "normative",
       "precedence": 364
+    },
+    {
+      "id": "state-evolution-contract",
+      "base": "design",
+      "path": "docs/v2/P09-STATE-EVOLUTION.md",
+      "role": "normative",
+      "precedence": 380
+    },
+    {
+      "id": "state-evolution-plan",
+      "base": "design",
+      "path": "docs/v2/state-evolution-plan.schema.json",
+      "role": "normative",
+      "precedence": 381
+    },
+    {
+      "id": "logical-state-snapshot",
+      "base": "design",
+      "path": "docs/v2/logical-state-snapshot.schema.json",
+      "role": "normative",
+      "precedence": 382
+    },
+    {
+      "id": "logical-state-migration-result",
+      "base": "design",
+      "path": "docs/v2/logical-state-migration-result.schema.json",
+      "role": "normative",
+      "precedence": 383
+    },
+    {
+      "id": "state-evolution-fixture",
+      "base": "design",
+      "path": "docs/v2/state-evolution.fixture.json",
+      "role": "accepted_evidence",
+      "precedence": 384
+    },
+    {
+      "id": "state-evolution-reference",
+      "base": "design",
+      "path": "scripts/tests/state-evolution-contract.py",
+      "role": "normative",
+      "precedence": 385
+    },
+    {
+      "id": "state-evolution-source-check",
+      "base": "design",
+      "path": "docs/v2/state-evolution-source-check.json",
+      "role": "accepted_evidence",
+      "precedence": 386
+    },
+    {
+      "id": "source-views-implementation",
+      "base": "code",
+      "path": "crates/click-core/src/project_authoring/views.rs",
+      "role": "accepted_evidence",
+      "precedence": 390
+    },
+    {
+      "id": "source-views-node",
+      "base": "code",
+      "path": "tools/project-authoring/views.mjs",
+      "role": "accepted_evidence",
+      "precedence": 391
     }
   ]
 }

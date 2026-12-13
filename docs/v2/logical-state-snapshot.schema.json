@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/EleviumTeam/clickstack/logical-state-snapshot/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "domain": {
+      "const": "clickstack.logical-state-snapshot"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,96}$"
+    },
+    "project_root": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "state_schema_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "state": {
+      "type": "object"
+    },
+    "snapshot_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "required": [
+    "domain",
+    "schema_version",
+    "project_id",
+    "project_root",
+    "state_schema_sha256",
+    "state",
+    "snapshot_id"
+  ]
+}

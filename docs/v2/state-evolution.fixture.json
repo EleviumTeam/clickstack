@@ -1,0 +1,1733 @@
+{
+  "authority": "DESIGN_REFERENCE_ONLY_NOT_NATIVE_MIGRATION",
+  "base": {
+    "domain": "clickstack.project-source",
+    "knowledge": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": null,
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "schema_version": 1
+    },
+    "manifest": {
+      "domain": "clickstack.module-project",
+      "entry": "entry",
+      "knowledge": {
+        "path": "knowledge/project.json",
+        "sha256": "f7ef5873b67dc325f3489222e42359fa8cc6a4fffa3d22e65a0fbe0d7a09620e"
+      },
+      "language_version": 2,
+      "link_order": {
+        "commands": [
+          "counter.advance",
+          "counter.finish",
+          "counter.next",
+          "counter.close"
+        ],
+        "deadlines": [],
+        "diagnostics": [
+          "PHASE_INVALID"
+        ],
+        "events": [],
+        "projections": [
+          "counter.public"
+        ],
+        "transactions": [
+          "counter.advance",
+          "counter.finish",
+          "counter.next",
+          "counter.close"
+        ],
+        "types": [
+          "Bool",
+          "Count",
+          "EventId",
+          "Empty",
+          "Text",
+          "Detail",
+          "State"
+        ]
+      },
+      "modules": [
+        {
+          "name": "entry",
+          "path": "modules/entry.json",
+          "sha256": "2009daaec177f1bf22c8cbdb5c4cb2c2df73d0555b2ee2cf90b8f9cced2afdc3"
+        },
+        {
+          "name": "operation.000",
+          "path": "modules/operation.000.json",
+          "sha256": "71ce3845db310e5389cacb5405e2da447027fd6fc8480a52b200e307af3abcbd"
+        },
+        {
+          "name": "operation.001",
+          "path": "modules/operation.001.json",
+          "sha256": "0d816689040fdfa92948ceb0315b46fb845cda2caa47e39ac9adffb740ddf424"
+        },
+        {
+          "name": "operation.002",
+          "path": "modules/operation.002.json",
+          "sha256": "dc4de96c1a66c83eb594466214792bdd09e935882f573ffaf4200bb57d7a508a"
+        },
+        {
+          "name": "operation.003",
+          "path": "modules/operation.003.json",
+          "sha256": "c1237612e967f8c9c52e8df25126f2c1fc1e1b3322221a33aa02a0a4730c475d"
+        },
+        {
+          "name": "shared",
+          "path": "modules/shared.json",
+          "sha256": "12be98e03e7a51d6e6b42bccdbea8b2914126bde7a47089b9f174880fa4e253d"
+        },
+        {
+          "name": "state",
+          "path": "modules/state.json",
+          "sha256": "8706743f34fa61bda325d6d20325f59f26f03327715e9120abac89821edd85e5"
+        },
+        {
+          "name": "types",
+          "path": "modules/types.json",
+          "sha256": "819c72bc9993226db1352f6446078db647643dc099da3daf78aee8df73175ee5"
+        },
+        {
+          "name": "view",
+          "path": "modules/view.json",
+          "sha256": "8996d22bf333b44d51b7655fc354642a0a6c3d2bd77d5f8d8cb6e7dd3d43d5f5"
+        }
+      ],
+      "project_id": "counter",
+      "schema_version": 2
+    },
+    "modules": {
+      "entry": {
+        "body": {
+          "domain": "clickstack.program",
+          "language_version": 2,
+          "limits": {
+            "max_events": 64,
+            "max_state_bytes": 4096
+          },
+          "privacy": {
+            "default": "PRIVATE",
+            "fields": {
+              "state.epoch": "PUBLIC",
+              "state.finished": "PUBLIC",
+              "state.table_closed": "PUBLIC",
+              "state.value": "PUBLIC"
+            }
+          },
+          "roles": {
+            "boolean_type": "Bool",
+            "count_type": "Count",
+            "event_id_type": "EventId",
+            "terminal_path": "state.table_closed",
+            "time_type": "Count"
+          },
+          "schema_version": 1
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "operation.000",
+          "operation.001",
+          "operation.002",
+          "operation.003",
+          "shared",
+          "state",
+          "types",
+          "view"
+        ],
+        "name": "entry",
+        "schema_version": 1
+      },
+      "operation.000": {
+        "body": {
+          "commands": [
+            {
+              "id": "counter.advance",
+              "input": "Empty",
+              "transaction": "counter.advance"
+            }
+          ],
+          "deadlines": [],
+          "transactions": [
+            {
+              "effects": [
+                "STATE_READ",
+                "STATE_WRITE"
+              ],
+              "id": "counter.advance",
+              "input": "Empty",
+              "steps": [
+                {
+                  "code": "PHASE_INVALID",
+                  "condition": {
+                    "kind": "not",
+                    "value": {
+                      "kind": "ref",
+                      "path": "state.finished"
+                    }
+                  },
+                  "kind": "require"
+                },
+                {
+                  "by": {
+                    "kind": "const",
+                    "type": "Count",
+                    "value": 1
+                  },
+                  "kind": "increment_checked",
+                  "target": "state.value"
+                }
+              ],
+              "trigger": {
+                "command": "counter.advance"
+              }
+            }
+          ]
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "shared",
+          "state",
+          "types"
+        ],
+        "name": "operation.000",
+        "schema_version": 1
+      },
+      "operation.001": {
+        "body": {
+          "commands": [
+            {
+              "id": "counter.finish",
+              "input": "Empty",
+              "transaction": "counter.finish"
+            }
+          ],
+          "deadlines": [],
+          "transactions": [
+            {
+              "effects": [
+                "STATE_READ",
+                "STATE_WRITE"
+              ],
+              "id": "counter.finish",
+              "input": "Empty",
+              "steps": [
+                {
+                  "kind": "set",
+                  "target": "state.finished",
+                  "value": {
+                    "kind": "const",
+                    "type": "Bool",
+                    "value": true
+                  }
+                }
+              ],
+              "trigger": {
+                "command": "counter.finish"
+              }
+            }
+          ]
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "shared",
+          "state",
+          "types"
+        ],
+        "name": "operation.001",
+        "schema_version": 1
+      },
+      "operation.002": {
+        "body": {
+          "commands": [
+            {
+              "id": "counter.next",
+              "input": "Empty",
+              "transaction": "counter.next"
+            }
+          ],
+          "deadlines": [],
+          "transactions": [
+            {
+              "effects": [
+                "STATE_READ",
+                "STATE_WRITE"
+              ],
+              "id": "counter.next",
+              "input": "Empty",
+              "steps": [
+                {
+                  "code": "PHASE_INVALID",
+                  "condition": {
+                    "kind": "ref",
+                    "path": "state.finished"
+                  },
+                  "kind": "require"
+                },
+                {
+                  "kind": "set",
+                  "target": "state.value",
+                  "value": {
+                    "kind": "const",
+                    "type": "Count",
+                    "value": 0
+                  }
+                },
+                {
+                  "kind": "set",
+                  "target": "state.finished",
+                  "value": {
+                    "kind": "const",
+                    "type": "Bool",
+                    "value": false
+                  }
+                },
+                {
+                  "by": {
+                    "kind": "const",
+                    "type": "Count",
+                    "value": 1
+                  },
+                  "kind": "increment_checked",
+                  "target": "state.epoch"
+                }
+              ],
+              "trigger": {
+                "command": "counter.next"
+              }
+            }
+          ]
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "shared",
+          "state",
+          "types"
+        ],
+        "name": "operation.002",
+        "schema_version": 1
+      },
+      "operation.003": {
+        "body": {
+          "commands": [
+            {
+              "id": "counter.close",
+              "input": "Empty",
+              "transaction": "counter.close"
+            }
+          ],
+          "deadlines": [],
+          "transactions": [
+            {
+              "effects": [
+                "STATE_READ",
+                "STATE_WRITE"
+              ],
+              "id": "counter.close",
+              "input": "Empty",
+              "steps": [
+                {
+                  "kind": "set",
+                  "target": "state.table_closed",
+                  "value": {
+                    "kind": "const",
+                    "type": "Bool",
+                    "value": true
+                  }
+                }
+              ],
+              "trigger": {
+                "command": "counter.close"
+              }
+            }
+          ]
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "shared",
+          "state",
+          "types"
+        ],
+        "name": "operation.003",
+        "schema_version": 1
+      },
+      "shared": {
+        "body": {
+          "diagnostics": [
+            {
+              "code": "PHASE_INVALID",
+              "default_detail": "phase",
+              "details_type": "Detail"
+            }
+          ],
+          "events": []
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "types"
+        ],
+        "name": "shared",
+        "schema_version": 1
+      },
+      "state": {
+        "body": {
+          "state": {
+            "fields": {
+              "epoch": "Count",
+              "finished": "Bool",
+              "table_closed": "Bool",
+              "value": "Count"
+            },
+            "initial": {
+              "epoch": 0,
+              "finished": false,
+              "table_closed": false,
+              "value": 0
+            },
+            "type": "State"
+          }
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "types"
+        ],
+        "name": "state",
+        "schema_version": 1
+      },
+      "types": {
+        "body": {
+          "types": [
+            {
+              "id": "Bool",
+              "kind": "bool"
+            },
+            {
+              "id": "Count",
+              "kind": "bounded_u64",
+              "max": 100,
+              "min": 0
+            },
+            {
+              "brand": "event",
+              "id": "EventId",
+              "kind": "branded_id"
+            },
+            {
+              "fields": {},
+              "id": "Empty",
+              "kind": "record"
+            },
+            {
+              "brand": "text",
+              "id": "Text",
+              "kind": "branded_id"
+            },
+            {
+              "fields": {
+                "detail": "Text"
+              },
+              "id": "Detail",
+              "kind": "record"
+            },
+            {
+              "fields": {
+                "epoch": "Count",
+                "finished": "Bool",
+                "table_closed": "Bool",
+                "value": "Count"
+              },
+              "id": "State",
+              "kind": "record"
+            }
+          ]
+        },
+        "domain": "clickstack.source-module",
+        "imports": [],
+        "name": "types",
+        "schema_version": 1
+      },
+      "view": {
+        "body": {
+          "projections": [
+            {
+              "fields": {
+                "epoch": {
+                  "kind": "ref",
+                  "path": "state.epoch"
+                },
+                "finished": {
+                  "kind": "ref",
+                  "path": "state.finished"
+                },
+                "table_closed": {
+                  "kind": "ref",
+                  "path": "state.table_closed"
+                },
+                "value": {
+                  "kind": "ref",
+                  "path": "state.value"
+                }
+              },
+              "id": "counter.public",
+              "visibility": "PUBLIC"
+            }
+          ]
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "state",
+          "types"
+        ],
+        "name": "view",
+        "schema_version": 1
+      }
+    },
+    "schema_version": 2
+  },
+  "same_interface": {
+    "domain": "clickstack.project-source",
+    "knowledge": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": null,
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "schema_version": 1
+    },
+    "manifest": {
+      "domain": "clickstack.module-project",
+      "entry": "entry",
+      "knowledge": {
+        "path": "knowledge/project.json",
+        "sha256": "f7ef5873b67dc325f3489222e42359fa8cc6a4fffa3d22e65a0fbe0d7a09620e"
+      },
+      "language_version": 2,
+      "link_order": {
+        "commands": [
+          "counter.advance",
+          "counter.finish",
+          "counter.next",
+          "counter.close"
+        ],
+        "deadlines": [],
+        "diagnostics": [
+          "PHASE_INVALID"
+        ],
+        "events": [],
+        "projections": [
+          "counter.public"
+        ],
+        "transactions": [
+          "counter.advance",
+          "counter.finish",
+          "counter.next",
+          "counter.close"
+        ],
+        "types": [
+          "Bool",
+          "Count",
+          "EventId",
+          "Empty",
+          "Text",
+          "Detail",
+          "State"
+        ]
+      },
+      "modules": [
+        {
+          "name": "entry",
+          "path": "modules/entry.json",
+          "sha256": "2009daaec177f1bf22c8cbdb5c4cb2c2df73d0555b2ee2cf90b8f9cced2afdc3"
+        },
+        {
+          "name": "operation.000",
+          "path": "modules/operation.000.json",
+          "sha256": "721427f13d051ceb494b9440d7416ea9bd8f964b8a69bd6faeb831c4e152a348"
+        },
+        {
+          "name": "operation.001",
+          "path": "modules/operation.001.json",
+          "sha256": "0d816689040fdfa92948ceb0315b46fb845cda2caa47e39ac9adffb740ddf424"
+        },
+        {
+          "name": "operation.002",
+          "path": "modules/operation.002.json",
+          "sha256": "dc4de96c1a66c83eb594466214792bdd09e935882f573ffaf4200bb57d7a508a"
+        },
+        {
+          "name": "operation.003",
+          "path": "modules/operation.003.json",
+          "sha256": "c1237612e967f8c9c52e8df25126f2c1fc1e1b3322221a33aa02a0a4730c475d"
+        },
+        {
+          "name": "shared",
+          "path": "modules/shared.json",
+          "sha256": "12be98e03e7a51d6e6b42bccdbea8b2914126bde7a47089b9f174880fa4e253d"
+        },
+        {
+          "name": "state",
+          "path": "modules/state.json",
+          "sha256": "8706743f34fa61bda325d6d20325f59f26f03327715e9120abac89821edd85e5"
+        },
+        {
+          "name": "types",
+          "path": "modules/types.json",
+          "sha256": "819c72bc9993226db1352f6446078db647643dc099da3daf78aee8df73175ee5"
+        },
+        {
+          "name": "view",
+          "path": "modules/view.json",
+          "sha256": "8996d22bf333b44d51b7655fc354642a0a6c3d2bd77d5f8d8cb6e7dd3d43d5f5"
+        }
+      ],
+      "project_id": "counter",
+      "schema_version": 2
+    },
+    "modules": {
+      "entry": {
+        "body": {
+          "domain": "clickstack.program",
+          "language_version": 2,
+          "limits": {
+            "max_events": 64,
+            "max_state_bytes": 4096
+          },
+          "privacy": {
+            "default": "PRIVATE",
+            "fields": {
+              "state.epoch": "PUBLIC",
+              "state.finished": "PUBLIC",
+              "state.table_closed": "PUBLIC",
+              "state.value": "PUBLIC"
+            }
+          },
+          "roles": {
+            "boolean_type": "Bool",
+            "count_type": "Count",
+            "event_id_type": "EventId",
+            "terminal_path": "state.table_closed",
+            "time_type": "Count"
+          },
+          "schema_version": 1
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "operation.000",
+          "operation.001",
+          "operation.002",
+          "operation.003",
+          "shared",
+          "state",
+          "types",
+          "view"
+        ],
+        "name": "entry",
+        "schema_version": 1
+      },
+      "operation.000": {
+        "body": {
+          "commands": [
+            {
+              "id": "counter.advance",
+              "input": "Empty",
+              "transaction": "counter.advance"
+            }
+          ],
+          "deadlines": [],
+          "transactions": [
+            {
+              "effects": [
+                "STATE_READ",
+                "STATE_WRITE"
+              ],
+              "id": "counter.advance",
+              "input": "Empty",
+              "steps": [
+                {
+                  "code": "PHASE_INVALID",
+                  "condition": {
+                    "kind": "not",
+                    "value": {
+                      "kind": "ref",
+                      "path": "state.finished"
+                    }
+                  },
+                  "kind": "require"
+                },
+                {
+                  "by": {
+                    "kind": "const",
+                    "type": "Count",
+                    "value": 2
+                  },
+                  "kind": "increment_checked",
+                  "target": "state.value"
+                }
+              ],
+              "trigger": {
+                "command": "counter.advance"
+              }
+            }
+          ]
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "shared",
+          "state",
+          "types"
+        ],
+        "name": "operation.000",
+        "schema_version": 1
+      },
+      "operation.001": {
+        "body": {
+          "commands": [
+            {
+              "id": "counter.finish",
+              "input": "Empty",
+              "transaction": "counter.finish"
+            }
+          ],
+          "deadlines": [],
+          "transactions": [
+            {
+              "effects": [
+                "STATE_READ",
+                "STATE_WRITE"
+              ],
+              "id": "counter.finish",
+              "input": "Empty",
+              "steps": [
+                {
+                  "kind": "set",
+                  "target": "state.finished",
+                  "value": {
+                    "kind": "const",
+                    "type": "Bool",
+                    "value": true
+                  }
+                }
+              ],
+              "trigger": {
+                "command": "counter.finish"
+              }
+            }
+          ]
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "shared",
+          "state",
+          "types"
+        ],
+        "name": "operation.001",
+        "schema_version": 1
+      },
+      "operation.002": {
+        "body": {
+          "commands": [
+            {
+              "id": "counter.next",
+              "input": "Empty",
+              "transaction": "counter.next"
+            }
+          ],
+          "deadlines": [],
+          "transactions": [
+            {
+              "effects": [
+                "STATE_READ",
+                "STATE_WRITE"
+              ],
+              "id": "counter.next",
+              "input": "Empty",
+              "steps": [
+                {
+                  "code": "PHASE_INVALID",
+                  "condition": {
+                    "kind": "ref",
+                    "path": "state.finished"
+                  },
+                  "kind": "require"
+                },
+                {
+                  "kind": "set",
+                  "target": "state.value",
+                  "value": {
+                    "kind": "const",
+                    "type": "Count",
+                    "value": 0
+                  }
+                },
+                {
+                  "kind": "set",
+                  "target": "state.finished",
+                  "value": {
+                    "kind": "const",
+                    "type": "Bool",
+                    "value": false
+                  }
+                },
+                {
+                  "by": {
+                    "kind": "const",
+                    "type": "Count",
+                    "value": 1
+                  },
+                  "kind": "increment_checked",
+                  "target": "state.epoch"
+                }
+              ],
+              "trigger": {
+                "command": "counter.next"
+              }
+            }
+          ]
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "shared",
+          "state",
+          "types"
+        ],
+        "name": "operation.002",
+        "schema_version": 1
+      },
+      "operation.003": {
+        "body": {
+          "commands": [
+            {
+              "id": "counter.close",
+              "input": "Empty",
+              "transaction": "counter.close"
+            }
+          ],
+          "deadlines": [],
+          "transactions": [
+            {
+              "effects": [
+                "STATE_READ",
+                "STATE_WRITE"
+              ],
+              "id": "counter.close",
+              "input": "Empty",
+              "steps": [
+                {
+                  "kind": "set",
+                  "target": "state.table_closed",
+                  "value": {
+                    "kind": "const",
+                    "type": "Bool",
+                    "value": true
+                  }
+                }
+              ],
+              "trigger": {
+                "command": "counter.close"
+              }
+            }
+          ]
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "shared",
+          "state",
+          "types"
+        ],
+        "name": "operation.003",
+        "schema_version": 1
+      },
+      "shared": {
+        "body": {
+          "diagnostics": [
+            {
+              "code": "PHASE_INVALID",
+              "default_detail": "phase",
+              "details_type": "Detail"
+            }
+          ],
+          "events": []
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "types"
+        ],
+        "name": "shared",
+        "schema_version": 1
+      },
+      "state": {
+        "body": {
+          "state": {
+            "fields": {
+              "epoch": "Count",
+              "finished": "Bool",
+              "table_closed": "Bool",
+              "value": "Count"
+            },
+            "initial": {
+              "epoch": 0,
+              "finished": false,
+              "table_closed": false,
+              "value": 0
+            },
+            "type": "State"
+          }
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "types"
+        ],
+        "name": "state",
+        "schema_version": 1
+      },
+      "types": {
+        "body": {
+          "types": [
+            {
+              "id": "Bool",
+              "kind": "bool"
+            },
+            {
+              "id": "Count",
+              "kind": "bounded_u64",
+              "max": 100,
+              "min": 0
+            },
+            {
+              "brand": "event",
+              "id": "EventId",
+              "kind": "branded_id"
+            },
+            {
+              "fields": {},
+              "id": "Empty",
+              "kind": "record"
+            },
+            {
+              "brand": "text",
+              "id": "Text",
+              "kind": "branded_id"
+            },
+            {
+              "fields": {
+                "detail": "Text"
+              },
+              "id": "Detail",
+              "kind": "record"
+            },
+            {
+              "fields": {
+                "epoch": "Count",
+                "finished": "Bool",
+                "table_closed": "Bool",
+                "value": "Count"
+              },
+              "id": "State",
+              "kind": "record"
+            }
+          ]
+        },
+        "domain": "clickstack.source-module",
+        "imports": [],
+        "name": "types",
+        "schema_version": 1
+      },
+      "view": {
+        "body": {
+          "projections": [
+            {
+              "fields": {
+                "epoch": {
+                  "kind": "ref",
+                  "path": "state.epoch"
+                },
+                "finished": {
+                  "kind": "ref",
+                  "path": "state.finished"
+                },
+                "table_closed": {
+                  "kind": "ref",
+                  "path": "state.table_closed"
+                },
+                "value": {
+                  "kind": "ref",
+                  "path": "state.value"
+                }
+              },
+              "id": "counter.public",
+              "visibility": "PUBLIC"
+            }
+          ]
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "state",
+          "types"
+        ],
+        "name": "view",
+        "schema_version": 1
+      }
+    },
+    "schema_version": 2
+  },
+  "add_field": {
+    "domain": "clickstack.project-source",
+    "knowledge": {
+      "decisions": [
+        {
+          "id": "decision.value-limit",
+          "reason": "The reference project limits value to four so linked-rule rejection can be demonstrated independently of a local example.",
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "state/value"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "domain": "clickstack.project-knowledge",
+      "parent": null,
+      "project_id": "counter",
+      "rules": [
+        {
+          "decision_ids": [
+            "decision.value-limit"
+          ],
+          "id": "rule.value-limit",
+          "kind": "state_invariant",
+          "predicate": {
+            "kind": "lte",
+            "left": {
+              "field": "value",
+              "kind": "state"
+            },
+            "right": {
+              "kind": "u64",
+              "value": 4
+            }
+          },
+          "replaces": null,
+          "scope": {
+            "kind": "nodes",
+            "nodes": [
+              "decl/transactions/counter.advance"
+            ]
+          },
+          "source_task": "limit-counter",
+          "status": "accepted"
+        }
+      ],
+      "schema_version": 1
+    },
+    "manifest": {
+      "domain": "clickstack.module-project",
+      "entry": "entry",
+      "knowledge": {
+        "path": "knowledge/project.json",
+        "sha256": "f7ef5873b67dc325f3489222e42359fa8cc6a4fffa3d22e65a0fbe0d7a09620e"
+      },
+      "language_version": 2,
+      "link_order": {
+        "commands": [
+          "counter.advance",
+          "counter.finish",
+          "counter.next",
+          "counter.close"
+        ],
+        "deadlines": [],
+        "diagnostics": [
+          "PHASE_INVALID"
+        ],
+        "events": [],
+        "projections": [
+          "counter.public"
+        ],
+        "transactions": [
+          "counter.advance",
+          "counter.finish",
+          "counter.next",
+          "counter.close"
+        ],
+        "types": [
+          "Bool",
+          "Count",
+          "EventId",
+          "Empty",
+          "Text",
+          "Detail",
+          "State"
+        ]
+      },
+      "modules": [
+        {
+          "name": "entry",
+          "path": "modules/entry.json",
+          "sha256": "80fdb387d5ec4cea81ef0bbbb0b0a70ef030ee4a973923babaa50fb47a378b9c"
+        },
+        {
+          "name": "operation.000",
+          "path": "modules/operation.000.json",
+          "sha256": "71ce3845db310e5389cacb5405e2da447027fd6fc8480a52b200e307af3abcbd"
+        },
+        {
+          "name": "operation.001",
+          "path": "modules/operation.001.json",
+          "sha256": "0d816689040fdfa92948ceb0315b46fb845cda2caa47e39ac9adffb740ddf424"
+        },
+        {
+          "name": "operation.002",
+          "path": "modules/operation.002.json",
+          "sha256": "dc4de96c1a66c83eb594466214792bdd09e935882f573ffaf4200bb57d7a508a"
+        },
+        {
+          "name": "operation.003",
+          "path": "modules/operation.003.json",
+          "sha256": "c1237612e967f8c9c52e8df25126f2c1fc1e1b3322221a33aa02a0a4730c475d"
+        },
+        {
+          "name": "shared",
+          "path": "modules/shared.json",
+          "sha256": "12be98e03e7a51d6e6b42bccdbea8b2914126bde7a47089b9f174880fa4e253d"
+        },
+        {
+          "name": "state",
+          "path": "modules/state.json",
+          "sha256": "2278bc38308225f5d0a73ea7934ce4915ebf1a11fbdf8ac70ddedd4555217301"
+        },
+        {
+          "name": "types",
+          "path": "modules/types.json",
+          "sha256": "60ddc302fb241011fb436823f9196e80d82480666cf7a91ebe966ff1e3f1f230"
+        },
+        {
+          "name": "view",
+          "path": "modules/view.json",
+          "sha256": "8996d22bf333b44d51b7655fc354642a0a6c3d2bd77d5f8d8cb6e7dd3d43d5f5"
+        }
+      ],
+      "project_id": "counter",
+      "schema_version": 2
+    },
+    "modules": {
+      "entry": {
+        "body": {
+          "domain": "clickstack.program",
+          "language_version": 2,
+          "limits": {
+            "max_events": 64,
+            "max_state_bytes": 4096
+          },
+          "privacy": {
+            "default": "PRIVATE",
+            "fields": {
+              "state.epoch": "PUBLIC",
+              "state.finished": "PUBLIC",
+              "state.table_closed": "PUBLIC",
+              "state.value": "PUBLIC",
+              "state.paused": "PRIVATE"
+            }
+          },
+          "roles": {
+            "boolean_type": "Bool",
+            "count_type": "Count",
+            "event_id_type": "EventId",
+            "terminal_path": "state.table_closed",
+            "time_type": "Count"
+          },
+          "schema_version": 1
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "operation.000",
+          "operation.001",
+          "operation.002",
+          "operation.003",
+          "shared",
+          "state",
+          "types",
+          "view"
+        ],
+        "name": "entry",
+        "schema_version": 1
+      },
+      "operation.000": {
+        "body": {
+          "commands": [
+            {
+              "id": "counter.advance",
+              "input": "Empty",
+              "transaction": "counter.advance"
+            }
+          ],
+          "deadlines": [],
+          "transactions": [
+            {
+              "effects": [
+                "STATE_READ",
+                "STATE_WRITE"
+              ],
+              "id": "counter.advance",
+              "input": "Empty",
+              "steps": [
+                {
+                  "code": "PHASE_INVALID",
+                  "condition": {
+                    "kind": "not",
+                    "value": {
+                      "kind": "ref",
+                      "path": "state.finished"
+                    }
+                  },
+                  "kind": "require"
+                },
+                {
+                  "by": {
+                    "kind": "const",
+                    "type": "Count",
+                    "value": 1
+                  },
+                  "kind": "increment_checked",
+                  "target": "state.value"
+                }
+              ],
+              "trigger": {
+                "command": "counter.advance"
+              }
+            }
+          ]
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "shared",
+          "state",
+          "types"
+        ],
+        "name": "operation.000",
+        "schema_version": 1
+      },
+      "operation.001": {
+        "body": {
+          "commands": [
+            {
+              "id": "counter.finish",
+              "input": "Empty",
+              "transaction": "counter.finish"
+            }
+          ],
+          "deadlines": [],
+          "transactions": [
+            {
+              "effects": [
+                "STATE_READ",
+                "STATE_WRITE"
+              ],
+              "id": "counter.finish",
+              "input": "Empty",
+              "steps": [
+                {
+                  "kind": "set",
+                  "target": "state.finished",
+                  "value": {
+                    "kind": "const",
+                    "type": "Bool",
+                    "value": true
+                  }
+                }
+              ],
+              "trigger": {
+                "command": "counter.finish"
+              }
+            }
+          ]
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "shared",
+          "state",
+          "types"
+        ],
+        "name": "operation.001",
+        "schema_version": 1
+      },
+      "operation.002": {
+        "body": {
+          "commands": [
+            {
+              "id": "counter.next",
+              "input": "Empty",
+              "transaction": "counter.next"
+            }
+          ],
+          "deadlines": [],
+          "transactions": [
+            {
+              "effects": [
+                "STATE_READ",
+                "STATE_WRITE"
+              ],
+              "id": "counter.next",
+              "input": "Empty",
+              "steps": [
+                {
+                  "code": "PHASE_INVALID",
+                  "condition": {
+                    "kind": "ref",
+                    "path": "state.finished"
+                  },
+                  "kind": "require"
+                },
+                {
+                  "kind": "set",
+                  "target": "state.value",
+                  "value": {
+                    "kind": "const",
+                    "type": "Count",
+                    "value": 0
+                  }
+                },
+                {
+                  "kind": "set",
+                  "target": "state.finished",
+                  "value": {
+                    "kind": "const",
+                    "type": "Bool",
+                    "value": false
+                  }
+                },
+                {
+                  "by": {
+                    "kind": "const",
+                    "type": "Count",
+                    "value": 1
+                  },
+                  "kind": "increment_checked",
+                  "target": "state.epoch"
+                }
+              ],
+              "trigger": {
+                "command": "counter.next"
+              }
+            }
+          ]
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "shared",
+          "state",
+          "types"
+        ],
+        "name": "operation.002",
+        "schema_version": 1
+      },
+      "operation.003": {
+        "body": {
+          "commands": [
+            {
+              "id": "counter.close",
+              "input": "Empty",
+              "transaction": "counter.close"
+            }
+          ],
+          "deadlines": [],
+          "transactions": [
+            {
+              "effects": [
+                "STATE_READ",
+                "STATE_WRITE"
+              ],
+              "id": "counter.close",
+              "input": "Empty",
+              "steps": [
+                {
+                  "kind": "set",
+                  "target": "state.table_closed",
+                  "value": {
+                    "kind": "const",
+                    "type": "Bool",
+                    "value": true
+                  }
+                }
+              ],
+              "trigger": {
+                "command": "counter.close"
+              }
+            }
+          ]
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "shared",
+          "state",
+          "types"
+        ],
+        "name": "operation.003",
+        "schema_version": 1
+      },
+      "shared": {
+        "body": {
+          "diagnostics": [
+            {
+              "code": "PHASE_INVALID",
+              "default_detail": "phase",
+              "details_type": "Detail"
+            }
+          ],
+          "events": []
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "types"
+        ],
+        "name": "shared",
+        "schema_version": 1
+      },
+      "state": {
+        "body": {
+          "state": {
+            "fields": {
+              "epoch": "Count",
+              "finished": "Bool",
+              "table_closed": "Bool",
+              "value": "Count",
+              "paused": "Bool"
+            },
+            "initial": {
+              "epoch": 0,
+              "finished": false,
+              "table_closed": false,
+              "value": 0,
+              "paused": false
+            },
+            "type": "State"
+          }
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "types"
+        ],
+        "name": "state",
+        "schema_version": 1
+      },
+      "types": {
+        "body": {
+          "types": [
+            {
+              "id": "Bool",
+              "kind": "bool"
+            },
+            {
+              "id": "Count",
+              "kind": "bounded_u64",
+              "max": 100,
+              "min": 0
+            },
+            {
+              "brand": "event",
+              "id": "EventId",
+              "kind": "branded_id"
+            },
+            {
+              "fields": {},
+              "id": "Empty",
+              "kind": "record"
+            },
+            {
+              "brand": "text",
+              "id": "Text",
+              "kind": "branded_id"
+            },
+            {
+              "fields": {
+                "detail": "Text"
+              },
+              "id": "Detail",
+              "kind": "record"
+            },
+            {
+              "fields": {
+                "epoch": "Count",
+                "finished": "Bool",
+                "table_closed": "Bool",
+                "value": "Count",
+                "paused": "Bool"
+              },
+              "id": "State",
+              "kind": "record"
+            }
+          ]
+        },
+        "domain": "clickstack.source-module",
+        "imports": [],
+        "name": "types",
+        "schema_version": 1
+      },
+      "view": {
+        "body": {
+          "projections": [
+            {
+              "fields": {
+                "epoch": {
+                  "kind": "ref",
+                  "path": "state.epoch"
+                },
+                "finished": {
+                  "kind": "ref",
+                  "path": "state.finished"
+                },
+                "table_closed": {
+                  "kind": "ref",
+                  "path": "state.table_closed"
+                },
+                "value": {
+                  "kind": "ref",
+                  "path": "state.value"
+                }
+              },
+              "id": "counter.public",
+              "visibility": "PUBLIC"
+            }
+          ]
+        },
+        "domain": "clickstack.source-module",
+        "imports": [
+          "state",
+          "types"
+        ],
+        "name": "view",
+        "schema_version": 1
+      }
+    },
+    "schema_version": 2
+  },
+  "old_snapshot": {
+    "domain": "clickstack.logical-state-snapshot",
+    "schema_version": 1,
+    "project_id": "counter",
+    "project_root": "9f43d0c5e7289dbd4deaf8d9a1d862b1d0eb1465fe1046e172d0ab52ba32b231",
+    "state_schema_sha256": "89b2d0fa1c23ff1c0421d9e451166adc5fb1d2740635d648761c4d24638b23aa",
+    "state": {
+      "epoch": 0,
+      "finished": false,
+      "table_closed": false,
+      "value": 1
+    },
+    "snapshot_id": "543a9c44e071d2bbeebffba5593b6b646702f2b088fe65f2f74d701159f69cf9"
+  },
+  "same_plan": {
+    "domain": "clickstack.logical-state-evolution-plan",
+    "schema_version": 1,
+    "project_id": "counter",
+    "base_project_root": "9f43d0c5e7289dbd4deaf8d9a1d862b1d0eb1465fe1046e172d0ab52ba32b231",
+    "candidate_project_root": "4df30c3478765b7a8dff84dc39ae2cef5e5ade1eacdb98c48332b615655c3db9",
+    "base_state_schema_sha256": "89b2d0fa1c23ff1c0421d9e451166adc5fb1d2740635d648761c4d24638b23aa",
+    "candidate_state_schema_sha256": "89b2d0fa1c23ff1c0421d9e451166adc5fb1d2740635d648761c4d24638b23aa",
+    "interface_delta_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "operation": {
+      "kind": "same_declared_interface"
+    }
+  },
+  "add_plan": {
+    "domain": "clickstack.logical-state-evolution-plan",
+    "schema_version": 1,
+    "project_id": "counter",
+    "base_project_root": "9f43d0c5e7289dbd4deaf8d9a1d862b1d0eb1465fe1046e172d0ab52ba32b231",
+    "candidate_project_root": "97e0aaf158a296d9e5a7b7639b9ac9bb2fd6bd286db65812b20c41caa7e74b11",
+    "base_state_schema_sha256": "89b2d0fa1c23ff1c0421d9e451166adc5fb1d2740635d648761c4d24638b23aa",
+    "candidate_state_schema_sha256": "4c0110ed399aa1b5a77a13563b88fcbab96d442b21879db904895b18199ddce5",
+    "interface_delta_sha256": "8861c8b2238e2df4a1f05d6510508cead243fb9cdce8ec0f42a2fd8d203c909b",
+    "operation": {
+      "kind": "add_private_scalar_field",
+      "field": "paused",
+      "type": "Bool",
+      "default": false,
+      "visibility": "PRIVATE"
+    }
+  },
+  "same_snapshot": {
+    "domain": "clickstack.logical-state-snapshot",
+    "schema_version": 1,
+    "project_id": "counter",
+    "project_root": "4df30c3478765b7a8dff84dc39ae2cef5e5ade1eacdb98c48332b615655c3db9",
+    "state_schema_sha256": "89b2d0fa1c23ff1c0421d9e451166adc5fb1d2740635d648761c4d24638b23aa",
+    "state": {
+      "epoch": 0,
+      "finished": false,
+      "table_closed": false,
+      "value": 1
+    },
+    "snapshot_id": "573e1bb16a435f96eb10a381f7dc7bd2d9f8aea946337b898d607309238192bb"
+  },
+  "add_snapshot": {
+    "domain": "clickstack.logical-state-snapshot",
+    "schema_version": 1,
+    "project_id": "counter",
+    "project_root": "97e0aaf158a296d9e5a7b7639b9ac9bb2fd6bd286db65812b20c41caa7e74b11",
+    "state_schema_sha256": "4c0110ed399aa1b5a77a13563b88fcbab96d442b21879db904895b18199ddce5",
+    "state": {
+      "epoch": 0,
+      "finished": false,
+      "table_closed": false,
+      "value": 1,
+      "paused": false
+    },
+    "snapshot_id": "b95fe94c9db6657df33394517a131cb161a4ff60c4457eeabc651d45f9dff19b"
+  },
+  "add_interface_delta": [
+    {
+      "node_id": "decl/types/State",
+      "change": "CHANGED",
+      "before_node": {
+        "id": "decl/types/State",
+        "kind": "declaration",
+        "owner": "types",
+        "name": "State"
+      },
+      "after_node": {
+        "id": "decl/types/State",
+        "kind": "declaration",
+        "owner": "types",
+        "name": "State"
+      },
+      "before_sha256": "79f9db7de28600b88f563e02dacbd97e3d062e4b80431389e73ddb0cab919648",
+      "after_sha256": "5bb10cc96af170efd74ad894f528f66ebcc59595e1aec8d6473273c93da444cf"
+    },
+    {
+      "node_id": "policy/privacy",
+      "change": "CHANGED",
+      "before_node": {
+        "id": "policy/privacy",
+        "kind": "policy",
+        "owner": "entry",
+        "name": "privacy"
+      },
+      "after_node": {
+        "id": "policy/privacy",
+        "kind": "policy",
+        "owner": "entry",
+        "name": "privacy"
+      },
+      "before_sha256": "c27c15470af3e286d42e08ee36c942e6b83e2f7cace1bf77712584cd0a013fbf",
+      "after_sha256": "acbf75bd3c75dbaf85734136e5cd476f019230b06f103f01e1c24060e496b8f9"
+    },
+    {
+      "node_id": "policy/state-layout",
+      "change": "CHANGED",
+      "before_node": {
+        "id": "policy/state-layout",
+        "kind": "policy",
+        "owner": "state",
+        "name": "state-layout"
+      },
+      "after_node": {
+        "id": "policy/state-layout",
+        "kind": "policy",
+        "owner": "state",
+        "name": "state-layout"
+      },
+      "before_sha256": "c13ca401a54f3b595cd0a6a65c11aba3e63110864a2c21e18d927591d5555150",
+      "after_sha256": "2d363eb3bc217503a351eefe73599b7861ea0d275f6bc5757b4ac6bcb01a0249"
+    },
+    {
+      "node_id": "state/paused",
+      "change": "ADDED",
+      "before_node": null,
+      "after_node": {
+        "id": "state/paused",
+        "kind": "state",
+        "owner": "state",
+        "name": "paused"
+      },
+      "before_sha256": null,
+      "after_sha256": "20c1ad762f196ba0a6f09337d28cccb78ee9ee1b182bf82d5bc19b0a8d51afd9"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/EleviumTeam/clickstack/logical-state-evolution-plan/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "domain": {
+      "const": "clickstack.logical-state-evolution-plan"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,96}$"
+    },
+    "base_project_root": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "candidate_project_root": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "base_state_schema_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "candidate_state_schema_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "interface_delta_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "operation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "same_declared_interface"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "field",
+            "type",
+            "default",
+            "visibility"
+          ],
+          "properties": {
+            "kind": {
+              "const": "add_private_scalar_field"
+            },
+            "field": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+            },
+            "type": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "default": {
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              ]
+            },
+            "visibility": {
+              "const": "PRIVATE"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "domain",
+    "schema_version",
+    "project_id",
+    "base_project_root",
+    "candidate_project_root",
+    "base_state_schema_sha256",
+    "candidate_state_schema_sha256",
+    "interface_delta_sha256",
+    "operation"
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/EleviumTeam/clickstack/logical-state-migration-result/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "domain": {
+      "const": "clickstack.logical-state-migration-result"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,96}$"
+    },
+    "base_project_root": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "candidate_project_root": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "plan_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "old_snapshot_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "before_state_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "after_state_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "migration_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "snapshot": {
+      "type": "object"
+    },
+    "rule_checks": {
+      "type": "array",
+      "maxItems": 512,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rule_id",
+          "before_holds",
+          "after_holds"
+        ],
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]{1,96}$"
+          },
+          "before_holds": {
+            "const": true
+          },
+          "after_holds": {
+            "const": true
+          }
+        }
+      }
+    },
+    "complete_rule_check": {
+      "const": true
+    },
+    "rule_check_scope": {
+      "const": "ALL_ACCEPTED_PROJECT_RULES"
+    },
+    "compatibility_scope": {
+      "const": "TYPED_LOGICAL_STATE_ONLY"
+    },
+    "runtime_checkpoint_restored": {
+      "const": false
+    },
+    "source_applied": {
+      "const": false
+    },
+    "proof_level": {
+      "const": "TYPED_LOGICAL_STATE_CONVERSION_ONLY"
+    },
+    "authority": {
+      "const": "STATE_DATA_MIGRATION_ONLY"
+    },
+    "release_authorized": {
+      "const": false
+    }
+  },
+  "required": [
+    "domain",
+    "schema_version",
+    "project_id",
+    "base_project_root",
+    "candidate_project_root",
+    "plan_id",
+    "old_snapshot_id",
+    "before_state_sha256",
+    "after_state_sha256",
+    "migration_id",
+    "snapshot",
+    "rule_checks",
+    "complete_rule_check",
+    "rule_check_scope",
+    "compatibility_scope",
+    "runtime_checkpoint_restored",
+    "source_applied",
+    "proof_level",
+    "authority",
+    "release_authorized"
+  ]
+}

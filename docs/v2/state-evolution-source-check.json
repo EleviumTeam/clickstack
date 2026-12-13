@@ -1,0 +1,47 @@
+{
+  "authority": "CURRENT_P08_NATIVE_SOURCE_INSPECTION_ONLY_NOT_MIGRATION",
+  "sources": [
+    {
+      "name": "base",
+      "summary": {
+        "authority": "DATA_SNAPSHOT_ONLY",
+        "domain": "clickstack.project-source-summary",
+        "knowledge_revision": "f7ef5873b67dc325f3489222e42359fa8cc6a4fffa3d22e65a0fbe0d7a09620e",
+        "module_root": "b511bb435a6fb43e3e25f6ec7e101698873a3cca929eb445eb9e1a620216d624",
+        "module_source_root": "11dbc67c1a056a3c74ebdd17805d9b6a310b2287da321ca0db1e4f801ec63026",
+        "project_id": "counter",
+        "project_root": "9f43d0c5e7289dbd4deaf8d9a1d862b1d0eb1465fe1046e172d0ab52ba32b231",
+        "release_authorized": false,
+        "schema_version": 1
+      }
+    },
+    {
+      "name": "same_interface",
+      "summary": {
+        "authority": "DATA_SNAPSHOT_ONLY",
+        "domain": "clickstack.project-source-summary",
+        "knowledge_revision": "f7ef5873b67dc325f3489222e42359fa8cc6a4fffa3d22e65a0fbe0d7a09620e",
+        "module_root": "eb6fb63b7dcd73cd2fbf8525b90bdb3cbfa9bf9f8639261fc774cecfab1dcf56",
+        "module_source_root": "0acf8f49284cf2f278cf3da12a320c2acc446002c66fd979179bcc7783aecc0f",
+        "project_id": "counter",
+        "project_root": "4df30c3478765b7a8dff84dc39ae2cef5e5ade1eacdb98c48332b615655c3db9",
+        "release_authorized": false,
+        "schema_version": 1
+      }
+    },
+    {
+      "name": "add_field",
+      "summary": {
+        "authority": "DATA_SNAPSHOT_ONLY",
+        "domain": "clickstack.project-source-summary",
+        "knowledge_revision": "f7ef5873b67dc325f3489222e42359fa8cc6a4fffa3d22e65a0fbe0d7a09620e",
+        "module_root": "bdddf2fa19cd86a71a1fd09f075b7ccbd6b724b231e428bec7fd2d22ed10858b",
+        "module_source_root": "4c3be1a2d56cef9a21ddc61d1c981d70e7bb74b0b09fa0f1a4368f1f03eea513",
+        "project_id": "counter",
+        "project_root": "97e0aaf158a296d9e5a7b7639b9ac9bb2fd6bd286db65812b20c41caa7e74b11",
+        "release_authorized": false,
+        "schema_version": 1
+      }
+    }
+  ]
+}

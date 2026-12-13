@@ -5,11 +5,18 @@ import {need} from './config.mjs';
 import {inspectProject} from './source.mjs';
 import {openMemory} from './postgres.mjs';
 import {migrateMemory} from './migrate.mjs';
+import {createOllama} from './ollama.mjs';
 export async function runMemory(args,{env=process.env}={}){
  let memory;
  try{
   const[action,...rest]=args;
   if(action==='migrate'&&rest.length===0)return await migrateMemory({env});
+  if(action==='model-status'&&rest.length===0)return await createOllama(env).status();
+  if(action==='index-revision'&&rest.length===2){memory=await openMemory(rest[0],{env});return await memory.indexRevision(rest[1]);}
+  if(action==='search'&&(rest.length===3||rest.length===4)){
+   const limit=rest[3]===undefined?5:/^(?:[1-9]|1\d|20)$/.test(rest[3])?Number(rest[3]):NaN;need(Number.isInteger(limit),'CM_SEARCH_LIMIT');
+   memory=await openMemory(rest[0],{env});return await memory.searchRevision(rest[1],rest[2],{limit});
+  }
   if(action==='status'&&rest.length===1){memory=await openMemory(rest[0],{env});return await memory.status();}
   if(action==='put-revision'&&rest.length===1){const data=inspectProject(rest[0]);memory=await openMemory(data.summary.project_id,{env});return await memory.putRevision(data.bytes);}
   if(action==='get-revision'&&rest.length===3){

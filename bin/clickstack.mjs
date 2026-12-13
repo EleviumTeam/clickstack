@@ -69,7 +69,7 @@ function demo(destination){
 try{
  const [action,...args]=process.argv.slice(2);
  if(!action||action==='--help'||action==='help'){
-  console.log('ClickStack 0.1 — verified module edits for coding agents\n\nSetup: npm run setup\nDemo: npm run demo\n\nCommands:\n  init DIRECTORY\n  prepare PROJECT TASK_JSON\n  apply RUN_JSON RUN_SHA256 PROPOSAL_JSON\n  demo [FRESH_DIRECTORY]\n\nV2 project workflow:\n  init-v2 DIRECTORY PROJECT_ID\n  prepare-v2 PROJECT TASK_JSON\n  apply-v2 RUN_JSON RUN_SHA256 PROPOSAL_JSON\n\nOptional team memory:\n  memory migrate\n  memory status PROJECT_ID\n  memory put-revision PROJECT\n  memory get-revision PROJECT_ID PROJECT_ROOT NEW_OUTPUT_JSON\n\nSee README.md and docs/WORKFLOW.md.');
+  console.log('ClickStack 0.1 — verified module edits for coding agents\n\nSetup: npm run setup\nDemo: npm run demo\n\nCommands:\n  init DIRECTORY\n  prepare PROJECT TASK_JSON\n  apply RUN_JSON RUN_SHA256 PROPOSAL_JSON\n  demo [FRESH_DIRECTORY]\n\nV2 project workflow:\n  init-v2 DIRECTORY PROJECT_ID\n  prepare-v2 PROJECT TASK_JSON\n  apply-v2 RUN_JSON RUN_SHA256 PROPOSAL_JSON\n\nOptional team memory:\n  memory migrate\n  memory status PROJECT_ID\n  memory put-revision PROJECT\n  memory get-revision PROJECT_ID PROJECT_ROOT NEW_OUTPUT_JSON\n  memory model-status\n  memory index-revision PROJECT_ID PROJECT_ROOT\n  memory search PROJECT_ID PROJECT_ROOT QUERY [LIMIT]\n\nSee README.md and docs/WORKFLOW.md.');
  }else{
   let value;
   if(action==='memory')value=await (await import('../tools/team-memory/cli.mjs')).runMemory(args);

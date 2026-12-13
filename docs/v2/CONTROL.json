@@ -5,13 +5,13 @@
   "code_baseline": "961edf49a28d3b0f70b20e6b914a5fcc658dc041",
   "design_baseline": "9e8bc6898672c99ff31aef13dba6b4d721450fee",
   "source_gate": "ACCEPT",
-  "implementation_gate": "READY_FOR_IMPLEMENTATION",
-  "next_packet": "P05",
+  "implementation_gate": "HOLD_PENDING_NEXT_SOURCE_ACCEPT",
+  "next_packet": "P06",
   "single_writer": "root",
   "reviewer": "module_contract_review",
   "review_evidence": {
-    "path": "docs/v2/reviews/P05-contract.json",
-    "sha256": "895e967334722693cc8e2a44debd7b0c0a5c58a991a1d644dd3e8af95d06d2aa"
+    "path": "docs/v2/reviews/P05.json",
+    "sha256": "165be66c3323d1a90c8f2e02162fec0a23393e07471c1fd33c8a0e2d9d8eff68"
   },
   "accepted_packets": [
     {
@@ -58,12 +58,17 @@
       "id": "P04d",
       "commit": "961edf49a28d3b0f70b20e6b914a5fcc658dc041",
       "review": "docs/v2/reviews/P04d.json"
+    },
+    {
+      "id": "P05",
+      "commit": "2db66f9bd0d1c1986d8a41931c0bf600d4cc721d",
+      "review": "docs/v2/reviews/P05.json"
     }
   ],
   "live_integrations": "NOT_VERIFIED",
   "release": "NOT_PUBLISHED",
   "forbidden": [
-    "game edits",
+    "other application edits",
     "shared infrastructure mutations",
     "paid provider calls",
     "model downloads",
@@ -72,6 +77,6 @@
   ],
   "source_authority_commit": "a85702b1b76825fef2271708f59b15dc3052de4e",
   "implementation_base": "a85702b1b76825fef2271708f59b15dc3052de4e",
-  "active_packet": "P05",
+  "active_packet": null,
   "initial_code_baseline": "559cdeeec864c9810994baa35830d7f68a37f502"
 }

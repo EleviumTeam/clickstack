@@ -63,7 +63,8 @@ serialized metadata grants SOURCE_DATA_ONLY, never qualification or release.
 Native SHA-256: `89f83f7601c801fc16b33db0ce26531c20a54a47b730ddb80ac3523cab9ef556`.
 Wasm SHA-256: `ca78c2e614424d585bcabb9bb301739b2b5def587d9b231985114efa16fcc2a2`.
 
-Independent exact-commit security/code review remains required. Ollama/retrieval,
+Independent exact-commit security/code review accepted the corrected
+2db66f9bd0d1c1986d8a41931c0bf600d4cc721d with zero P0/P1/P2 findings. Ollama/retrieval,
 verified-audit ingestion, global accepted-root convergence, Linux profile execution
 and final public release remain separate. No large-project or agent-performance
 benchmark claim follows from these functional checks.
@@ -73,4 +74,5 @@ guard gap (REPLICATION and INHERIT=true/SET=false predefined membership). The
 correction checks complete MEMBER reachability and replication attributes in
 both application and migration guards. Its actual DB regression tests include
 pre-migration rejection without a partial schema and post-migration drift.
-The successor exact-commit review is pending.
+The successor exact-commit review accepted the correction and independently
+repeated all25 actual DB groups and five offline groups.

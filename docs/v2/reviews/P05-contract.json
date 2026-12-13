@@ -1,0 +1,24 @@
+{
+  "packet": "P05-contract",
+  "verdict": "ACCEPT",
+  "reviewer": "module_contract_review",
+  "commit": "a85702b1b76825fef2271708f59b15dc3052de4e",
+  "design": "9e8bc6898672c99ff31aef13dba6b4d721450fee",
+  "code": "961edf49a28d3b0f70b20e6b914a5fcc658dc041",
+  "findings": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "supersedes_rejected": "61bb17ff7b66824eda324d6f379eab9c4751c494",
+  "resolved_finding": "full JSONB source views cannot preserve locally admitted U+0000; use exact BYTEA and ASCII-safe metadata views, Rust project/knowledge binding and no JS source reserialization",
+  "independent_checks": [
+    "complete source/role/retry/TLS compatibility reviewed",
+    "reference2positive13negative including NUL PASS",
+    "permission17rows/transaction9rows PASS",
+    "source registry90pins PASS",
+    "Node source registry2/2 PASS",
+    "diff check PASS; clean worktree"
+  ],
+  "opened_scope": "P05 explicit optional immutable team revision memory only; actual isolated PG19/pgvector profile and independent security/code review required before acceptance"
+}

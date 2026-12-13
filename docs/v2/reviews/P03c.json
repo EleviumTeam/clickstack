@@ -1,0 +1,34 @@
+{
+  "packet": "P03c",
+  "verdict": "ACCEPT",
+  "reviewer": "module_contract_review",
+  "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
+  "base": "d359ada",
+  "findings": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "supersedes_rejected": "c35bb5b9bce7fa8581778df9b26fe25650dfe819",
+  "resolved_finding": "new project config must replace a directory entry without following symlink/hardlink targets",
+  "independent_checks": [
+    "complete original 10-file diff read",
+    "original focused CLI groups 5/5 PASS",
+    "successor symlink/hardlink sentinel regression PASS",
+    "setup/workflow syntax PASS",
+    "whole P03c diff check PASS"
+  ],
+  "root_checks": [
+    "fresh npm run setup Native/Wasm PASS",
+    "89 lib tests PASS; 1 explicit integration profile ignored",
+    "8 compile-fail tests PASS",
+    "npm test 11/11 PASS before config followup",
+    "successor focused CLI 6/6 PASS",
+    "scoped Rust and Node syntax PASS"
+  ],
+  "limits": [
+    "preparation only; apply_supported=false",
+    "no rule execution or local candidate store",
+    "no DB/provider/publication"
+  ]
+}

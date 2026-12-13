@@ -5,8 +5,8 @@
   "code_baseline": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
   "design_baseline": "9d7a541111a08f282485db9a052f5262eb52c198",
   "source_gate": "ACCEPT",
-  "implementation_gate": "READY_FOR_IMPLEMENTATION",
-  "next_packet": "P03c",
+  "implementation_gate": "BLOCKED_BY_P04A_CONTRACT",
+  "next_packet": "P04a",
   "single_writer": "root",
   "reviewer": "module_contract_review",
   "review_evidence": {
@@ -33,6 +33,11 @@
       "id": "P03b",
       "commit": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
       "review": "docs/v2/reviews/P03b.json"
+    },
+    {
+      "id": "P03c",
+      "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
+      "review": "docs/v2/reviews/P03c.json"
     }
   ],
   "live_integrations": "NOT_VERIFIED",
@@ -47,6 +52,6 @@
   ],
   "source_authority_commit": "679f226b82eba11ef3d6ab02ff0994f9c12fd8ac",
   "implementation_base": "679f226b82eba11ef3d6ab02ff0994f9c12fd8ac",
-  "active_packet": "P03c",
+  "active_packet": null,
   "initial_code_baseline": "559cdeeec864c9810994baa35830d7f68a37f502"
 }

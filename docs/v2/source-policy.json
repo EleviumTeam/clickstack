@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "code_baseline": "bc7d579ba18ce5d88a5c82b1ed3987f8d6f1cb8b",
+  "code_baseline": "e221a22fed8631160a276be076aa0546b7c324ca",
   "sources": [
     {
       "id": "architecture",
@@ -862,6 +862,48 @@
       "path": "crates/click-core/src/project_authoring/evolution.rs",
       "role": "accepted_evidence",
       "precedence": 402
+    },
+    {
+      "id": "composition-contract",
+      "base": "design",
+      "path": "docs/v2/P11-COMPOSITION.md",
+      "role": "normative",
+      "precedence": 420
+    },
+    {
+      "id": "composition-model",
+      "base": "design",
+      "path": "scripts/tests/composition-model.py",
+      "role": "normative",
+      "precedence": 421
+    },
+    {
+      "id": "team-actual-profile",
+      "base": "code",
+      "path": "scripts/tests/team-convergence.mjs",
+      "role": "accepted_evidence",
+      "precedence": 422
+    },
+    {
+      "id": "composition-view-tests",
+      "base": "code",
+      "path": "tests/project-views.test.mjs",
+      "role": "accepted_evidence",
+      "precedence": 423
+    },
+    {
+      "id": "composition-qualification-tests",
+      "base": "code",
+      "path": "tests/project-qualification.test.mjs",
+      "role": "accepted_evidence",
+      "precedence": 424
+    },
+    {
+      "id": "composition-static-tests",
+      "base": "code",
+      "path": "crates/click-core/src/module_authoring/tests.rs",
+      "role": "accepted_evidence",
+      "precedence": 425
     }
   ]
 }

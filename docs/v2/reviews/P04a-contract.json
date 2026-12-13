@@ -1,0 +1,26 @@
+{
+  "packet": "P04a-contract",
+  "verdict": "ACCEPT",
+  "reviewer": "module_contract_review",
+  "commit": "94678d0d0d3f328f92e7b7574d9c38d6af6c3e51",
+  "design": "fea82dd1f9961e5a0125503905416e76736aafa6",
+  "code": "522073efd5d24ba29b15a38b8734ee36428fccfc",
+  "findings": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "independent_checks": [
+    "contract against actual full-state Session::start API read",
+    "reference 19 truth cases PASS",
+    "schema 1 positive / 5 negative PASS",
+    "source registry 49 pins PASS",
+    "Node source tests 2/2 PASS",
+    "diff check PASS; clean worktree"
+  ],
+  "implementation_requirements": [
+    "test nonzero lower state bound as well as upper bound",
+    "data evaluation must not claim execution or verification"
+  ],
+  "opened_scope": "P04a typed state-rule data evaluation only"
+}

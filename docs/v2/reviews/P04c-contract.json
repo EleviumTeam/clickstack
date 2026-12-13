@@ -1,0 +1,21 @@
+{
+  "packet": "P04c-contract",
+  "verdict": "ACCEPT",
+  "reviewer": "module_contract_review",
+  "commit": "bcc116f2d10aa56bfc4eb6a25b831a9bd094f67b",
+  "design": "04ba255978b67336cf2686c09c581c21e65adc13",
+  "code": "f683cf633d605c5fbe5223cce45d01eb3968a156",
+  "findings": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "independent_checks": [
+    "actual closed legacy root and receipt/CAS seams reviewed",
+    "project wire reference 1 positive / 16 negative / 12 CAS rows PASS",
+    "source registry 65 pins PASS",
+    "Node source registry tests 2/2 PASS",
+    "diff check PASS"
+  ],
+  "opened_scope": "P04c isolated local project store and actual opaque verified commit; mutation/project.rs is permitted internal organization; no CLI, DB, providers or publication"
+}

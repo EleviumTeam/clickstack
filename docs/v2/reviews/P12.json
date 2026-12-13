@@ -1,0 +1,24 @@
+{
+  "packet": "P12",
+  "scope": "CODE_SECURITY_CI",
+  "verdict": "ACCEPT",
+  "reviewer": "module_contract_review",
+  "commit": "3ef973fb9878d1ec251013bbac5c80f604f0c30f",
+  "findings": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "checks": [
+    "independent v2 demo +legacy3/3 PASS",
+    "fresh archive0fcb828:311tracked files byte-identical to source commit",
+    "fresh55/55tests no skips and actualv2demoPASS",
+    "durable object/receipt/guard binding readback",
+    "dependency pins unchanged/version-only locks",
+    "137pins/syntax/diff/scoped scrubPASS"
+  ],
+  "limits": [
+    "Shared compiler/package cache disclosed; not cold-cache proof",
+    "Code accepted; exact candidate bothOS and LinuxDBCI required before final tag"
+  ]
+}

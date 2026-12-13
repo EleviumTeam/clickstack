@@ -19,7 +19,7 @@ Mode before source acceptance: BACKLOG_PREPARATION_ONLY.
 | P08 | Agent gets bounded on-demand views and complete invalidation | P01,P03 | R1; mandatory context completeness, cache/version changes, graph cycles |
 | P09 | Interface/state evolution is explicit and checked | P04 | R2; old-state upgrade, rejected incompatible changes, interrupted migration |
 | P10 | Separate agent worktrees converge through checked acceptance | P07,P09 | R1; stale combined candidate, shared-state conflicts, exact retry |
-| P11 | Supported module verification is compositional | P08,P09 | R1; summary/body/contract changes invalidate consumers, Native/Wasm parity |
+| P11 | Supported module composition has complete invalidation and real checks | P08,P09 | R1; summary/body/contract changes invalidate consumers, Native/Wasm parity |
 | P12 | Fresh download and team-memory workflows are reproducible | P06,P10,P11 | R1; reference demo, Linux/macOS, offline tests and real DB profile |
 | R20 | Reviewed public version 2.0 publication | P12 and all required reviews | scoped release; exact SHA, CI, tag/assets readback |
 

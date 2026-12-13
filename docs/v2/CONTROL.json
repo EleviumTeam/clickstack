@@ -1,17 +1,17 @@
 {
   "program": "ClickStack 2 project continuity",
-  "mode": "IMPLEMENTATION",
+  "mode": "SOURCE_ACCEPTED",
   "branch": "feat/ai-project-memory-v2",
   "code_baseline": "0f48a398179da4d37fc9b284a915852d3b6a83b9",
   "design_baseline": "c38a39c90178dd4ed60e92b86084bd0df6e8c74d",
   "source_gate": "ACCEPT",
-  "implementation_gate": "READY_FOR_IMPLEMENTATION",
-  "next_packet": "P12",
+  "implementation_gate": "ALL_REQUIRED_LOCAL_CODE_PACKETS_ACCEPTED",
+  "next_packet": "R20_REMOTE_VERIFICATION_AND_PUBLICATION",
   "single_writer": "root",
   "reviewer": "module_contract_review",
   "review_evidence": {
-    "path": "docs/v2/reviews/P12-contract.json",
-    "sha256": "79dbc53f8977e47ae5439fd66ba1a50674754e137e2d41f08d74205abf559726"
+    "path": "docs/v2/reviews/P12.json",
+    "sha256": "014231ed284103ec7c98d0b21a998e15ee725e5f1a991edd15f82e5f7b9780a7"
   },
   "accepted_packets": [
     {
@@ -93,10 +93,15 @@
       "id": "P11",
       "commit": "0f48a398179da4d37fc9b284a915852d3b6a83b9",
       "review": "docs/v2/reviews/P11.json"
+    },
+    {
+      "id": "P12",
+      "commit": "3ef973fb9878d1ec251013bbac5c80f604f0c30f",
+      "review": "docs/v2/reviews/P12.json"
     }
   ],
   "live_integrations": "P05_LOCAL_DEDICATED_PG19_PGVECTOR_AND_P06_EXISTING_SERVER_OLLAMA_SYNTHETIC_SEARCH_PASS",
-  "release": "NOT_PUBLISHED",
+  "release": "SEE_PUBLIC_V2_TAG_RELEASE_AND_PROOF_ASSET",
   "forbidden": [
     "other application edits",
     "shared infrastructure mutations",
@@ -107,6 +112,8 @@
   ],
   "source_authority_commit": "e9cae53c0f3543a1d1de345285665805be8acde4",
   "implementation_base": "e9cae53c0f3543a1d1de345285665805be8acde4",
-  "active_packet": "P12",
-  "initial_code_baseline": "559cdeeec864c9810994baa35830d7f68a37f502"
+  "active_packet": null,
+  "initial_code_baseline": "559cdeeec864c9810994baa35830d7f68a37f502",
+  "publication_gate": "REQUIRES_SUCCESSFUL_EXACT_CANDIDATE_CI_BOTH_OS_AND_LINUX_DB",
+  "runtime_and_release_authority": "https://github.com/EleviumTeam/clickstack/releases/tag/v2.0.0"
 }

@@ -38,7 +38,10 @@ still match. Existing Wasm-only dead-code warning is unchanged.
 
 ## Remaining release gate
 
-Independent exact-candidate code/logic/security review must accept the packaging.
+Independent exact-candidate code/security/CI review accepted
+3ef973fb9878d1ec251013bbac5c80f604f0c30f with zero P0/P1/P2 findings,
+independently repeating the new demo/legacy groups and verifying byte-identical
+fresh archive source, durable evidence,55tests and source pins.
 Both Linux/macOS exact-source GitHub CI jobs and Linux combined DB step must pass
 before the final2.0 tag/release. Candidate source push is only CI validation.
 No final tag, service deployment or other application mutation has happened.

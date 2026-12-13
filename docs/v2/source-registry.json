@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "design_baseline": "9d7a541111a08f282485db9a052f5262eb52c198",
-  "code_baseline": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
-  "policy_blob": "cc47127d7420810201e7c37a10ba669434e1d48c",
-  "policy_sha256": "068e199794f9fe949cdbe52e5a95e3a24085d7a58432c414f069405aa6697d2b",
+  "design_baseline": "fea82dd1f9961e5a0125503905416e76736aafa6",
+  "code_baseline": "522073efd5d24ba29b15a38b8734ee36428fccfc",
+  "policy_blob": "3b0dcbe2301523d285683dd843affc8a530b685b",
+  "policy_sha256": "5095a8ec1d038531630be4b3fe005aa37b3eedb58d003a52d4dd2851ad8919c7",
   "sources": [
     {
       "id": "architecture",
@@ -11,7 +11,7 @@
       "path": "docs/v2/ARCHITECTURE.md",
       "role": "normative",
       "precedence": 10,
-      "commit": "9d7a541111a08f282485db9a052f5262eb52c198",
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
       "blob": "ce9fa395791e7c4ede21180bcb34c71427869ad4",
       "sha256": "7f3ddb0374379d38c1a997f372c8df522fc63ea37ce55f2f7e97ff6710d51af4",
       "status": "verified"
@@ -22,7 +22,7 @@
       "path": "docs/v2/BACKLOG.md",
       "role": "normative",
       "precedence": 20,
-      "commit": "9d7a541111a08f282485db9a052f5262eb52c198",
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
       "blob": "22fc1775b38f1bbcdf4ecf9416bc38dd25112ea3",
       "sha256": "ddac7a980c6daf832a768e651328f195c935b723bba30e61e8b144059845ecb4",
       "status": "verified"
@@ -33,7 +33,7 @@
       "path": "docs/v2/GRAPH-SEMANTICS.md",
       "role": "normative",
       "precedence": 24,
-      "commit": "9d7a541111a08f282485db9a052f5262eb52c198",
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
       "blob": "b4a26b54ee208498bdb85503d9bc2bab826d5bc3",
       "sha256": "5469f239fd4b2b252b4349113394cc165dd8def86662c52ebd863e58cb2ac56a",
       "status": "verified"
@@ -44,7 +44,7 @@
       "path": "docs/v2/graph-contract.schema.json",
       "role": "normative",
       "precedence": 25,
-      "commit": "9d7a541111a08f282485db9a052f5262eb52c198",
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
       "blob": "4c9176ebbd88db5473b372537c0d83a3f009ed7b",
       "sha256": "b947ce78c12133e28e5022a4691cfaf7250016def3641fc259a4273081bae065",
       "status": "verified"
@@ -55,7 +55,7 @@
       "path": "docs/v2/P02-KNOWLEDGE.md",
       "role": "normative",
       "precedence": 26,
-      "commit": "9d7a541111a08f282485db9a052f5262eb52c198",
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
       "blob": "b36ac056e1b0260a3d93ba4eb7b650b0cf293e66",
       "sha256": "cd1ea81ed92373b9267cd9f54dcbe3079e59c469ba3eca9462e9bfe5b7a4ee4a",
       "status": "verified"
@@ -66,7 +66,7 @@
       "path": "docs/v2/knowledge-contract.schema.json",
       "role": "normative",
       "precedence": 27,
-      "commit": "9d7a541111a08f282485db9a052f5262eb52c198",
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
       "blob": "741e614c65154a4b9faa63eb1c8f395c5a8c52fd",
       "sha256": "7c744f33a1e6d5695f6d503b98360b2c56ddda83a47c1c58a2bfb7e41aa4c811",
       "status": "verified"
@@ -77,7 +77,7 @@
       "path": "docs/v2/knowledge-contract.fixture.json",
       "role": "accepted_evidence",
       "precedence": 28,
-      "commit": "9d7a541111a08f282485db9a052f5262eb52c198",
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
       "blob": "7b424560d09f75c6ee6f2b0b4ced306ba4b541d8",
       "sha256": "f7ef5873b67dc325f3489222e42359fa8cc6a4fffa3d22e65a0fbe0d7a09620e",
       "status": "verified"
@@ -88,7 +88,7 @@
       "path": "scripts/tests/knowledge-lifecycle-model.py",
       "role": "normative",
       "precedence": 29,
-      "commit": "9d7a541111a08f282485db9a052f5262eb52c198",
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
       "blob": "69e33f2c621f4219ff5b7bb35f4d4013fd579fec",
       "sha256": "844ed71cbbce547cf062630ee24f4cfb15860119dd2bdacf3f324fbac9a5dbb8",
       "status": "verified"
@@ -99,7 +99,7 @@
       "path": "SECURITY.md",
       "role": "normative",
       "precedence": 30,
-      "commit": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
+      "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
       "blob": "f9b5ddb337ea8c00470103555f0e1ea3bf67a489",
       "sha256": "9b9dacd227512934fa4002e011e6e73f1e7c073540037b4650e4c5d162b01848",
       "status": "verified"
@@ -110,7 +110,7 @@
       "path": "docs/v2/knowledge-lifecycle.cases.json",
       "role": "accepted_evidence",
       "precedence": 31,
-      "commit": "9d7a541111a08f282485db9a052f5262eb52c198",
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
       "blob": "ae6be5a556f503687096546319fa8c949db482e5",
       "sha256": "292bd29513a0169cb0c22ca819419c3c36c75365f1eb2434384cea15cc0c43b7",
       "status": "verified"
@@ -121,7 +121,7 @@
       "path": "docs/v2/P03-PREPARATION.md",
       "role": "normative",
       "precedence": 32,
-      "commit": "9d7a541111a08f282485db9a052f5262eb52c198",
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
       "blob": "0d03a24c270eac6ff07dddc2b4612c6be1a8c5aa",
       "sha256": "c2498d416b239e092276ae30bb90116432e7ee160dd0eb64e06a651664becfda",
       "status": "verified"
@@ -132,7 +132,7 @@
       "path": "docs/WORKFLOW.md",
       "role": "normative",
       "precedence": 40,
-      "commit": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
+      "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
       "blob": "e19af9492f0c195f314d19b0063c92cf54b92f5c",
       "sha256": "19030d5c413f44222cd524cf8e4c85163481d8e37663e7fa8fc9347e5cf69e8c",
       "status": "verified"
@@ -143,7 +143,7 @@
       "path": "docs/LANGUAGE.md",
       "role": "normative",
       "precedence": 50,
-      "commit": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
+      "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
       "blob": "4392cebc6e4569c9c722a72f53dbea670add3355",
       "sha256": "7aceb0d362f4a8320c2748c53db08b49877b686b9f9b3d5e8f25eb29790a5da0",
       "status": "verified"
@@ -154,7 +154,7 @@
       "path": "crates/click-core/src/module_authoring/bundle.rs",
       "role": "accepted_evidence",
       "precedence": 60,
-      "commit": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
+      "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
       "blob": "5dbb8b879ab947679a36f608e701fbfebe650a5a",
       "sha256": "7b08b0624d0a68b0f40a5e4bed28429a359c769b406f5bb26fc4fca17428f1b9",
       "status": "verified"
@@ -165,7 +165,7 @@
       "path": "crates/click-core/src/module_authoring/mod.rs",
       "role": "accepted_evidence",
       "precedence": 70,
-      "commit": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
+      "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
       "blob": "95df97e142b108694146b13a2d5ed47a19832538",
       "sha256": "5de2c4d5d7a564ad956456fada8c8486b7ec916447e2a870ab266171dfb8f734",
       "status": "verified"
@@ -176,7 +176,7 @@
       "path": "tools/module-authoring/workflow.mjs",
       "role": "accepted_evidence",
       "precedence": 80,
-      "commit": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
+      "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
       "blob": "94570c52bce637e6528d1cd493f98614c4e25f1a",
       "sha256": "6dcfa46a12dbe680e620863b02de2d7c0186ef7730c32779951ad8a0f1660515",
       "status": "verified"
@@ -187,7 +187,7 @@
       "path": "crates/click-core/src/language/runtime.rs",
       "role": "accepted_evidence",
       "precedence": 90,
-      "commit": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
+      "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
       "blob": "bc49cdd2853a7ae706bba3b72b3fda2e84c258fc",
       "sha256": "828645d6f870bbd91d906ca0e8730254b7bef4ccea8b8b0bb62f813bea3b0f3b",
       "status": "verified"
@@ -198,7 +198,7 @@
       "path": ".github/workflows/ci.yml",
       "role": "accepted_evidence",
       "precedence": 100,
-      "commit": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
+      "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
       "blob": "e4ee446efc8175183bb65b37f13bc0f369f3fb7c",
       "sha256": "13d1536267705133af26a6aea551844f39ca4cb4eb4abd97f74c6959819d1a5e",
       "status": "verified"
@@ -209,7 +209,7 @@
       "path": "crates/click-core/src/project_graph/mod.rs",
       "role": "accepted_evidence",
       "precedence": 110,
-      "commit": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
+      "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
       "blob": "af53cfb84fe74c1907ffede2094ca5691764b0f7",
       "sha256": "a37cbd9f44cc517d8b88fc940c3e8fd381080b8e4164f988713e0412eaec3c51",
       "status": "verified"
@@ -220,7 +220,7 @@
       "path": "crates/click-core/src/project_graph/build.rs",
       "role": "accepted_evidence",
       "precedence": 120,
-      "commit": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
+      "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
       "blob": "0d4f561d404ffa984b556a28f739a780de6cb510",
       "sha256": "563885a51ade2413a4ba121ef9e717fe8259bd9658913164867026db536ffa84",
       "status": "verified"
@@ -231,7 +231,7 @@
       "path": "crates/click-core/src/project_knowledge/mod.rs",
       "role": "accepted_evidence",
       "precedence": 130,
-      "commit": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
+      "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
       "blob": "a3664b3db4257422c4df8ab1ff29a0be358b6907",
       "sha256": "400ed66e4d5488d77c6176eb79a54222e150de6f44573b25eeb5fbde33282939",
       "status": "verified"
@@ -242,7 +242,7 @@
       "path": "crates/click-core/src/project_knowledge/model.rs",
       "role": "accepted_evidence",
       "precedence": 140,
-      "commit": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
+      "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
       "blob": "574c7a97ab1f98f6e155a683a0e444adfe170c43",
       "sha256": "f4d3b56741bfdd0474b719f24a6e5f3f9501c109ea4873fcf38cd8703c963616",
       "status": "verified"
@@ -253,7 +253,7 @@
       "path": "crates/click-core/src/project_knowledge/lifecycle.rs",
       "role": "accepted_evidence",
       "precedence": 150,
-      "commit": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
+      "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
       "blob": "022933ccd6d23a8522cb521a6208419bd67c67cf",
       "sha256": "1cca12623b2c2f57b27845a05bd8cd7dda2d6406a9d9486197286c50e9722ef0",
       "status": "verified"
@@ -264,7 +264,7 @@
       "path": "docs/v2/project-source.schema.json",
       "role": "normative",
       "precedence": 33,
-      "commit": "9d7a541111a08f282485db9a052f5262eb52c198",
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
       "blob": "f50ff916b7eaf802770af9590adce9809bf936fb",
       "sha256": "a1a902832a94672e05b565809f86aa97c61d290f945fc6bab850704cab7ba673",
       "status": "verified"
@@ -275,7 +275,7 @@
       "path": "docs/v2/project-source.fixture.json",
       "role": "accepted_evidence",
       "precedence": 34,
-      "commit": "9d7a541111a08f282485db9a052f5262eb52c198",
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
       "blob": "110a6397c8196119076def1d0f29440ceb14c320",
       "sha256": "9f43d0c5e7289dbd4deaf8d9a1d862b1d0eb1465fe1046e172d0ab52ba32b231",
       "status": "verified"
@@ -286,7 +286,7 @@
       "path": "docs/v2/project-source.roots.json",
       "role": "accepted_evidence",
       "precedence": 35,
-      "commit": "9d7a541111a08f282485db9a052f5262eb52c198",
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
       "blob": "ad782e87b88a70cb80df45b13c3f5719c76c6b92",
       "sha256": "ee3cf99ef8c76b7d6cc6d15a2332edae191f7f02c2a83553fbd5751b7a501430",
       "status": "verified"
@@ -297,7 +297,7 @@
       "path": "scripts/tests/project-source-contract.py",
       "role": "normative",
       "precedence": 36,
-      "commit": "9d7a541111a08f282485db9a052f5262eb52c198",
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
       "blob": "dfe4601108c0ce1f5c4f8709519725899707ba18",
       "sha256": "b0e41b4438cc6b16968ee4b4185caab4622d45bfe90e70ea59978ee4dcbca12e",
       "status": "verified"
@@ -308,7 +308,7 @@
       "path": "docs/v2/P03b-CONTEXT.md",
       "role": "normative",
       "precedence": 160,
-      "commit": "9d7a541111a08f282485db9a052f5262eb52c198",
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
       "blob": "2a09822cc2290703afb4a93a6b500ee0e783adb7",
       "sha256": "2f10d774891c18f2e82cb007f4af1926fedb04218c221f4e899ae586489f8480",
       "status": "verified"
@@ -319,7 +319,7 @@
       "path": "docs/v2/project-preparation.schema.json",
       "role": "normative",
       "precedence": 161,
-      "commit": "9d7a541111a08f282485db9a052f5262eb52c198",
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
       "blob": "cb261a51ea6b6d373cfbd96c5bb9bba2f39db29e",
       "sha256": "2381dd0c0f8754a70edc8936bbbdb04ecbfc9eb9dcdc0e78f60a92ce11059d66",
       "status": "verified"
@@ -330,7 +330,7 @@
       "path": "docs/v2/project-preparation.fixture.json",
       "role": "accepted_evidence",
       "precedence": 162,
-      "commit": "9d7a541111a08f282485db9a052f5262eb52c198",
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
       "blob": "f6518b403f3befcc7d8170075ec97744cc3d9834",
       "sha256": "5ac7b0cb2cac6e6754530a6368a89b255a8a4ccc86948a8840e7414f2ebeb5f3",
       "status": "verified"
@@ -341,7 +341,7 @@
       "path": "scripts/tests/project-preparation-contract.py",
       "role": "normative",
       "precedence": 163,
-      "commit": "9d7a541111a08f282485db9a052f5262eb52c198",
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
       "blob": "a9a8bf0d51760fbdafd93cc90a2551cbc89678c9",
       "sha256": "3893609817a7a4523e0cb55bf6bf5de02a59f8b4a5d51a378c73a45af3288843",
       "status": "verified"
@@ -352,9 +352,9 @@
       "path": "crates/click-core/src/project_authoring/mod.rs",
       "role": "accepted_evidence",
       "precedence": 170,
-      "commit": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
-      "blob": "afb5844654db93fc02cedb79bd68fbce70f75ca7",
-      "sha256": "bfbb329a3c5eed03b137c3acb6eee8b2109bb4ffdfd3c17ee81ff8bc21eee84d",
+      "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
+      "blob": "4c16f8168fc80386760eaaf0e11b86dffbb5e507",
+      "sha256": "5b7881e3c64d40ad3439f65ab64bf90f33b16063a4d07b5f1f8e156746f5ac09",
       "status": "verified"
     },
     {
@@ -363,7 +363,7 @@
       "path": "crates/click-core/src/project_authoring/source.rs",
       "role": "accepted_evidence",
       "precedence": 171,
-      "commit": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
+      "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
       "blob": "e44f30e17bd6203946d86ef6585672ab98df3cf9",
       "sha256": "41c044784e4493fed1b9ddc4471f470b31d278ca19fc34cc771e9382fe3bcbe3",
       "status": "verified"
@@ -374,7 +374,7 @@
       "path": "docs/v2/P03c-CLI.md",
       "role": "normative",
       "precedence": 180,
-      "commit": "9d7a541111a08f282485db9a052f5262eb52c198",
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
       "blob": "4f1499cacb837f50ccb74ee111d8adab868ef2b4",
       "sha256": "0d858c0aa705b757c8f73948a517442263209858238722f1e4920ea12990495f",
       "status": "verified"
@@ -385,7 +385,7 @@
       "path": "docs/v2/project-cli.schema.json",
       "role": "normative",
       "precedence": 181,
-      "commit": "9d7a541111a08f282485db9a052f5262eb52c198",
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
       "blob": "2fe9d4a6942e93808fddee307540f7c3a2d65fc7",
       "sha256": "faf137d9efec7bc328308af14a83f38a9ac25ef5909ede5c247d54e79a677c1f",
       "status": "verified"
@@ -396,7 +396,7 @@
       "path": "docs/v2/project-cli.fixture.json",
       "role": "accepted_evidence",
       "precedence": 182,
-      "commit": "9d7a541111a08f282485db9a052f5262eb52c198",
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
       "blob": "7e5898976676655c279df95a50e2d09dd2f5047e",
       "sha256": "0da75d1a5c421582beb58c43fc4af11155041e0566f6ee0666f7897fd2df0c1e",
       "status": "verified"
@@ -407,7 +407,7 @@
       "path": "scripts/tests/project-cli-contract.py",
       "role": "normative",
       "precedence": 183,
-      "commit": "9d7a541111a08f282485db9a052f5262eb52c198",
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
       "blob": "3ff55db097ead032c55a6d4eb8f1773f32297564",
       "sha256": "12b11582ee0f748902afa7d5e3bd814fae28c750cf640987fb577816faed41bd",
       "status": "verified"
@@ -418,7 +418,7 @@
       "path": "crates/click-core/src/project_authoring/preparation.rs",
       "role": "accepted_evidence",
       "precedence": 190,
-      "commit": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
+      "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
       "blob": "95a173ec5ade19176bf670e2cc6d24b4ee4a74b7",
       "sha256": "63f1f88536ddc627f7cdf205950a1fc73aa37dc653ca7b430b30c9d64a3055f2",
       "status": "verified"
@@ -429,7 +429,7 @@
       "path": "tools/modules/file_io.py",
       "role": "accepted_evidence",
       "precedence": 191,
-      "commit": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
+      "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
       "blob": "51a17e5881e76bfb892c8446da05539810b7d844",
       "sha256": "6d9b52ce4c9ffc048d8e40d07cfe4115d1c32c903200c5a8059ca11784e16feb",
       "status": "verified"
@@ -440,7 +440,7 @@
       "path": "tools/modules/source.mjs",
       "role": "accepted_evidence",
       "precedence": 192,
-      "commit": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
+      "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
       "blob": "db07767f9858d870bf5bbda57261d382836a50a4",
       "sha256": "aee3e95b973cc8a15b3f277b3315a0a948daff238e2b0077fdeaf489da6611f2",
       "status": "verified"
@@ -451,9 +451,9 @@
       "path": "scripts/setup.mjs",
       "role": "accepted_evidence",
       "precedence": 193,
-      "commit": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
-      "blob": "0c68621435aa96fefbe44cbe5b31a4ed1a4febc6",
-      "sha256": "22460bc1e63fa1097e344f775e6b97aeff38092d5bc6ced39c9a01ac54ec4488",
+      "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
+      "blob": "5a211a17a39bc94e8c4d500f229b8ec40e2e1094",
+      "sha256": "db3aa915edc987d4c75a1418ef1ce9844559a3c105ebd16a252c30d6ba3574e1",
       "status": "verified"
     },
     {
@@ -462,9 +462,86 @@
       "path": "bin/clickstack.mjs",
       "role": "accepted_evidence",
       "precedence": 194,
-      "commit": "f676a7e420d03a6485b47113fe0c6f735a495e5e",
-      "blob": "4566d5f811d58d4efa1fc4d5fd3d50cbfe2eabf2",
-      "sha256": "eb1079196b482cd098bbcfd3d5cbed5fe097d32e407c5e47a6826c3d7e217fc1",
+      "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
+      "blob": "2a74faa128cb3a8b5e9eaafa7c02c596d0517808",
+      "sha256": "b263d56463f3a3721d1633d20f7be8c2cda4af9640c4e42302750a7b00056a3b",
+      "status": "verified"
+    },
+    {
+      "id": "rule-evaluation-contract",
+      "base": "design",
+      "path": "docs/v2/P04-VERIFICATION.md",
+      "role": "normative",
+      "precedence": 210,
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
+      "blob": "7f2a3f5e703780cbf3cf717863a200a3ac224222",
+      "sha256": "1c702da735bcd9b76328a9eb3fe6bdd944c2d0d5b1995efed41a8dcd7a985f88",
+      "status": "verified"
+    },
+    {
+      "id": "rule-evaluation-schema",
+      "base": "design",
+      "path": "docs/v2/state-rule-evaluation.schema.json",
+      "role": "normative",
+      "precedence": 211,
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
+      "blob": "b2cecfd56939820ab331ea2d74408a1684efb951",
+      "sha256": "d8e41b496a735f8aacb92be966855e736707318e5cbe446c7bf3a8c36d1be087",
+      "status": "verified"
+    },
+    {
+      "id": "rule-evaluation-fixture",
+      "base": "design",
+      "path": "docs/v2/state-rule-evaluation.fixture.json",
+      "role": "accepted_evidence",
+      "precedence": 212,
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
+      "blob": "532c6240016514a07cf4181b47784cbab6a26cc2",
+      "sha256": "1b9bb5efb6766b9a0a86c57916e1d0a518d531288279e50761547f655d40ab52",
+      "status": "verified"
+    },
+    {
+      "id": "rule-evaluation-cases",
+      "base": "design",
+      "path": "docs/v2/state-rule-evaluation.cases.json",
+      "role": "accepted_evidence",
+      "precedence": 213,
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
+      "blob": "25e569eac939240baf3cf28421c04a439d9e5802",
+      "sha256": "0181165cf0ff6d4641fce3fa3dfaeac206925b05a0306ddb98a70e5d92241207",
+      "status": "verified"
+    },
+    {
+      "id": "rule-evaluation-reference",
+      "base": "design",
+      "path": "scripts/tests/state-rule-evaluation-contract.py",
+      "role": "normative",
+      "precedence": 214,
+      "commit": "fea82dd1f9961e5a0125503905416e76736aafa6",
+      "blob": "1d76f14c5c12aebaaf17767739e1ba710b6d9f4a",
+      "sha256": "acbb50e11b552cc1d273dfe05cda0d567da3f2b2cbc5fe48315bdb44663fe0b8",
+      "status": "verified"
+    },
+    {
+      "id": "state-model",
+      "base": "code",
+      "path": "crates/click-core/src/language/model.rs",
+      "role": "accepted_evidence",
+      "precedence": 220,
+      "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
+      "blob": "14c92afb3bb644465594568b8e4fa05896f51b0c",
+      "sha256": "bd684195a97d64d34f35cdff4eb4e0e29e44b6a43ab2b541e70b8ca1de29be33",
+      "status": "verified"
+    },
+    {
+      "id": "state-api",
+      "base": "code",
+      "path": "crates/click-core/src/language/mod.rs",
+      "role": "accepted_evidence",
+      "precedence": 221,
+      "commit": "522073efd5d24ba29b15a38b8734ee36428fccfc",
+      "blob": "c84bab938d571fb19fe3c7d1c8064b364d7f6177",
+      "sha256": "73e7d8b680eab92e1c4acc36ab205ab0fe332aa08c98beda9f844c708efe99f7",
       "status": "verified"
     }
   ]

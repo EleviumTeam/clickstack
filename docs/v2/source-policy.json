@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "code_baseline": "73c0eee50b32084e806ebfaea5cddbd7669c5e62",
+  "code_baseline": "f683cf633d605c5fbe5223cce45d01eb3968a156",
   "sources": [
     {
       "id": "architecture",
@@ -400,6 +400,62 @@
       "path": "docs/v2/guard-coverage-witness.json",
       "role": "accepted_evidence",
       "precedence": 235
+    },
+    {
+      "id": "project-store-contract",
+      "base": "design",
+      "path": "docs/v2/P04c-PROJECT-STORE.md",
+      "role": "normative",
+      "precedence": 250
+    },
+    {
+      "id": "project-store-schema",
+      "base": "design",
+      "path": "docs/v2/project-store.schema.json",
+      "role": "normative",
+      "precedence": 251
+    },
+    {
+      "id": "project-store-fixture",
+      "base": "design",
+      "path": "docs/v2/project-store.fixture.json",
+      "role": "accepted_evidence",
+      "precedence": 252
+    },
+    {
+      "id": "project-store-identities",
+      "base": "design",
+      "path": "docs/v2/project-store.identities.json",
+      "role": "accepted_evidence",
+      "precedence": 253
+    },
+    {
+      "id": "project-store-reference",
+      "base": "design",
+      "path": "scripts/tests/project-store-contract.py",
+      "role": "normative",
+      "precedence": 254
+    },
+    {
+      "id": "object-store",
+      "base": "code",
+      "path": "crates/click-core/src/lib.rs",
+      "role": "accepted_evidence",
+      "precedence": 260
+    },
+    {
+      "id": "receipt-cas-store",
+      "base": "code",
+      "path": "crates/click-core/src/mutation.rs",
+      "role": "accepted_evidence",
+      "precedence": 261
+    },
+    {
+      "id": "project-verification-api",
+      "base": "code",
+      "path": "crates/click-core/src/project_authoring/verification.rs",
+      "role": "accepted_evidence",
+      "precedence": 262
     }
   ]
 }

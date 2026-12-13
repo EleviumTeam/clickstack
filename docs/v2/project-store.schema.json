@@ -1,0 +1,377 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "initial_root",
+    "committed_root",
+    "initial_receipt",
+    "verified_receipt"
+  ],
+  "properties": {
+    "initial_root": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "schema_version",
+        "project_id",
+        "root"
+      ],
+      "properties": {
+        "domain": {
+          "const": "clickstack.project-root-ref"
+        },
+        "schema_version": {
+          "const": 2
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]{1,96}$"
+        },
+        "root": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "ABSENT"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "value"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "HASH"
+                },
+                "value": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "committed_root": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "schema_version",
+        "project_id",
+        "root"
+      ],
+      "properties": {
+        "domain": {
+          "const": "clickstack.project-root-ref"
+        },
+        "schema_version": {
+          "const": 2
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]{1,96}$"
+        },
+        "root": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "ABSENT"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "value"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "HASH"
+                },
+                "value": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "initial_receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_root",
+        "checker_version",
+        "checks",
+        "domain",
+        "expected_root",
+        "mutation_id",
+        "proof_level",
+        "schema_version",
+        "verification"
+      ],
+      "properties": {
+        "candidate_root": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "ABSENT"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "value"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "HASH"
+                },
+                "value": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            }
+          ]
+        },
+        "checker_version": {
+          "const": "clickproject-authoring-v2"
+        },
+        "checks": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "result"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "result": {
+                "const": "PASS"
+              }
+            }
+          }
+        },
+        "domain": {
+          "const": "clickstack.project-mutation.receipt"
+        },
+        "expected_root": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "ABSENT"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "value"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "HASH"
+                },
+                "value": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            }
+          ]
+        },
+        "mutation_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "proof_level": {
+          "enum": [
+            "INITIAL_PROJECT_ADMISSIBLE",
+            "PROJECT_VERIFIED_CANDIDATE_COMMIT"
+          ]
+        },
+        "schema_version": {
+          "const": 2
+        },
+        "verification": {
+          "type": "object"
+        }
+      }
+    },
+    "verified_receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_root",
+        "checker_version",
+        "checks",
+        "domain",
+        "expected_root",
+        "mutation_id",
+        "proof_level",
+        "schema_version",
+        "verification"
+      ],
+      "properties": {
+        "candidate_root": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "ABSENT"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "value"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "HASH"
+                },
+                "value": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            }
+          ]
+        },
+        "checker_version": {
+          "const": "clickproject-authoring-v2"
+        },
+        "checks": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "result"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "result": {
+                "const": "PASS"
+              }
+            }
+          }
+        },
+        "domain": {
+          "const": "clickstack.project-mutation.receipt"
+        },
+        "expected_root": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "ABSENT"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "value"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "HASH"
+                },
+                "value": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            }
+          ]
+        },
+        "mutation_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "proof_level": {
+          "enum": [
+            "INITIAL_PROJECT_ADMISSIBLE",
+            "PROJECT_VERIFIED_CANDIDATE_COMMIT"
+          ]
+        },
+        "schema_version": {
+          "const": 2
+        },
+        "verification": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clickstack.dev/contracts/project-store.schema.json",
+  "description": "Synthetic project storage wire examples. Canonical data is not a checked qualification token."
+}

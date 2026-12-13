@@ -5,13 +5,13 @@
   "code_baseline": "e8877b90fc2b8862d7b316656dd98a2e45ff8b9f",
   "design_baseline": "e62a3e35bc6c2e9e4979b8c9766cf45d88961327",
   "source_gate": "ACCEPT",
-  "implementation_gate": "READY_FOR_IMPLEMENTATION",
-  "next_packet": "P08",
+  "implementation_gate": "HOLD_PENDING_NEXT_SOURCE_ACCEPT",
+  "next_packet": "P09",
   "single_writer": "root",
   "reviewer": "module_contract_review",
   "review_evidence": {
-    "path": "docs/v2/reviews/P08-contract.json",
-    "sha256": "9ec053dfa156fd6c54630457fa60ec69b07a865fc27f9fb653b5496207b97efd"
+    "path": "docs/v2/reviews/P08.json",
+    "sha256": "6116dc0bec5136901ea5b02ade0da44730942fd1679520e6a54267fabd5bb370"
   },
   "accepted_packets": [
     {
@@ -73,6 +73,11 @@
       "id": "P07",
       "commit": "e8877b90fc2b8862d7b316656dd98a2e45ff8b9f",
       "review": "docs/v2/reviews/P07.json"
+    },
+    {
+      "id": "P08",
+      "commit": "2a47ed565316b2f65f4c1e4e64a2e8e470d4470e",
+      "review": "docs/v2/reviews/P08.json"
     }
   ],
   "live_integrations": "P05_LOCAL_DEDICATED_PG19_PGVECTOR_AND_P06_EXISTING_SERVER_OLLAMA_SYNTHETIC_SEARCH_PASS",
@@ -87,6 +92,6 @@
   ],
   "source_authority_commit": "6f3269288021a11a15a8f37a20e0e8a57fbccf88",
   "implementation_base": "6f3269288021a11a15a8f37a20e0e8a57fbccf88",
-  "active_packet": "P08",
+  "active_packet": null,
   "initial_code_baseline": "559cdeeec864c9810994baa35830d7f68a37f502"
 }

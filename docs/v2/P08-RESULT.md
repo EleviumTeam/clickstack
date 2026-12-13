@@ -49,6 +49,7 @@ candidate obligation union. Actual edits still use frozen preparation and actual
 verification/application. RECOMPUTE is coarse invalidation, not incremental
 semantic reuse or lazy loading. No million-line or performance benchmark claim.
 
-Independent exact-commit implementation review remains required. Evolution,
+Independent code/logic review accepted exact2a47ed565316b2f65f4c1e4e64a2e8e470d4470e
+with zero P0/P1/P2 findings, repeating all seven Rust and five actual CLI groups. Evolution,
 combined-current-root convergence, supported compositional verification,
 fresh cross-platform acceptance and public2.0 release remain separate packets.

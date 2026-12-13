@@ -1,0 +1,35 @@
+{
+  "packet": "P08",
+  "verdict": "ACCEPT",
+  "reviewer": "module_contract_review",
+  "commit": "2a47ed565316b2f65f4c1e4e64a2e8e470d4470e",
+  "base": "07efae3",
+  "findings": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "independent_checks": [
+    "7 Rust view groups PASS",
+    "5 actual CLI groups PASS",
+    "source registry111pinsPASS",
+    "diffcheck and clean exact HEAD"
+  ],
+  "root_checks": [
+    "fresh setup PASS",
+    "npm48/48PASS",
+    "Rustlib114PASS3ignored",
+    "docs10/10PASS",
+    "explicit actual source-built profiles3/3PASS",
+    "syntax/scopedformat/diff/reference5views8negatives7identityinputsPASS"
+  ],
+  "runtime": {
+    "native_sha256": "15a65b5aca0fde59d4accdfff4d2163effba3c4b8ba833007cd407efeba129c6",
+    "wasm_sha256": "ca78c2e614424d585bcabb9bb301739b2b5def587d9b231985114efa16fcc2a2"
+  },
+  "limits": [
+    "DATA_VIEW_ONLY; no preparation/qualification/current-root authority",
+    "RECOMPUTE is coarse invalidation, not incremental reuse or lazy loading",
+    "evolution/convergence/compositional/fresh release remain separate"
+  ]
+}

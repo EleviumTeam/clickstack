@@ -4,14 +4,14 @@
   "branch": "feat/ai-project-memory-v2",
   "code_baseline": "e221a22fed8631160a276be076aa0546b7c324ca",
   "design_baseline": "955d81ac39d3d6e8682f25f4224a3e912bed3d16",
-  "source_gate": "ACCEPT_CANDIDATE",
-  "implementation_gate": "HOLD_PENDING_NEXT_SOURCE_ACCEPT",
+  "source_gate": "ACCEPT",
+  "implementation_gate": "READY_FOR_IMPLEMENTATION",
   "next_packet": "P11",
   "single_writer": "root",
   "reviewer": "module_contract_review",
   "review_evidence": {
-    "path": "docs/v2/reviews/P10.json",
-    "sha256": "d06886619b74b856dc79ab9184452ede0d8ed2f6e1f485c5e33887517f6a3245"
+    "path": "docs/v2/reviews/P11-contract.json",
+    "sha256": "af71de209fcad1693552c9f932afe3e4d97b958cb767d0a360a8596c3ef42751"
   },
   "accepted_packets": [
     {
@@ -100,8 +100,8 @@
     "background runners",
     "publication before acceptance"
   ],
-  "source_authority_commit": "42353d76bfba04b1973054301c63675f396ea4a1",
-  "implementation_base": "42353d76bfba04b1973054301c63675f396ea4a1",
-  "active_packet": null,
+  "source_authority_commit": "0b485e3a1b50c47b561548979fb2d13fb665ab3b",
+  "implementation_base": "0b485e3a1b50c47b561548979fb2d13fb665ab3b",
+  "active_packet": "P11",
   "initial_code_baseline": "559cdeeec864c9810994baa35830d7f68a37f502"
 }

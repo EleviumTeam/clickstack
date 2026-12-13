@@ -55,7 +55,8 @@ retry is idempotent; different output at the same immutable identity fails rathe
 than overwriting. Records over8192 input bytes fail without truncation. All
 accepted records must be indexed before a bounded result can be returned.
 
-Independent exact-commit code/security review remains required. Audit ingestion,
+Independent code/security review accepted exact0ef66feefd2df100cd6717138288017e3c38af57
+with zero P0/P1/P2 findings after closing the transport issue. Audit ingestion,
 combined-current-root convergence, evolution, compositional verification,
 fresh cross-platform release and public2.0 publication remain separate packets.
 
@@ -67,4 +68,5 @@ child-runtime regressions passed: proxy bypass, untrusted-certificate refusal
 under NODE_TLS_REJECT_UNAUTHORIZED=0, and trusted valid-host success with
 wrong-host refusal under the same ambient override. The complete45-group
 SQL/HTTP profile and10 offline groups passed after this correction. The exact
-successor independent review remains pending.
+successor independent review accepted the correction and independently passed
+all45 real DB/HTTP groups and10 offline groups.

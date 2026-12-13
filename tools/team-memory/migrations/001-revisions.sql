@@ -7,8 +7,8 @@ DO $$ BEGIN
  THEN CREATE ROLE clickstack_memory_client NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEROLE NOCREATEDB NOREPLICATION; END IF;
 END $$;
 DO $$ BEGIN
- IF EXISTS(SELECT 1 FROM pg_catalog.pg_roles r WHERE pg_catalog.pg_has_role('clickstack_memory_client',r.oid,'SET') AND
- (r.rolsuper OR r.rolbypassrls OR r.rolcreaterole OR r.rolcreatedb OR left(r.rolname::text,3)='pg_' OR r.oid=CURRENT_USER::regrole OR r.oid=(SELECT datdba FROM pg_catalog.pg_database WHERE datname=current_database())))
+ IF EXISTS(SELECT 1 FROM pg_catalog.pg_roles r WHERE pg_catalog.pg_has_role('clickstack_memory_client',r.oid,'MEMBER') AND
+ (r.rolsuper OR r.rolbypassrls OR r.rolcreaterole OR r.rolcreatedb OR r.rolreplication OR left(r.rolname::text,3)='pg_' OR r.oid=CURRENT_USER::regrole OR r.oid=(SELECT datdba FROM pg_catalog.pg_database WHERE datname=current_database())))
  THEN RAISE EXCEPTION 'privileged memory client role membership'; END IF;
 END $$;
 CREATE EXTENSION IF NOT EXISTS vector WITH SCHEMA public;

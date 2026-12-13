@@ -12,9 +12,16 @@ export async function profile(client){
  const r=await client.query("SELECT current_setting('server_version_num') AS version,current_setting('fsync') AS fsync,current_setting('full_page_writes') AS full_page_writes,(SELECT extversion FROM pg_catalog.pg_extension WHERE extname='vector') AS vector_version,(SELECT n.nspname FROM pg_catalog.pg_extension e JOIN pg_catalog.pg_namespace n ON n.oid=e.extnamespace WHERE e.extname='vector') AS vector_schema");
  const p=r.rows[0];need(Number(p.version)>=190000&&Number(p.version)<200000&&p.vector_version==='1.0.0'&&p.vector_schema==='public'&&p.fsync==='on'&&p.full_page_writes==='on','CM_DB_PROFILE');return p;
 }
+async function unsafeMembership(client,principal){
+ const r=await client.query(`SELECT EXISTS(SELECT 1 FROM pg_catalog.pg_roles r WHERE pg_catalog.pg_has_role($1::name,r.oid,'MEMBER') AND
+  (r.rolsuper OR r.rolbypassrls OR r.rolcreaterole OR r.rolcreatedb OR r.rolreplication OR left(r.rolname::text,3)='pg_' OR r.oid IN
+   (SELECT nspowner FROM pg_catalog.pg_namespace WHERE nspname='clickstack_memory' UNION SELECT relowner FROM pg_catalog.pg_class WHERE relnamespace='clickstack_memory'::regnamespace UNION SELECT datdba FROM pg_catalog.pg_database WHERE datname=current_database()))) AS unsafe`,[principal]);
+ return r.rows[0].unsafe;
+}
 export async function verifySchema(client){
  const v=await client.query('SELECT version,checksum FROM clickstack_memory.schema_versions ORDER BY version');need(v.rows.length===1&&v.rows[0].version===1&&v.rows[0].checksum===sha(migrationBytes()),'CM_SCHEMA_VERSION');
  const role=await client.query("SELECT rolcanlogin,rolsuper,rolbypassrls,rolcreaterole,rolcreatedb,rolreplication FROM pg_catalog.pg_roles WHERE rolname='clickstack_memory_client'");need(role.rows.length===1&&Object.values(role.rows[0]).every(v=>v===false),'CM_SCHEMA_SECURITY');
+ need(!await unsafeMembership(client,'clickstack_memory_client'),'CM_SCHEMA_SECURITY');
  const tables=await client.query("SELECT relname,relrowsecurity,relforcerowsecurity FROM pg_catalog.pg_class WHERE relnamespace='clickstack_memory'::regnamespace AND relname IN ('revisions','knowledge_records')");need(tables.rows.length===2&&tables.rows.every(r=>r.relrowsecurity&&r.relforcerowsecurity),'CM_SCHEMA_SECURITY');
  const policies=await client.query("SELECT c.relname,p.polname,p.polcmd,pg_get_expr(p.polqual,p.polrelid) AS using_expr,pg_get_expr(p.polwithcheck,p.polrelid) AS check_expr FROM pg_catalog.pg_policy p JOIN pg_catalog.pg_class c ON c.oid=p.polrelid WHERE c.relnamespace='clickstack_memory'::regnamespace ORDER BY p.polname");
  need(policies.rows.length===4&&policies.rows.every(p=>{
@@ -28,10 +35,8 @@ export async function verifySchema(client){
 }
 async function capabilities(client,pid){
  const p=await profile(client);await verifySchema(client);
- const unsafe=await client.query(`SELECT EXISTS(SELECT 1 FROM pg_catalog.pg_roles r WHERE pg_catalog.pg_has_role(SESSION_USER,r.oid,'SET') AND
-  (r.rolsuper OR r.rolbypassrls OR r.rolcreaterole OR r.rolcreatedb OR left(r.rolname::text,3)='pg_' OR r.oid IN
-   (SELECT nspowner FROM pg_catalog.pg_namespace WHERE nspname='clickstack_memory' UNION SELECT relowner FROM pg_catalog.pg_class WHERE relnamespace='clickstack_memory'::regnamespace UNION SELECT datdba FROM pg_catalog.pg_database WHERE datname=current_database()))) AS unsafe`);
- need(!unsafe.rows[0].unsafe,'CM_PRIVILEGED_CONNECTION');
+ const identity=await client.query('SELECT SESSION_USER::text AS principal');
+ need(!await unsafeMembership(client,identity.rows[0].principal),'CM_PRIVILEGED_CONNECTION');
  const privileges=await client.query("SELECT has_schema_privilege(SESSION_USER,'clickstack_memory','CREATE') OR has_table_privilege(SESSION_USER,'clickstack_memory.revisions','UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') OR has_table_privilege(SESSION_USER,'clickstack_memory.knowledge_records','UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') OR has_table_privilege(SESSION_USER,'clickstack_memory.project_memberships','SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') OR has_table_privilege(SESSION_USER,'clickstack_memory.schema_versions','INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER') AS unsafe");need(!privileges.rows[0].unsafe,'CM_PRIVILEGED_CONNECTION');
  const access=await client.query('SELECT clickstack_memory.project_access($1,false) AS read,clickstack_memory.project_access($1,true) AS write',[pid]);need(access.rows[0].read,'CM_PROJECT_DENIED');return{server_version_num:p.version,pgvector_version:p.vector_version,schema_version:1,can_read:true,can_write:access.rows[0].write};
 }

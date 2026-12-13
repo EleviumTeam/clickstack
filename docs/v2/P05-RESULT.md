@@ -14,14 +14,17 @@ The parent multi-platform reference is recorded in P05-DEPENDENCIES.json.
 Its own loopback-only, resource-bounded container was stopped after testing.
 No shared database, infrastructure or model was changed.
 
-All20 real profile groups passed:
+The initial20 profile groups passed; the reviewed correction adds five real
+privilege-regression groups, for25 passing groups:
 
 - Transactional migration and exact checksum retry; complete source/knowledge
   roundtrip and exact immutable retry.
 - Separate authenticated scoped writers, read-only member and outsider; actual
   SQL foreign-project read/insert denial and read-only write denial.
 - GUC/SET ROLE/row_security=off, mutation/DDL/self-grant negatives; privileged
-  superuser and reachable predefined-role connections refused by the adapter.
+  superuser, REPLICATION and all forbidden role memberships refused by the
+  adapter, including inherited non-settable, indirect ADMIN-only and owner
+  memberships. Fresh migration and existing-group drift use the same policy.
 - SQL byte/hash/metadata authority and NULL constraints; own-namespace poison
   refused by native project validation before checked data export.
 - Actual embedded-NUL/unicode source/reason roundtrip. JSONB contains metadata
@@ -54,7 +57,7 @@ serialized metadata grants SOURCE_DATA_ONLY, never qualification or release.
 - Native lib tests: 107 PASS; three source-built profiles ignored by default.
 - Opaque-stage compile-fail tests: 10 PASS.
 - Explicit actual source-built profiles: all three PASS.
-- `npm run test:memory` with the cached pinned image: all20 groups PASS.
+- `npm run test:memory` with the cached pinned image: all25 groups PASS after the privileged-membership correction.
 - Node syntax, dependency version/integrity and scoped diff checks: PASS.
 
 Native SHA-256: `89f83f7601c801fc16b33db0ce26531c20a54a47b730ddb80ac3523cab9ef556`.
@@ -64,3 +67,10 @@ Independent exact-commit security/code review remains required. Ollama/retrieval
 verified-audit ingestion, global accepted-root convergence, Linux profile execution
 and final public release remain separate. No large-project or agent-performance
 benchmark claim follows from these functional checks.
+
+The first exact implementation review rejected cc81aae for one P2 privilege
+guard gap (REPLICATION and INHERIT=true/SET=false predefined membership). The
+correction checks complete MEMBER reachability and replication attributes in
+both application and migration guards. Its actual DB regression tests include
+pre-migration rejection without a partial schema and post-migration drift.
+The successor exact-commit review is pending.

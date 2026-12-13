@@ -35,7 +35,7 @@ transport/integration proofs, not a model-quality or large-project benchmark.
 - Five offline retrieval groups plus five P05 boundary groups:10/10 PASS.
 - Explicit protocol model:17 lifecycle cases and216 selection cases PASS;
   these are design-model checks, not live runtime evidence.
-- Explicit dedicated real SQL/local HTTP fixture profile:42 groups PASS,
+- Explicit dedicated real SQL/local HTTP fixture profile:45 groups PASS,
   including the existing25 memory groups, v1/v2/fresh migration, rollback,
   exact cosine ordering, RLS, concurrent retry, immutable vector conflict,
   malformed/zero/wrong-dimension vectors, complete-index metadata poisoning,
@@ -58,3 +58,13 @@ accepted records must be indexed before a bounded result can be returned.
 Independent exact-commit code/security review remains required. Audit ingestion,
 combined-current-root convergence, evolution, compositional verification,
 fresh cross-platform release and public2.0 publication remain separate packets.
+
+The first exact implementation review rejected d826c13 for one P2 transport gap:
+global fetch inherited ambient proxy and insecure TLS environment settings.
+The successor uses separate native HTTP/HTTPS agents with empty proxyEnv and
+explicit rejectUnauthorized=true plus bound hostname validation. Three actual
+child-runtime regressions passed: proxy bypass, untrusted-certificate refusal
+under NODE_TLS_REJECT_UNAUTHORIZED=0, and trusted valid-host success with
+wrong-host refusal under the same ambient override. The complete45-group
+SQL/HTTP profile and10 offline groups passed after this correction. The exact
+successor independent review remains pending.

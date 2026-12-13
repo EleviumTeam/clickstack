@@ -10,6 +10,7 @@ import {openMemory} from '../../tools/team-memory/postgres.mjs';
 import {sha,canonical,root} from '../../scripts/common.mjs';
 import {inspectSource} from '../../tools/team-memory/source.mjs';
 import {runMemory} from '../../tools/team-memory/cli.mjs';
+import {testOllamaTransport} from './ollama-transport.mjs';
 export async function runRetrievalProfile(c){
  const {admin,adminEnv,envA,envB,envReader,rawA,rawB,savedA,bytesA,bytesB,memory,check,directory}=c;
  let mode='normal',digest='a'.repeat(64),requests=0,embedCalls=0;
@@ -66,6 +67,7 @@ export async function runRetrievalProfile(c){
   await admin.query('ALTER TABLE clickstack_memory.retrieval_embeddings DISABLE ROW LEVEL SECURITY');await assert.rejects(openMemory('counter',{env:envA}),/CM_SCHEMA_SECURITY/);await admin.query('ALTER TABLE clickstack_memory.retrieval_embeddings ENABLE ROW LEVEL SECURITY');
   await admin.query('GRANT UPDATE ON clickstack_memory.retrieval_embeddings TO cs_memory_reader');await assert.rejects(openMemory('counter',{env:envReader}),/CM_PRIVILEGED_CONNECTION/);await admin.query('REVOKE UPDATE ON clickstack_memory.retrieval_embeddings FROM cs_memory_reader');check('v2 table RLS and forbidden new-table privilege drift are refused');
   await admin.query('CREATE DATABASE clickstack_memory_fresh_v2_test');const freshURL=new URL(adminEnv.CLICKSTACK_MEMORY_ADMIN_URL);freshURL.pathname='/clickstack_memory_fresh_v2_test';const freshEnv={CLICKSTACK_MEMORY_ADMIN_URL:freshURL.href};const fresh=await migrateMemory({env:freshEnv});assert.equal(fresh.result,'MIGRATED');assert.equal(fresh.schema_version,2);assert.equal((await migrateMemory({env:freshEnv})).result,'ALREADY_MIGRATED');check('fresh dedicated database installs both exact migrations and retries at v2');
+  await testOllamaTransport({origin:ollamaEnv().CLICKSTACK_OLLAMA_URL,model:'fixture:latest',digest,directory,check});
   fs.writeFileSync(path.join(directory,'RETRIEVAL.json'),JSON.stringify({status:'PASS_REAL_SQL_AND_HTTP_FIXTURE',real_model:false,requests,embed_calls:embedCalls,mandatory_context_modified:false,source_sha256:sha(bytesA)},null,2)+'\n',{mode:0o600});
  }finally{fixture.closeAllConnections();await new Promise(resolve=>fixture.close(resolve));}
 }

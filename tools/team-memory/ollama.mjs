@@ -1,4 +1,7 @@
 import net from 'node:net';
+import http from 'node:http';
+import https from 'node:https';
+import tls from 'node:tls';
 const need=(ok,code)=>{if(!ok)throw new Error(code);};
 export const EMBEDDING_DIMENSIONS=1024;
 export const ENCODER_VERSION=1;
@@ -22,18 +25,30 @@ export function floatVector(value){
  need(result.reduce((sum,v)=>sum+v*v,0)>0,'CM_EMBED_VECTOR');return result;
 }
 async function requestJSON(config,route,body){
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);let response;
- try{
-  const encoded=body===undefined?undefined:JSON.stringify(body);need(encoded===undefined||Buffer.byteLength(encoded)<=1048576,'CM_EMBED_INPUT_LIMIT');
-  response=await fetch(config.origin+route,{method:body===undefined?'GET':'POST',headers:{accept:'application/json',...(body===undefined?{}:{'content-type':'application/json'})},body:encoded,redirect:'error',signal:controller.signal});
-  need(response.status===200,'CM_OLLAMA_HTTP');const maximum=route==='/api/embed'?2097152:1048576;
-  const size=response.headers.get('content-length');need(size===null||/^\d+$/.test(size)&&Number(size)<=maximum,'CM_OLLAMA_RESPONSE_LIMIT');
-  const reader=response.body?.getReader();need(reader,'CM_OLLAMA_RESPONSE');const chunks=[];let total=0;
-  while(true){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;need(total<=maximum,'CM_OLLAMA_RESPONSE_LIMIT');chunks.push(Buffer.from(value));}
-  const bytes=Buffer.concat(chunks),text=bytes.toString('utf8');need(Buffer.from(text).equals(bytes),'CM_OLLAMA_RESPONSE');
-  try{return JSON.parse(text);}catch{throw new Error('CM_OLLAMA_RESPONSE');}
- }catch(error){controller.abort();if(error.message.startsWith('CM_'))throw error;throw new Error(error.name==='AbortError'?'CM_OLLAMA_TIMEOUT':'CM_OLLAMA_UNAVAILABLE');}
- finally{clearTimeout(timer);if(response&&!response.bodyUsed)await response.body?.cancel().catch(()=>{});}
+ const url=new URL(config.origin+route),host=url.hostname.replace(/^\[(.*)\]$/,'$1'),secure=url.protocol==='https:',transport=secure?https:http;
+ const encoded=body===undefined?undefined:JSON.stringify(body);need(encoded===undefined||Buffer.byteLength(encoded)<=1048576,'CM_EMBED_INPUT_LIMIT');
+ // Separate direct agents never inherit global proxy settings. Explicit TLS
+ // options also override NODE_TLS_REJECT_UNAUTHORIZED=0 without mutating env.
+ const security=secure?{rejectUnauthorized:true,checkServerIdentity:(_name,cert)=>tls.checkServerIdentity(host,cert)}:{};
+ const agent=new transport.Agent({keepAlive:false,proxyEnv:{},...security});
+ return new Promise((resolve,reject)=>{
+  let request,response,timer,settled=false;
+  const finish=(error,value)=>{if(settled)return;settled=true;clearTimeout(timer);request?.destroy();response?.destroy();agent.destroy();
+   if(error)reject(new Error(error.message?.startsWith('CM_')?error.message:'CM_OLLAMA_UNAVAILABLE'));else resolve(value);
+  };
+  try{
+   request=transport.request(url,{agent,...security,method:encoded===undefined?'GET':'POST',headers:{accept:'application/json','accept-encoding':'identity',...(encoded===undefined?{}:{'content-type':'application/json','content-length':Buffer.byteLength(encoded)})}},res=>{
+    response=res;res.on('error',finish);res.on('aborted',()=>finish(new Error('CM_OLLAMA_UNAVAILABLE')));
+    if(res.statusCode!==200){finish(new Error('CM_OLLAMA_HTTP'));return;}
+    const maximum=route==='/api/embed'?2097152:1048576,size=res.headers['content-length'];
+    if(size!==undefined&&!(typeof size==='string'&&/^\d+$/.test(size)&&Number(size)<=maximum)){finish(new Error('CM_OLLAMA_RESPONSE_LIMIT'));return;}
+    const chunks=[];let total=0;
+    res.on('data',chunk=>{total+=chunk.length;if(total>maximum){finish(new Error('CM_OLLAMA_RESPONSE_LIMIT'));return;}chunks.push(chunk);});
+    res.on('end',()=>{if(settled)return;try{const bytes=Buffer.concat(chunks),text=bytes.toString('utf8');need(Buffer.from(text).equals(bytes),'CM_OLLAMA_RESPONSE');let value;try{value=JSON.parse(text);}catch{throw new Error('CM_OLLAMA_RESPONSE');}finish(null,value);}catch(error){finish(error);}});
+   });
+   request.on('error',finish);timer=setTimeout(()=>finish(new Error('CM_OLLAMA_TIMEOUT')),30000);request.end(encoded);
+  }catch(error){finish(error);}
+ });
 }
 // Alternate request transport is solely for bounded integration/protocol tests.
 // Returned JSON remains untrusted data and passes the same protocol checks.

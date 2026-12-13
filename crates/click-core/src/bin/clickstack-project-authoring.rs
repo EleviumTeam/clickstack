@@ -1,6 +1,7 @@
-//! Operator-pinned v2 preparation/qualification; no source or store writes.
+//! Operator-pinned v2 preparation, actual qualification and local store effects.
 use click_core::project_authoring::{
     PROJECT_ADMISSION_MAX_BYTES, prepare_admission_test, qualify_admission_test,
+    run_project_store_test,
 };
 use rustix::fs::{Mode, OFlags};
 use serde_json::{Value, json};
@@ -12,12 +13,12 @@ fn failure(code: &str, detail: &str) -> Value {
 fn run() -> Result<Value, Value> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     if args.len() != 4
-        || !["prepare", "qualify"].contains(&args[0].as_str())
+        || !["prepare", "qualify", "init", "read", "commit"].contains(&args[0].as_str())
         || args[3] != "--test-only"
     {
         return Err(failure(
             "PA_CLI_ARGUMENTS",
-            "usage: prepare|qualify ADMISSION_FILE ADMISSION_RAW_SHA256 --test-only",
+            "usage: prepare|qualify PREPARATION_ADMISSION SHA --test-only; init|read|commit STORE_ADMISSION SHA --test-only",
         ));
     }
     let fd = rustix::fs::open(
@@ -42,13 +43,19 @@ fn run() -> Result<Value, Value> {
         .map_err(|_| failure("PA_CLI_IO", "admission read"))?;
     let result = if args[0] == "prepare" {
         prepare_admission_test(&bytes, &args[2])
-    } else {
+    } else if args[0] == "qualify" || args[0] == "commit" {
         let mut proposal = Vec::new();
         std::io::stdin()
             .take(294_913)
             .read_to_end(&mut proposal)
             .map_err(|_| failure("PA_CLI_IO", "proposal read"))?;
-        qualify_admission_test(&bytes, &args[2], &proposal)
+        if args[0] == "qualify" {
+            qualify_admission_test(&bytes, &args[2], &proposal)
+        } else {
+            run_project_store_test(&args[0], &bytes, &args[2], &proposal)
+        }
+    } else {
+        run_project_store_test(&args[0], &bytes, &args[2], &[])
     };
     result.map_err(|e| serde_json::to_value(e).expect("diagnostic"))
 }

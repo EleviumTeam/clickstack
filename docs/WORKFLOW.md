@@ -88,3 +88,44 @@ Use the language schema returned in context for exact expression/update shapes.
 This protocol deliberately refuses unsupported changes instead of silently
 treating them as verified edits. Native Rust/API changes to the toolchain follow
 its own contribution workflow, not the application declaration-edit protocol.
+
+## Project rules and reasons: v2 workflow
+
+V2 keeps project rules and their accepted reasons with the code. Each prepared
+edit receives the applicable frozen knowledge; actual Native/Wasm qualification
+checks required state invariants as well as the original product scenarios.
+The project root identifies both the modules and their exact knowledge revision.
+A newly joining coding agent can use that source without the previous chat.
+
+```bash
+node bin/clickstack.mjs init-v2 ./my-project my-project
+node bin/clickstack.mjs prepare-v2 ./my-project tasks/increment-by-two.json
+```
+
+Read the returned context and copy the returned proposal template. Change only
+its replacement declarations, then execute the returned `apply_argv`, using your
+proposal file. Its explicit command is:
+
+```bash
+node bin/clickstack.mjs apply-v2 RUN_JSON RUN_RAW_SHA256 PROPOSAL_JSON
+```
+
+Every application requalifies against the original frozen task, tools, complete
+source and required rules from both the base and candidate dependencies. It
+commits and reads back the checked project locally, then stages its exact module
+patch in Git. `APPLIED` or `ALREADY_APPLIED` with `staging_status=STAGED` identifies
+the staged result and its durable receipt. Inspect the diff and relevant product
+tests, then make an intentional Git commit. Publication is a separate action.
+
+If interrupted, repeat the same run hash and proposal. A local commit and Git
+staging have separate outcomes: `LOCAL_COMMITTED_GIT_PENDING` means the checked
+local version exists and source staging remains; `GIT_OUTCOME_UNKNOWN` requires
+actual source/index reconciliation; `STAGED_AUDIT_PENDING` means staging passed
+but an audit export needs reconciliation. Exact intact-base or staged-candidate
+retries are supported. Mixed state is preserved for explicit recovery. Saved
+PASS files cannot bypass qualification, and ordinary proposals cannot rewrite
+the accepted knowledge or oracle to pass.
+
+Use one source writer per worktree. V2 local application uses the existing
+supported declaration-edit scope; shared team acceptance and network retrieval
+are separate integration stages. No model or network call runs during this flow.

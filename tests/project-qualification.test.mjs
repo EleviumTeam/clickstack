@@ -60,6 +60,7 @@ test('real Native/Wasm qualification rejects a hidden linked violation after its
   source:{manifest:source.manifest,modules:source.modules},task:admitted.task,scope:admitted.scope,profile:admitted.profile,toolchain:admitted.toolchain,repository};
  const legacyFile=path.join(dir,'legacy-admission.json');write(legacyFile,legacy,false);
  assert.equal(host('init',legacyFile,{},moduleHost).exit,0);
+ const projectStore=path.join(path.dirname(p.prepared.run),'repository/state/root'),beforeProjectStore=fs.readFileSync(projectStore);
  const beforeStore=fs.readFileSync(path.join(repository,'state/root')),beforeIndex=fs.readFileSync(path.join(p.app,'.git/index'));
  const local=host('qualify',legacyFile,{intent:bad.intent,plan:bad.plan},moduleHost);
  assert.equal(local.exit,0,JSON.stringify(local));assert.equal(local.payload.verification.status,'PASS');
@@ -77,7 +78,7 @@ test('real Native/Wasm qualification rejects a hidden linked violation after its
  assert.equal(check.initial.mode,'INITIAL_TYPED_RULE_EVALUATION');assert.equal(check.initial.all_hold,true);
  assert.equal(Object.hasOwn(verification.module_verification.execution,'semantic_trace_sha256'),false);
  assert.deepEqual(fs.readFileSync(path.join(p.app,'.git/index')),beforeIndex);assert.deepEqual(fs.readFileSync(path.join(repository,'state/root')),beforeStore);
- assert.equal(fs.existsSync(path.join(path.dirname(p.prepared.run),'repository')),false);
+ assert.deepEqual(fs.readFileSync(projectStore),beforeProjectStore);assert.equal(load(projectStore).root.value,verification.base_project_root);
 }));
 
 test('guarded qualification evaluates every primitive operator across private brands and safe 53-bit values',()=>temporary('clickstack-rule-brands-',dir=>{

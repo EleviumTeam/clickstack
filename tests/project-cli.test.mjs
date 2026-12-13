@@ -52,7 +52,7 @@ test('actual v2 preparation freezes source and complete knowledge while preservi
   fs.writeFileSync(path.join(app,'untracked.txt'),'user untracked work\n');
   const snapshot=snapshotProject(app),indexFile=path.join(app,'.git/index'),before=fs.readFileSync(indexFile);
   const prepared=success(['prepare-v2',app,'tasks/increment-by-two.json'],{env:{GIT_DIR:path.join(dir,'wrong.git'),GIT_INDEX_FILE:path.join(dir,'wrong-index'),GIT_WORK_TREE:dir,GIT_OPTIONAL_LOCKS:'1'}});
-  assert.equal(prepared.result,'PREPARED_NOT_APPLIED');assert.equal(prepared.apply_supported,false);assert.equal(Object.hasOwn(prepared,'apply_command'),false);
+  assert.equal(prepared.result,'PREPARED_NOT_APPLIED');assert.equal(prepared.apply_supported,true);assert.equal(prepared.apply_argv[2],'apply-v2');
   const run=load(prepared.run),context=load(prepared.context),template=load(prepared.proposal_template);
   assert.equal(sha(fs.readFileSync(prepared.run)),prepared.run_sha256);
   assert.equal(run.status,'PREPARED_NOT_APPLIED');assert.equal(run.project_id,'example-project');
@@ -69,7 +69,7 @@ test('actual v2 preparation freezes source and complete knowledge while preservi
   assert.equal(fs.readFileSync(path.join(app,'notes.txt'),'utf8'),'user dirty work\n');
   assert.equal(git(app,['show',':staged.txt']),'user staged work\n');
   assert.equal(fs.readFileSync(path.join(app,'untracked.txt'),'utf8'),'user untracked work\n');
-  assert.equal(fs.existsSync(path.join(path.dirname(prepared.run),'repository')),false);
+  assert.equal(fs.existsSync(path.join(path.dirname(prepared.run),'repository')),true);assert.equal(load(path.join(path.dirname(prepared.run),'init.json')).receipt.proof_level,'INITIAL_PROJECT_ADMISSIBLE');
   const again=success(['prepare-v2',app,'tasks/increment-by-two.json']);assert.equal(again.preparation_id,prepared.preparation_id);assert.notEqual(again.run,prepared.run);
   assert.notEqual(cli(['init-v2',app,'example-project']).status,0);assert.deepEqual(fs.readFileSync(path.join(app,'modules.project.json')),snapshot.fileBytes.get('modules.project.json'));
   assert.notEqual(cli(['init-v2',path.join(dir,'invalid'),'../invalid']).status,0);assert.equal(fs.existsSync(path.join(dir,'invalid')),false);
@@ -156,7 +156,7 @@ test('native v2 admission refuses changed pins, schema, project, tools and nonre
 
 function toolkit(directory){
  const copy=path.join(directory,'toolkit');
- for(const relative of ['bin/clickstack.mjs','scripts/common.mjs','tools/modules/source.mjs','tools/modules/file_io.py','tools/project-authoring/source.mjs','tools/project-authoring/workflow.mjs','docs/v2/project-source.fixture.json','examples/increment-by-two.json','templates/AGENTS-v2.md','.clickstack/project-toolchain.json']){
+ for(const relative of ['bin/clickstack.mjs','scripts/common.mjs','tools/modules/source.mjs','tools/modules/file_io.py','tools/project-authoring/source.mjs','tools/project-authoring/workflow.mjs','tools/project-authoring/common.mjs','tools/project-authoring/application.mjs','docs/v2/project-source.fixture.json','examples/increment-by-two.json','templates/AGENTS-v2.md','.clickstack/project-toolchain.json']){
   const destination=path.join(copy,relative);fs.mkdirSync(path.dirname(destination),{recursive:true});fs.copyFileSync(path.join(root,relative),destination);
  }
  // Node treats this isolated source copy as the same public ES-module package.

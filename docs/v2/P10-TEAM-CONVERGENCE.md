@@ -47,8 +47,13 @@ workflow test, not a comparative AI benchmark or proof of a model's reasoning.
    close to increment value by2 then close. B's local close and advance+close
    fixtures at the old base pass (values2 and3). After accepted A, the fresh
    combined advance+close reaches5 and must fail the linked value<=4 rule. The
-   task oracle still names its original expected3; the guard failure precedes
-   oracle acceptance. No root/source/index/HEAD advance is allowed for that B
+   second scenario's owner freezes value PRIVATE and its public projection.value
+   to constant0 before either executor task, following the accepted private-rule
+   fixture. All original public oracles explicitly expect0; actual private values
+   are2/3 for B alone and5 in the combined case. Original qualification therefore
+   passes and the existing later guarded execution must fail PA_RULE_VIOLATION.
+   The core's original-then-guarded qualification order remains unchanged. No
+   root/source/index/HEAD advance is allowed for that B
    attempt, even if a saved local PASS exists. Required knowledge is unchanged.
 
 Use exact current source snapshots and actual CLI responses, no saved PASS as

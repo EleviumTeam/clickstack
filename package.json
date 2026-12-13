@@ -15,7 +15,8 @@
     "test:memory": "node scripts/tests/team-memory-db.mjs",
     "test:retrieval": "node scripts/tests/team-memory-db.mjs --retrieval",
     "test:ollama": "node scripts/tests/team-memory-db.mjs --live-ollama",
-    "test:audit": "node scripts/tests/team-memory-db.mjs --audit"
+    "test:audit": "node scripts/tests/team-memory-db.mjs --audit",
+    "test:team": "node scripts/tests/team-convergence.mjs"
   },
   "dependencies": {
     "pg": "8.23.1"

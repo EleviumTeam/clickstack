@@ -3,7 +3,7 @@
   "mode": "IMPLEMENTATION",
   "branch": "feat/ai-project-memory-v2",
   "code_baseline": "bc7d579ba18ce5d88a5c82b1ed3987f8d6f1cb8b",
-  "design_baseline": "a9e16befd4aed20d328a92f67cc41b8195eb4048",
+  "design_baseline": "22ccb2c5b599ce30a68d018fde9fc3527a985f41",
   "source_gate": "ACCEPT_CANDIDATE",
   "implementation_gate": "HOLD_PENDING_NEXT_SOURCE_ACCEPT",
   "next_packet": "P10",

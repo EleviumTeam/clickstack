@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "code_baseline": "2a47ed565316b2f65f4c1e4e64a2e8e470d4470e",
+  "code_baseline": "bc7d579ba18ce5d88a5c82b1ed3987f8d6f1cb8b",
   "sources": [
     {
       "id": "architecture",
@@ -841,6 +841,27 @@
       "path": "tools/project-authoring/views.mjs",
       "role": "accepted_evidence",
       "precedence": 391
+    },
+    {
+      "id": "team-convergence-contract",
+      "base": "design",
+      "path": "docs/v2/P10-TEAM-CONVERGENCE.md",
+      "role": "normative",
+      "precedence": 400
+    },
+    {
+      "id": "team-convergence-model",
+      "base": "design",
+      "path": "scripts/tests/team-convergence-model.py",
+      "role": "normative",
+      "precedence": 401
+    },
+    {
+      "id": "state-evolution-implementation",
+      "base": "code",
+      "path": "crates/click-core/src/project_authoring/evolution.rs",
+      "role": "accepted_evidence",
+      "precedence": 402
     }
   ]
 }

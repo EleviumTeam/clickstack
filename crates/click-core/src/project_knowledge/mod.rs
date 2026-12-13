@@ -1,4 +1,7 @@
 //! Typed knowledge snapshots are data, not owner approval or verification receipts.
+mod evaluate;
+#[cfg(test)]
+mod evaluate_tests;
 mod lifecycle;
 mod model;
 #[cfg(test)]

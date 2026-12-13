@@ -1,0 +1,20 @@
+{
+  "packet": "P09",
+  "scope": "CODE_LOGIC_SECURITY",
+  "verdict": "REJECT",
+  "reviewer": "module_contract_review",
+  "commit": "20a15ef301140d56d4b2ad4f8b0c1fdfa475be38",
+  "findings": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 1
+  },
+  "issue": "State descriptor ordered by escaped graph IDs rather than raw declaration IDs; actual X/Z vs X0 witness differs from normative Python reference.",
+  "resolution": "Successor must sort type bodies by raw id and pass escaped-ID conformance regression.",
+  "checks": [
+    "7 focused Rust tests PASS",
+    "5 actual CLI tests PASS",
+    "120 source pins PASS",
+    "exact diff check PASS"
+  ]
+}

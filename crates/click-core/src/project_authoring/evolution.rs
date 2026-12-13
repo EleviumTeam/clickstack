@@ -90,8 +90,12 @@ fn state_descriptor(source: &ProjectSource) -> Result<Value> {
             }
         }
     }
+    // Graph IDs escape JSON-pointer characters. Descriptor order is the raw
+    // declaration ID order used by the independent canonical reference.
+    let mut types: Vec<_> = types.into_values().collect();
+    types.sort_by(|a, b| a["id"].as_str().cmp(&b["id"].as_str()));
     Ok(
-        json!({"domain":"clickstack.logical-state-schema","schema_version":1,"project_id":source.project_id(),"state_type":program["state"]["type"],"fields":program["state"]["fields"],"types":types.into_values().collect::<Vec<_>>()}),
+        json!({"domain":"clickstack.logical-state-schema","schema_version":1,"project_id":source.project_id(),"state_type":program["state"]["type"],"fields":program["state"]["fields"],"types":types}),
     )
 }
 fn interfaces(source: &ProjectSource) -> Result<BTreeMap<String, Value>> {

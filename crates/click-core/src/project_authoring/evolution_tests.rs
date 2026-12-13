@@ -313,6 +313,40 @@ fn evolution_complete_interface_delta_overflow_is_an_error_not_partial_success()
 }
 
 #[test]
+fn evolution_state_schema_uses_raw_type_order_matching_independent_python_reference() {
+    let f = fixture();
+    let mut v = f["base"].clone();
+    for (name, field, initial) in [("X/Z", "slash", false), ("X0", "zero", true)] {
+        v["modules"]["types"]["body"]["types"]
+            .as_array_mut()
+            .unwrap()
+            .push(json!({"id":name,"kind":"bool"}));
+        v["manifest"]["link_order"]["types"]
+            .as_array_mut()
+            .unwrap()
+            .push(json!(name));
+        v["modules"]["types"]["body"]["types"][6]["fields"][field] = json!(name);
+        v["modules"]["state"]["body"]["state"]["fields"][field] = json!(name);
+        v["modules"]["state"]["body"]["state"]["initial"][field] = json!(initial);
+        v["modules"]["entry"]["body"]["privacy"]["fields"][format!("state.{field}")] =
+            json!("PRIVATE");
+    }
+    repin(&mut v);
+    let s = source(&v);
+    let snapshot = snapshot_project_state(
+        &s,
+        &canonical(&v["modules"]["state"]["body"]["state"]["initial"]),
+    )
+    .unwrap();
+    // Computed by the separately pinned state-evolution-contract.py descriptor,
+    // whose raw order is Bool, Count, State, X/Z, X0 (not escaped node ID order).
+    assert_eq!(
+        snapshot["state_schema_sha256"],
+        "c224d92d005e644b428e3baee9985a05150b7b63c184781b63eb07813a0343bb"
+    );
+}
+
+#[test]
 #[ignore = "finite Native/Wasm continuations; explicit CLICKSTACK_REAL_TOOLCHAIN"]
 fn evolution_real_native_wasm_continuations_from_migrated_state() {
     use crate::module_authoring::{Toolchain, VerifierProfile, execute_checked_program};

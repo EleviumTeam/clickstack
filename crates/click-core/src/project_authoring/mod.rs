@@ -1,5 +1,7 @@
 //! Versioned project data. Audit values never carry editing or approval authority.
 mod cli;
+mod inspection;
+pub use inspection::inspect_project_source_test;
 mod preparation;
 #[cfg(test)]
 mod preparation_tests;

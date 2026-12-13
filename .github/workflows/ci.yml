@@ -15,6 +15,8 @@ jobs:
       - uses: actions/setup-node@c51defed3c66206641406608e98ae1bd1e8d327f
         with:
           node-version: '22'
+      - name: Install pinned optional adapter dependencies
+        run: npm ci --ignore-scripts
       - name: Build all local tools from public source
         env:
           RUSTUP_AUTO_INSTALL: '0'

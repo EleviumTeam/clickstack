@@ -1,7 +1,7 @@
 //! Operator-pinned v2 preparation, actual qualification and local store effects.
 use click_core::project_authoring::{
-    PROJECT_ADMISSION_MAX_BYTES, prepare_admission_test, qualify_admission_test,
-    run_project_store_test,
+    PROJECT_ADMISSION_MAX_BYTES, inspect_project_source_test, prepare_admission_test,
+    qualify_admission_test, run_project_store_test,
 };
 use rustix::fs::{Mode, OFlags};
 use serde_json::{Value, json};
@@ -13,7 +13,15 @@ fn failure(code: &str, detail: &str) -> Value {
 fn run() -> Result<Value, Value> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     if args.len() != 4
-        || !["prepare", "qualify", "init", "read", "commit"].contains(&args[0].as_str())
+        || ![
+            "prepare",
+            "qualify",
+            "init",
+            "read",
+            "commit",
+            "inspect-source",
+        ]
+        .contains(&args[0].as_str())
         || args[3] != "--test-only"
     {
         return Err(failure(
@@ -43,6 +51,8 @@ fn run() -> Result<Value, Value> {
         .map_err(|_| failure("PA_CLI_IO", "admission read"))?;
     let result = if args[0] == "prepare" {
         prepare_admission_test(&bytes, &args[2])
+    } else if args[0] == "inspect-source" {
+        inspect_project_source_test(&bytes, &args[2])
     } else if args[0] == "qualify" || args[0] == "commit" {
         let mut proposal = Vec::new();
         std::io::stdin()

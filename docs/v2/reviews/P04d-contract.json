@@ -1,0 +1,21 @@
+{
+  "packet": "P04d-contract",
+  "verdict": "ACCEPT",
+  "reviewer": "module_contract_review",
+  "commit": "9f82345ffdf9e94b4a05092d0d206a39fb62a279",
+  "design": "9e4d137ea48236eb2c5758c8d34ec53a2e07d674",
+  "code": "93290fa901349c606c9a4c74ae316d6f6659fe93",
+  "findings": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0
+  },
+  "independent_checks": [
+    "actual snapshots/Git guards/v1 adapter and accepted P04c API reviewed",
+    "reference2positive15negative12split-effect rows PASS",
+    "source registry78pins PASS",
+    "registry tests2/2 PASS",
+    "diff check PASS; clean worktree"
+  ],
+  "opened_scope": "P04d v2 local source application/Git staging and exact retry only; no DB/providers/publication"
+}

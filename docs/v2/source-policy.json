@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "code_baseline": "f683cf633d605c5fbe5223cce45d01eb3968a156",
+  "code_baseline": "93290fa901349c606c9a4c74ae316d6f6659fe93",
   "sources": [
     {
       "id": "architecture",
@@ -456,6 +456,97 @@
       "path": "crates/click-core/src/project_authoring/verification.rs",
       "role": "accepted_evidence",
       "precedence": 262
+    },
+    {
+      "id": "project-application-contract",
+      "base": "design",
+      "path": "docs/v2/P04d-CLI-APPLICATION.md",
+      "role": "normative",
+      "precedence": 270
+    },
+    {
+      "id": "store-admission-schema",
+      "base": "design",
+      "path": "docs/v2/project-store-admission.schema.json",
+      "role": "normative",
+      "precedence": 271
+    },
+    {
+      "id": "store-admission-fixture",
+      "base": "design",
+      "path": "docs/v2/project-store-admission.fixture.json",
+      "role": "accepted_evidence",
+      "precedence": 272
+    },
+    {
+      "id": "project-application-cases",
+      "base": "design",
+      "path": "docs/v2/project-application.cases.json",
+      "role": "accepted_evidence",
+      "precedence": 273
+    },
+    {
+      "id": "project-application-reference",
+      "base": "design",
+      "path": "scripts/tests/project-application-contract.py",
+      "role": "normative",
+      "precedence": 274
+    },
+    {
+      "id": "project-repository-api",
+      "base": "code",
+      "path": "crates/click-core/src/project_authoring/repository.rs",
+      "role": "accepted_evidence",
+      "precedence": 280
+    },
+    {
+      "id": "project-repository-internals",
+      "base": "code",
+      "path": "crates/click-core/src/mutation/project.rs",
+      "role": "accepted_evidence",
+      "precedence": 281
+    },
+    {
+      "id": "project-admission-host",
+      "base": "code",
+      "path": "crates/click-core/src/project_authoring/cli.rs",
+      "role": "accepted_evidence",
+      "precedence": 282
+    },
+    {
+      "id": "project-native-entry",
+      "base": "code",
+      "path": "crates/click-core/src/bin/clickstack-project-authoring.rs",
+      "role": "accepted_evidence",
+      "precedence": 283
+    },
+    {
+      "id": "project-node-preparation",
+      "base": "code",
+      "path": "tools/project-authoring/workflow.mjs",
+      "role": "accepted_evidence",
+      "precedence": 284
+    },
+    {
+      "id": "project-node-snapshot",
+      "base": "code",
+      "path": "tools/project-authoring/source.mjs",
+      "role": "accepted_evidence",
+      "precedence": 285
+    },
+    {
+      "id": "node-io-common",
+      "base": "code",
+      "path": "scripts/common.mjs",
+      "role": "accepted_evidence",
+      "precedence": 286
+    },
+    {
+      "id": "project-store-accepted-evidence",
+      "base": "code",
+      "path": "docs/v2/P04c-RESULT.md",
+      "role": "accepted_evidence",
+      "precedence": 287
     }
   ]
 }

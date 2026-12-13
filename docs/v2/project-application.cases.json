@@ -1,0 +1,122 @@
+[
+  {
+    "id": "base-clean",
+    "source": "base",
+    "index": "base",
+    "git": "frozen",
+    "verification": "PASS",
+    "local": "COMMIT",
+    "git_result": "APPLY",
+    "expected": "APPLIED"
+  },
+  {
+    "id": "local-commit-then-git-failure",
+    "source": "base",
+    "index": "base",
+    "git": "frozen",
+    "verification": "PASS",
+    "local": "COMMIT",
+    "git_result": "FAILED_BEFORE_APPLY",
+    "expected": "LOCAL_COMMITTED_GIT_PENDING"
+  },
+  {
+    "id": "retry-after-git-failure",
+    "source": "base",
+    "index": "base",
+    "git": "frozen",
+    "verification": "PASS",
+    "local": "REPLAY",
+    "git_result": "APPLY",
+    "expected": "APPLIED"
+  },
+  {
+    "id": "exact-staged-retry",
+    "source": "candidate",
+    "index": "candidate",
+    "git": "frozen",
+    "verification": "PASS",
+    "local": "REPLAY",
+    "git_result": "ALREADY",
+    "expected": "ALREADY_APPLIED"
+  },
+  {
+    "id": "hidden-rule-failure",
+    "source": "base",
+    "index": "base",
+    "git": "frozen",
+    "verification": "RULE_VIOLATION",
+    "local": "NOT_ATTEMPTED",
+    "git_result": "NOT_ATTEMPTED",
+    "expected": "NO_LOCAL_COMMIT"
+  },
+  {
+    "id": "local-unknown",
+    "source": "base",
+    "index": "base",
+    "git": "frozen",
+    "verification": "PASS",
+    "local": "UNKNOWN",
+    "git_result": "NOT_ATTEMPTED",
+    "expected": "LOCAL_OUTCOME_UNKNOWN"
+  },
+  {
+    "id": "source-mixed",
+    "source": "mixed",
+    "index": "base",
+    "git": "frozen",
+    "verification": "NOT_ATTEMPTED",
+    "local": "NOT_ATTEMPTED",
+    "git_result": "NOT_ATTEMPTED",
+    "expected": "NO_LOCAL_COMMIT"
+  },
+  {
+    "id": "index-mixed",
+    "source": "base",
+    "index": "candidate",
+    "git": "frozen",
+    "verification": "NOT_ATTEMPTED",
+    "local": "NOT_ATTEMPTED",
+    "git_result": "NOT_ATTEMPTED",
+    "expected": "NO_LOCAL_COMMIT"
+  },
+  {
+    "id": "branch-changed",
+    "source": "base",
+    "index": "base",
+    "git": "changed",
+    "verification": "NOT_ATTEMPTED",
+    "local": "NOT_ATTEMPTED",
+    "git_result": "NOT_ATTEMPTED",
+    "expected": "NO_LOCAL_COMMIT"
+  },
+  {
+    "id": "drift-after-local-commit",
+    "source": "base",
+    "index": "base",
+    "git": "frozen",
+    "verification": "PASS",
+    "local": "COMMIT",
+    "git_result": "PRECHECK_DRIFT",
+    "expected": "LOCAL_COMMITTED_GIT_PENDING"
+  },
+  {
+    "id": "git-effect-uncertain",
+    "source": "base",
+    "index": "base",
+    "git": "frozen",
+    "verification": "PASS",
+    "local": "COMMIT",
+    "git_result": "UNKNOWN",
+    "expected": "GIT_OUTCOME_UNKNOWN"
+  },
+  {
+    "id": "export-failed-after-staging",
+    "source": "base",
+    "index": "base",
+    "git": "frozen",
+    "verification": "PASS",
+    "local": "COMMIT",
+    "git_result": "STAGED_EXPORT_FAILED",
+    "expected": "STAGED_AUDIT_PENDING"
+  }
+]

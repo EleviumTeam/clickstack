@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clickstack.dev/contracts/project-store-admission.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "domain",
+    "schema_version",
+    "preparation",
+    "repository"
+  ],
+  "properties": {
+    "domain": {
+      "const": "clickstack.project-store-admission"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "preparation": {
+      "$ref": "project-cli.schema.json#/properties/admission"
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^/",
+      "minLength": 1
+    }
+  },
+  "description": "Pinned store namespace plus unchanged preparation admission. Serialized fields are data; native stages reconstruct checked objects."
+}

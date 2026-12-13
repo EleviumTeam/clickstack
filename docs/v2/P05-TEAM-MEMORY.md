@@ -80,11 +80,28 @@ knowledge-record search rows. It contains no mutable accepted/current root.
 
 A revision key is (project_id,project_root). Save exact canonical ProjectSource
 bytes (<=4194304B), exact canonical knowledge bytes (<=1048576B), their existing
-roots, and JSONB data views. SQL byte-count/SHA-256 checks bind the byte columns
-to the roots, parsed JSONB to the exact source/knowledge bytes and project IDs.
-Use PostgreSQL's built-in sha256(bytea), not hashing JSONB's reformatting. The
-source's knowledge value must equal the parsed knowledge column. Canonical and
-language meaning remain native checks; SQL JSONB is not a second source of truth.
+roots, and the nine-field native source-summary as ASCII-safe JSONB metadata.
+SQL byte-count/SHA-256 checks bind the byte columns to their roots, and fixed
+metadata domain/version/authority/project/root fields to the row columns. Use
+PostgreSQL's built-in sha256(bytea), not hashing JSONB's reformatting.
+
+Do NOT cast full source, knowledge or record content to JSONB. The accepted local
+wire permits strings containing U+0000; JSONB cannot represent that character.
+Canonical JSON BYTEA preserves every accepted value. A canonical-record JSON TEXT
+search view may contain its literal escaped sequence \u0000, never an actual NUL;
+it is not parsed as JSONB. Metadata contains only fixed ASCII names, validated
+ASCII project identifiers/hashes and fixed scalar values, not raw reasons/data.
+This preserves the existing source contract instead of imposing a DB-only subset.
+
+Native validation before put and after fetch binds embedded project IDs and the
+actual source/knowledge relationship. SQL does not claim to validate program
+meaning or embedded source fields by parsing arbitrary data. RLS authenticates
+the row namespace; it is enforced even for direct SQL writers. A writer may store
+ill-typed/mismatched bytes in its own authorized namespace, but cannot create a
+foreign row namespace or have poisoned data exported as checked source. Fetch
+rejects such data through the native expected-project/root check and complete
+knowledge/record comparison. Canonical and language meaning remain native;
+JSONB metadata is a recomputable view, never another program authority.
 
 Derived knowledge rows are keyed by (project_id,project_root,kind,record_id),
 kind=rule|decision; carry status, exact canonical record bytes and content SHA.
@@ -133,7 +150,11 @@ natively against the separately expected project/root and compares all derived
 records before exporting a new mode0600 file with exclusive creation. Never
 overwrite an existing output or a working source. A poisoned DB response is
 rejected before it becomes exported checked data. Noncanonical, wrong-project,
-wrong-root/knowledge or mismatching records fail closed. No automatic import/apply.
+wrong-root/knowledge or mismatching records fail closed. Preserve the authoritative
+source bytes exactly: do not regenerate fetched source with JavaScript numeric
+JSON parsing/stringifying. The native inspection wrapper carries the original
+canonical source bytes; only metadata/knowledge views are derived. No automatic
+import/apply.
 
 status reports only the authorized project's availability, read/write capability,
 schema and actual server/extension versions, never other project IDs or secrets.
@@ -146,7 +167,8 @@ project proposal. Version/type support checks refuse unsupported profiles.
 ## Precode and actual acceptance
 
 Before implementation: versioned data-inspection request/summary fixtures and
-identities, membership/permission reference cases, immutable store/retry/unknown
+identities, a positive embedded-NUL byte/text/metadata compatibility golden,
+membership/permission reference cases, immutable store/retry/unknown
 state cases and wrong-project/root/pin negatives. A model PASS is not DB proof.
 Independent source-contract acceptance is required before SQL or adapter code.
 
@@ -155,7 +177,8 @@ two scoped writers, a reader and an outsider through separate real authenticated
 connections; SQL RLS read/insert denial for foreign projects; read-only-write
 refusal; SET project GUC/SET ROLE/row_security=off/UPDATE/DELETE/TRUNCATE/DDL and
 self-grant negatives; privileged connection refusal; wrong-scope/provenance/
-byte/hash/JSONB/derived-record poison; complete source/rules/reasons roundtrip;
+byte/hash/JSONB-metadata/derived-record poison; complete source/rules/reasons
+roundtrip including an actual native-admitted embedded-NUL reason;
 exact/concurrent retry, conflicting data, transactional rollback, simulated lost
 COMMIT acknowledgement and exact reconciliation. Exercise actual vector type/
 distance readiness without pretending synthetic vectors are model embeddings.
@@ -182,3 +205,7 @@ implementation's isolation or successful integration.
 - [node-postgres parameterized queries](https://node-postgres.com/features/queries)
 - [node-postgres transactions](https://node-postgres.com/features/transactions)
 - [node-postgres TLS/config caveats](https://node-postgres.com/features/ssl)
+
+The full-JSONB-view predecessor 61bb17ff was rejected before implementation. Its
+Native witness admitted a U+0000 decision reason. This successor changes only
+derived DB representation; local wire limits and meaning are unchanged.

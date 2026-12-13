@@ -28,6 +28,18 @@ records=[]
 for family,kind in [('rules','rule'),('decisions','decision')]:
     for r in good['request']['source']['knowledge'][family]:records.append(dict(kind=kind,id=r['id'],status=r['status'],content_sha256=h(r)))
 assert sorted(records,key=lambda r:(r['kind'],r['id']))==identity['records']
+# PostgreSQL JSONB is a metadata view, not a parser for all admitted source.
+compat=json.loads((root/'team-memory.compatibility.json').read_bytes())
+reference(compat['wire'])
+record=compat['wire']['request']['source']['knowledge']['decisions'][0]
+assert '\x00' in record['reason']
+assert '\x00' not in compat['canonical_record_text'] and '\\u0000' in compat['canonical_record_text']
+assert compat['canonical_record_text'].encode()==canonical(record)
+assert compat['record_sha256']==h(record)
+assert compat['jsonb_metadata']==compat['wire']['summary']
+for value in compat['jsonb_metadata'].values():
+    if isinstance(value,str):assert value.isascii() and '\x00' not in value
+assert bytes.fromhex(hashlib.sha256(canonical(compat['wire']['request']['source'])).hexdigest()).hex()==compat['wire']['summary']['project_root']
 negatives=[(['request','domain'],'clickstack.project-admission'),(['request','schema_version'],2),(['request','project_id'],'other'),(['request','source','manifest','project_id'],'other'),(['request','source','knowledge','project_id'],'other'),(['summary','domain'],'clickstack.project-verification'),(['summary','authority'],'VERIFIED_CHANGE'),(['summary','release_authorized'],True),(['summary','project_root'],'a'*64),(['summary','knowledge_revision'],'a'*64),(['summary','module_source_root'],'a'*64),(['summary','module_root'],'a'*64),(['request','source','knowledge','decisions',0,'reason'],'poisoned')]
 for keys,value in negatives:
     v=copy.deepcopy(good);p=v
@@ -47,4 +59,4 @@ for case in cases['transactions']:
     elif case['existing']=='exact' and case['records']=='complete':outcome='ALREADY_STORED'
     else:outcome='STORED'
     assert outcome==case['expected'],case
-print(json.dumps(dict(status='PASS',positive=1,negative=len(negatives),authorization_rows=len(cases['authorization']),transaction_rows=len(cases['transactions']),proof='MODEL_NOT_DATABASE')))
+print(json.dumps(dict(status='PASS',positive=2,negative=len(negatives),authorization_rows=len(cases['authorization']),transaction_rows=len(cases['transactions']),proof='MODEL_NOT_DATABASE')))

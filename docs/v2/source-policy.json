@@ -624,6 +624,13 @@
       "path": "docs/v2/P04d-RESULT.md",
       "role": "accepted_evidence",
       "precedence": 313
+    },
+    {
+      "id": "team-memory-compatibility",
+      "base": "design",
+      "path": "docs/v2/team-memory.compatibility.json",
+      "role": "accepted_evidence",
+      "precedence": 307
     }
   ]
 }

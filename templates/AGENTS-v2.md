@@ -38,3 +38,10 @@ omits transaction steps; the knowledge view preserves all applicable base-target
 rules and reasons. Views are freshly derived data. They do not replace the frozen
 prepared context, candidate rule checks or actual apply-v2 verification, and a
 saved view must never be treated as current edit authority.
+
+When a task changes declared interfaces or saved state, inspect both revisions
+with `evolution-analyze-v2`. The separate snapshot/migration commands support only
+unchanged declared interfaces or one exact private scalar-field addition. Read
+the SDK's docs/STATE-EVOLUTION.md. Unsupported changes need an explicit application
+migration design; do not relabel them compatible. A logical-state conversion is
+data only and never replaces apply-v2 checks or restores a running session.

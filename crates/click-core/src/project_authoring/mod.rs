@@ -1,5 +1,12 @@
 //! Versioned project data. Audit values never carry editing or approval authority.
 mod cli;
+mod evolution;
+pub use evolution::{
+    PROJECT_EVOLUTION_MAX_BYTES, ProjectEvolution, analyze_project_evolution,
+    run_project_evolution_test, snapshot_project_state,
+};
+#[cfg(test)]
+mod evolution_tests;
 mod inspection;
 pub use inspection::inspect_project_source_test;
 mod preparation;

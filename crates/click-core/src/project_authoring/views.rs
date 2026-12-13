@@ -7,7 +7,7 @@ pub const VIEWER_VERSION: &str = "clickstack.views/1";
 pub const MAX_VIEW_BYTES: usize = 262_144;
 const KINDS: [&str; 5] = ["interface", "body", "consumers", "effects", "knowledge"];
 
-fn node_body(bundle: &Value, node: &Value, node_id: &str) -> Result<Value> {
+pub(super) fn node_body(bundle: &Value, node: &Value, node_id: &str) -> Result<Value> {
     let name = node["name"].as_str().expect("constructed graph name");
     let program = &bundle["program"];
     match node["kind"].as_str() {
@@ -48,6 +48,17 @@ fn node_body(bundle: &Value, node: &Value, node_id: &str) -> Result<Value> {
     }
 }
 
+pub(super) fn node_interface(bundle: &Value, node: &Value, id: &str) -> Result<Value> {
+    let mut value = node_body(bundle, node, id)?;
+    if id.starts_with("decl/transactions/") {
+        value
+            .as_object_mut()
+            .expect("verified transaction")
+            .remove("steps");
+    }
+    Ok(value)
+}
+
 impl ProjectSource {
     /// Immutable data only. Preparation and actual verification remain separate.
     pub fn view(&self, node_id: &str, view_kind: &str) -> Result<Value> {
@@ -66,12 +77,13 @@ impl ProjectSource {
         let mut omitted_fields = Vec::<&str>::new();
         let data = match view_kind {
             "body" | "interface" => {
-                let mut value = node_body(&self.module_bundle().audit(), node, node_id)?;
+                let bundle = self.module_bundle().audit();
+                let value = if view_kind == "interface" {
+                    node_interface(&bundle, node, node_id)?
+                } else {
+                    node_body(&bundle, node, node_id)?
+                };
                 if view_kind == "interface" && node_id.starts_with("decl/transactions/") {
-                    value
-                        .as_object_mut()
-                        .expect("verified transaction object")
-                        .remove("steps");
                     omitted_fields.push("steps");
                 }
                 value

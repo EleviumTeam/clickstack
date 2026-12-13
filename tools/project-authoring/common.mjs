@@ -26,13 +26,14 @@ export function cleanBase(project,snapshot){
 }
 export function callHost(host,file,digest,action,input){
  let started=false;try{
+ const max=['evolution-analyze','state-snapshot','state-migrate'].includes(action)?11534336:5242880;
  exact(host,['path','sha256']);need(path.isAbsolute(host.path),'PA_CLI_HOST_PATH');
  need(sha(read(host.path,67108864))===host.sha256,'PA_CLI_HOST_PIN');
- need(sha(read(file,5242880))===digest,'PA_CLI_ADMISSION_PIN');
+ need(sha(read(file,max))===digest,'PA_CLI_ADMISSION_PIN');
  started=true;const result=spawnSync(host.path,[action,file,digest,'--test-only'],{env:gitEnv,input,encoding:'utf8',timeout:action==='commit'?300000:30000,maxBuffer:6291456});
  need(!result.error&&result.stderr==='','PA_CLI_HOST_IO');
  need(sha(read(host.path,67108864))===host.sha256,'PA_CLI_HOST_PIN');
- need(sha(read(file,5242880))===digest,'PA_CLI_ADMISSION_PIN');
+ need(sha(read(file,max))===digest,'PA_CLI_ADMISSION_PIN');
  let response;try{response=JSON.parse(result.stdout);}catch{throw new Error('PA_CLI_HOST_ENVELOPE');}
  if(result.status!==0||response.ok!==true){
   const diagnostic=response.diagnostic;

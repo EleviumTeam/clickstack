@@ -1,7 +1,8 @@
 //! Operator-pinned v2 preparation, actual qualification and local store effects.
 use click_core::project_authoring::{
-    PROJECT_ADMISSION_MAX_BYTES, inspect_project_source_test, inspect_project_view_test,
-    prepare_admission_test, qualify_admission_test, run_project_store_test,
+    PROJECT_ADMISSION_MAX_BYTES, PROJECT_EVOLUTION_MAX_BYTES, inspect_project_source_test,
+    inspect_project_view_test, prepare_admission_test, qualify_admission_test,
+    run_project_evolution_test, run_project_store_test,
 };
 use rustix::fs::{Mode, OFlags};
 use serde_json::{Value, json};
@@ -21,6 +22,9 @@ fn run() -> Result<Value, Value> {
             "commit",
             "inspect-source",
             "view-source",
+            "evolution-analyze",
+            "state-snapshot",
+            "state-migrate",
         ]
         .contains(&args[0].as_str())
         || args[3] != "--test-only"
@@ -30,6 +34,13 @@ fn run() -> Result<Value, Value> {
             "usage: prepare|qualify PREPARATION_ADMISSION SHA --test-only; init|read|commit STORE_ADMISSION SHA --test-only; inspect-source|view-source REQUEST SHA --test-only",
         ));
     }
+    let evolution =
+        ["evolution-analyze", "state-snapshot", "state-migrate"].contains(&args[0].as_str());
+    let max = if evolution {
+        PROJECT_EVOLUTION_MAX_BYTES
+    } else {
+        PROJECT_ADMISSION_MAX_BYTES
+    };
     let fd = rustix::fs::open(
         args[1].as_str(),
         OFlags::RDONLY | OFlags::NOFOLLOW | OFlags::NONBLOCK | OFlags::CLOEXEC,
@@ -40,17 +51,19 @@ fn run() -> Result<Value, Value> {
     let meta = file
         .metadata()
         .map_err(|_| failure("PA_CLI_IO", "admission metadata"))?;
-    if !meta.is_file() || meta.len() > PROJECT_ADMISSION_MAX_BYTES as u64 {
+    if !meta.is_file() || meta.len() > max as u64 {
         return Err(failure(
             "PA_RESOURCE_LIMIT",
             "bounded regular admission file required",
         ));
     }
     let mut bytes = Vec::new();
-    file.take(PROJECT_ADMISSION_MAX_BYTES as u64 + 1)
+    file.take(max as u64 + 1)
         .read_to_end(&mut bytes)
         .map_err(|_| failure("PA_CLI_IO", "admission read"))?;
-    let result = if args[0] == "prepare" {
+    let result = if evolution {
+        run_project_evolution_test(&args[0], &bytes, &args[2])
+    } else if args[0] == "prepare" {
         prepare_admission_test(&bytes, &args[2])
     } else if args[0] == "inspect-source" {
         inspect_project_source_test(&bytes, &args[2])

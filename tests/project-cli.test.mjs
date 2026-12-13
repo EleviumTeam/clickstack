@@ -6,6 +6,7 @@ import path from 'node:path';
 import {spawnSync,execFileSync} from 'node:child_process';
 import {root,canonical,sha,load,gitEnv} from '../scripts/common.mjs';
 import {snapshotProject} from '../tools/project-authoring/source.mjs';
+import {writeProjectTools} from '../tools/project-authoring/workflow.mjs';
 
 const binary=path.join(root,'target/release/clickstack-project-authoring');
 function cli(args,{toolRoot=root,env={}}={}){
@@ -19,6 +20,23 @@ function host(file,pin=sha(fs.readFileSync(file)),args=['prepare',file,pin,'--te
  assert.ifError(r.error);assert.equal(r.stderr,'');return{status:r.status,...JSON.parse(r.stdout)};
 }
 const write=(file,value,newline=true)=>fs.writeFileSync(file,canonical(value)+(newline?'\n':''));
+test('new project tool config replaces link entries without overwriting their sentinel targets',()=>{
+ const dir=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'clickstack-config-links-')));
+ try{
+  const local=path.join(dir,'private');fs.mkdirSync(local,{mode:0o700});
+  const sentinel=path.join(dir,'sentinel'),output=path.join(local,'project-toolchain.json');
+  const before=Buffer.from('unrelated preserved data\n');fs.writeFileSync(sentinel,before);
+  for(const kind of ['symlink','hardlink']){
+   if(kind==='symlink')fs.symlinkSync(sentinel,output);else fs.linkSync(sentinel,output);
+   const config={domain:'clickstack.project-tools',schema_version:2,example:kind};writeProjectTools(local,config);
+   assert.deepEqual(fs.readFileSync(sentinel),before,kind);
+   assert.equal(fs.lstatSync(output).isSymbolicLink(),false);assert.equal(fs.statSync(output).nlink,1);
+   assert.equal(fs.statSync(output).mode&0o777,0o600);assert.deepEqual(load(output),config);
+   fs.unlinkSync(output);
+  }
+  assert.deepEqual(fs.readdirSync(local),[]);
+ }finally{fs.rmSync(dir,{recursive:true});}
+});
 function changeKnowledge(app,mutate,{newline=false}={}){
  const file=path.join(app,'knowledge/project.json'),knowledge=load(file);mutate(knowledge);write(file,knowledge,newline);
  const manifest=load(path.join(app,'modules.project.json'));manifest.knowledge.sha256=sha(fs.readFileSync(file));write(path.join(app,'modules.project.json'),manifest);

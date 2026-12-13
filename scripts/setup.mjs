@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {root,canonical,sha,command,privateDir} from './common.mjs';
 import {createWideBuildIdentity} from '../tools/wasm/language-build-profile.mjs';
+import {writeProjectTools} from '../tools/project-authoring/workflow.mjs';
 
 try{
  if(process.platform==='win32')throw new Error('Use Linux through WSL; native Windows is not supported in this release');
@@ -26,6 +27,6 @@ try{
  fs.writeFileSync(path.join(local,'toolchain.json'),canonical(config)+'\n',{mode:0o600});
  const projectConfig={domain:'clickstack.project-tools',schema_version:2,
   host:pin(path.join(root,'target/release/clickstack-project-authoring')),toolchain:config.toolchain};
- fs.writeFileSync(path.join(local,'project-toolchain.json'),canonical(projectConfig)+'\n',{mode:0o600});
+ writeProjectTools(local,projectConfig);
  console.log(canonical({ok:true,status:'READY',next:'npm run demo',native_sha256:config.toolchain.native.sha256,wasm_sha256:config.toolchain.wasm.sha256}));
 }catch(error){console.error(error.message);process.exitCode=1;}

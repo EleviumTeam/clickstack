@@ -113,3 +113,15 @@ function adapter(operation,args){
 }
 export const prepareProject=(...args)=>adapter(prepare,args);
 export const initProject=(...args)=>adapter(init,args);
+export function writeProjectTools(directory,config){
+ const local=privateDir(directory),temporary=fs.mkdtempSync(path.join(local,'.project-tools-'));
+ const file=path.join(temporary,'config.json');
+ try{
+  fs.writeFileSync(file,canonical(config)+'\n',{flag:'wx',mode:0o600});
+  // Replace only the directory entry; never truncate a symlink/hardlink target.
+  fs.renameSync(file,path.join(local,'project-toolchain.json'));
+ }finally{
+  try{fs.unlinkSync(file);}catch(error){if(error.code!=='ENOENT')throw error;}
+  fs.rmdirSync(temporary);
+ }
+}

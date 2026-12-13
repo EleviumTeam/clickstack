@@ -32,3 +32,5 @@ These are explicit reference executor lanes, not a model benchmark. Acceptance
 is serialized and requires fresh whole-candidate qualification; no autonomous
 coordinator, global parallel CAS or automatic semantic conflict resolution is
 claimed. Independent exact-commit code/logic review remains required.
+
+Independent exact-commit code/logic review accepted e221a22fed8631160a276be076aa0546b7c324ca with zeroP0/P1/P2 findings, repeating the real profile in24.3s.

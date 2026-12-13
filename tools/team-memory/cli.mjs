@@ -6,11 +6,14 @@ import {inspectProject} from './source.mjs';
 import {openMemory} from './postgres.mjs';
 import {migrateMemory} from './migrate.mjs';
 import {createOllama} from './ollama.mjs';
+import {pinnedProjectRun} from '../project-authoring/application.mjs';
 export async function runMemory(args,{env=process.env}={}){
  let memory;
  try{
   const[action,...rest]=args;
   if(action==='migrate'&&rest.length===0)return await migrateMemory({env});
+  if(action==='ingest-run'&&rest.length===3){let loaded;try{loaded=pinnedProjectRun(rest[0],rest[1]);}catch{throw new Error('CM_RUN_INVALID');}memory=await openMemory(loaded.run.project_id,{env});return await memory.ingestRun(...rest);}
+  if(action==='get-change'&&rest.length===2){memory=await openMemory(rest[0],{env});return await memory.getChange(rest[1]);}
   if(action==='model-status'&&rest.length===0)return await createOllama(env).status();
   if(action==='index-revision'&&rest.length===2){memory=await openMemory(rest[0],{env});return await memory.indexRevision(rest[1]);}
   if(action==='search'&&(rest.length===3||rest.length===4)){
@@ -31,6 +34,6 @@ export async function runMemory(args,{env=process.env}={}){
    return{ok:true,result:'EXPORTED',project_id:pid,project_root:hash,knowledge_revision:checked.summary.knowledge_revision,output:target,authority:'SOURCE_DATA_ONLY',release_authorized:false};
   }
   throw new Error('CM_ARGUMENTS');
- }catch(error){return{ok:false,error:error.message.startsWith('CM_')?error.message:'CM_OPERATION_FAILED',...(error.scope?{scope:error.scope}:{})};}
+ }catch(error){return{ok:false,error:error.message.startsWith('CM_')?error.message:'CM_OPERATION_FAILED',...(error.scope?{scope:error.scope}:{}),...(args[0]==='ingest-run'?{stage:error.localStage??'NOT_COMMITTED',...(error.localReceipt?{local_receipt:error.localReceipt}:{})}:{})};}
  finally{if(memory)await memory.close();}
 }

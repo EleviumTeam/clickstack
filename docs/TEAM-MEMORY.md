@@ -98,8 +98,9 @@ node bin/clickstack.mjs memory search my-project PROJECT_ROOT 'Why was this rule
 ```
 
 Run `memory migrate` with the administrator profile first: schema002 appends the
-immutable semantic index and preserves schema001/source data. P05 source commands
-remain compatible with validated v1 databases; retrieval requires v2. Both fresh
+immutable semantic index and the current migration also includes schema003 history,
+preserving earlier source data. P05 source commands
+remain compatible with validated v1 databases; retrieval requires schema2 or newer. Both fresh
 installation and upgrading are transactional and exact-checksum checked.
 
 Each accepted record is indexed whole, with its source revision, content hash,
@@ -133,3 +134,45 @@ they do not measure semantic model quality. With the above existing real-model
 configuration, `npm run test:ollama` explicitly runs a synthetic real embedding →
 dedicated PostgreSQL/pgvector → scoped search profile. It downloads no model and
 sends no customer data. Ordinary `npm test` stays offline.
+
+## Record a verified change for the next agent
+
+After preparing a task and editing through the normal workflow, optionally save
+its verified local candidate to the team's history:
+
+```bash
+node bin/clickstack.mjs memory ingest-run RUN_JSON RUN_RAW_SHA256 PROPOSAL_JSON
+node bin/clickstack.mjs memory get-change my-project MUTATION_ID
+```
+
+Run the explicit administrator `memory migrate` first; schema003 adds history and
+preserves001/002/source/retrieval data. Reopen older adapter connections after
+migration. The application never upgrades a database automatically.
+
+Every ingestion reconstructs the frozen run, executes real Native/Wasm and linked
+rule checks, commits the opaque native result locally, and checks its durable
+receipt again. A saved PASS/audit file is not accepted as a qualification token.
+The ordinary DB scope/write/schema check happens first. Source files and Git are
+not applied or committed by ingestion; an already committed historical run can
+be reverified and recorded even after the working project's HEAD has advanced.
+
+One database transaction records the exact base, candidate, rules/reasons and
+complete verification audit. Full identical retries return `ALREADY_RECORDED`.
+Conflicts refuse overwrite. A DB failure leaves the actual local commit intact
+and reports `LOCAL_VERIFIED_MEMORY_PENDING`; a lost database acknowledgement is
+`LOCAL_VERIFIED_MEMORY_UNKNOWN`. If the native host's own outcome is uncertain,
+`LOCAL_OUTCOME_UNKNOWN` prevents shared ingestion. Inspect/retry the exact pinned
+run or fetch the explicit mutation ID instead of inventing a rollback or success.
+
+History is `RECORDED_VERIFICATION_AUDIT_ONLY`. It proves no current Git application,
+deployment or global accepted root and cannot authorize the next edit. The record
+contains complete frozen profile/tool-path metadata, visible to authorized
+project readers; environment credentials and model responses are not added.
+An authorized raw SQL writer/admin can falsify its recorded audit data. Future
+acceptance always performs real verification rather than importing a DB PASS.
+
+`npm run test:audit` explicitly runs the dedicated PostgreSQL profile plus actual
+local Native/Wasm ingestion, historical retry, hidden-rule rejection, transaction
+faults, concurrency, ambiguous acknowledgements and schema compatibility. No
+provider is contacted. `npm test` includes the local recording boundary tests and
+continues to require no database or provider connection.

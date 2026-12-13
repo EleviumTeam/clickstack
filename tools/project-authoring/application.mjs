@@ -26,6 +26,16 @@ function patchFor(before,after){
  }need(patch,'PA_CLI_NO_CHANGE');return patch;
 }
 function wrapper(admission,directory){return{domain:'clickstack.project-store-admission',schema_version:1,preparation:admission,repository:path.join(directory,'repository')};}
+// Data-only historical run loading: never applies source or reconstructs tokens.
+export function pinnedProjectRun(runFile,pin){
+ runFile=path.resolve(runFile);need(fs.realpathSync(runFile)===runFile,'PA_CLI_RUN_PATH');
+ const raw=read(runFile,524288);need(sha(raw)===pin,'PA_CLI_RUN_PIN');const run=parseCanonical(raw,{maxBytes:524288});exact(run,runFields);
+ need(run.domain==='clickstack.project-run'&&run.schema_version===2&&run.status==='PREPARED_NOT_APPLIED','PA_CLI_RUN');
+ const directory=path.dirname(runFile),admissionFile=path.join(directory,'admission.json'),admissionRaw=read(admissionFile,5242880);need(sha(admissionRaw)===run.admission_sha256,'PA_CLI_ADMISSION_PIN');
+ const admission=parseCanonical(Buffer.concat([admissionRaw,Buffer.from("\n")]),{maxBytes:5242881}),before=admission.source;need(canonical(admission)===admissionRaw.toString()&&sha(canonical(before))===run.project_root&&admission.project_id===run.project_id&&before.manifest.knowledge.sha256===run.knowledge_revision,'PA_CLI_ADMISSION_PIN');
+ const storeFile=path.join(directory,'store-admission.json'),storeRaw=read(storeFile,5242880);need(storeRaw.toString()===canonical(wrapper(admission,directory)),'PA_CLI_STORE_PIN');
+ return{runFile,run,before,storeFile,storePin:sha(storeRaw)};
+}
 export function initializeProjectStore(directory,admission,host){
  const wrapped=wrapper(admission,directory),repository=wrapped.repository;
  fs.mkdirSync(repository,{mode:0o700});
@@ -38,7 +48,7 @@ export function initializeProjectStore(directory,admission,host){
  need(initial.receipt.proof_level==='INITIAL_PROJECT_ADMISSIBLE'&&initial.project_root===sha(canonical(admission.source))&&initial.knowledge_revision===admission.source.manifest.knowledge.sha256,'PA_CLI_INITIAL_ADMISSION');
  auditFile(path.join(directory,'init.json'),canonical(initial)+'\n');
 }
-function committedCandidate(result,run,before){
+export function committedCandidate(result,run,before){
  exact(result,['receipt','verification','candidate']);
  const {receipt,verification,candidate}=result;
  exact(receipt,['mutation_id','previous_root','resulting_root','receipt_id','replayed','proof_level']);
@@ -56,7 +66,7 @@ function committedCandidate(result,run,before){
  for(const pin of manifest.modules)pin.sha256=sha(canonical(candidate.modules[pin.name])+'\n');
  need(same(manifest,candidate.manifest),'PA_CLI_MANIFEST');return candidate;
 }
-function knownNoLocalCommit(error){
+export function knownNoLocalCommit(error){
  if(error.hostStarted===false)return true;
  const diagnostic=error.nativeDiagnostic;if(!diagnostic)return false;
  if(diagnostic.code==='PA_LOCAL_COMMIT_READBACK_UNKNOWN'||diagnostic.cause_code==='COMMIT_OUTCOME_UNKNOWN')return false;

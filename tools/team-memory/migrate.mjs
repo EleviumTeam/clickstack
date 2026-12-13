@@ -1,8 +1,8 @@
 import {sha} from '../../scripts/common.mjs';
 import {need,dbCode} from './config.mjs';
 import {connectDatabase,profile,migrationBytes,verifySchema} from './postgres.mjs';
-export async function migrateMemory({env=process.env,targetVersion=2}={}){
- need(targetVersion===1||targetVersion===2,'CM_SCHEMA_VERSION');
+export async function migrateMemory({env=process.env,targetVersion=3}={}){
+ need([1,2,3].includes(targetVersion),'CM_SCHEMA_VERSION');
  const client=await connectDatabase(env,true);let committing=false;
  try{
   const server=await client.query("SELECT current_setting('server_version_num') AS version");need(Number(server.rows[0].version)>=190000&&Number(server.rows[0].version)<200000,'CM_DB_PROFILE');

@@ -12,6 +12,7 @@ import {migrateMemory} from '../../tools/team-memory/migrate.mjs';
 import {inspectSource} from '../../tools/team-memory/source.mjs';
 import {runMemory} from '../../tools/team-memory/cli.mjs';
 import {runRetrievalProfile,runLiveOllamaProfile} from './retrieval-db.mjs';
+import {runAuditProfile} from './audit-db.mjs';
 const dependency=load(path.join(root,'docs/v2/P05-DEPENDENCIES.json'));
 const image=process.env.CLICKSTACK_MEMORY_TEST_IMAGE??dependency.database_profile.image_index;
 const allowed=new Set([dependency.database_profile.image_index.split('@')[1],...Object.values(dependency.database_profile.platform_digests)]);
@@ -87,6 +88,7 @@ try{
  const ready=await admin.query("SELECT '[1,2,3]'::public.vector OPERATOR(public.<=>) '[1,0,0]'::public.vector AS distance");assert.ok(Number.isFinite(ready.rows[0].distance));check('actual pgvector type/distance readiness; synthetic vector is not an embedding');
  if(process.argv.includes('--retrieval')){step='retrieval';await runRetrievalProfile({admin,adminEnv,envA,envB,envReader,rawA,rawB,savedA,bytesA,bytesB,memory,check,directory,clients});}
  if(process.argv.includes('--live-ollama')){step='live Ollama';await runLiveOllamaProfile({admin,adminEnv,envA,envB,envReader,rawA,rawB,savedA,bytesA,bytesB,memory,check,directory,clients});}
+ if(process.argv.includes('--audit')){step='audit ingestion';await runAuditProfile({admin,adminEnv,envA,envB,envReader,envOut,rawA,rawB,rawReader,savedA,bytesA,bytesB,memory,check,directory,clients});}
  step='TLS';
  const tlsFiles=[];
  function certificate(label,san){const key=path.join(directory,label+'.key'),cert=path.join(directory,label+'.crt');const r=spawnSync('openssl',['req','-x509','-newkey','rsa:2048','-sha256','-nodes','-days','1','-subj','/CN=localhost','-addext','subjectAltName='+san,'-keyout',key,'-out',cert],{encoding:'utf8',timeout:30000});assert.equal(r.status,0,'TLS certificate generation');tlsFiles.push(key,cert);return{key,cert};}

@@ -1,5 +1,7 @@
 //! Typed knowledge snapshots are data, not owner approval or verification receipts.
 mod evaluate;
+mod guards;
+pub(crate) fn guards_compiler_version() -> &'static str { guards::COMPILER }
 #[cfg(test)]
 mod evaluate_tests;
 mod lifecycle;

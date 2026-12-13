@@ -1,5 +1,7 @@
-//! Explicit operator-pinned v2 preparation; no writes and no proposal authority.
-use click_core::project_authoring::{PROJECT_ADMISSION_MAX_BYTES, prepare_admission_test};
+//! Operator-pinned v2 preparation/qualification; no source or store writes.
+use click_core::project_authoring::{
+    PROJECT_ADMISSION_MAX_BYTES, prepare_admission_test, qualify_admission_test,
+};
 use rustix::fs::{Mode, OFlags};
 use serde_json::{Value, json};
 use std::{fs::File, io::Read};
@@ -9,10 +11,13 @@ fn failure(code: &str, detail: &str) -> Value {
 }
 fn run() -> Result<Value, Value> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    if args.len() != 4 || args[0] != "prepare" || args[3] != "--test-only" {
+    if args.len() != 4
+        || !["prepare", "qualify"].contains(&args[0].as_str())
+        || args[3] != "--test-only"
+    {
         return Err(failure(
             "PA_CLI_ARGUMENTS",
-            "usage: prepare ADMISSION_FILE ADMISSION_RAW_SHA256 --test-only",
+            "usage: prepare|qualify ADMISSION_FILE ADMISSION_RAW_SHA256 --test-only",
         ));
     }
     let fd = rustix::fs::open(
@@ -35,8 +40,17 @@ fn run() -> Result<Value, Value> {
     file.take(PROJECT_ADMISSION_MAX_BYTES as u64 + 1)
         .read_to_end(&mut bytes)
         .map_err(|_| failure("PA_CLI_IO", "admission read"))?;
-    prepare_admission_test(&bytes, &args[2])
-        .map_err(|e| serde_json::to_value(e).expect("diagnostic"))
+    let result = if args[0] == "prepare" {
+        prepare_admission_test(&bytes, &args[2])
+    } else {
+        let mut proposal = Vec::new();
+        std::io::stdin()
+            .take(294_913)
+            .read_to_end(&mut proposal)
+            .map_err(|_| failure("PA_CLI_IO", "proposal read"))?;
+        qualify_admission_test(&bytes, &args[2], &proposal)
+    };
+    result.map_err(|e| serde_json::to_value(e).expect("diagnostic"))
 }
 fn main() {
     let (value, code) = match run() {

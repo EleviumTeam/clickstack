@@ -1,0 +1,284 @@
+{
+  "reference_sha256": "632acfd4b84eeaf30e12723c405fffb1dbb4bf347489a65d455ff16ad3a8e6f6",
+  "program": {
+    "types": [
+      {
+        "id": "UIntA",
+        "kind": "bounded_u64",
+        "min": 0,
+        "max": 9007199254740991
+      },
+      {
+        "id": "UIntB",
+        "kind": "bounded_u64",
+        "min": 0,
+        "max": 9007199254740991
+      },
+      {
+        "id": "BoolA",
+        "kind": "bool"
+      },
+      {
+        "id": "BoolB",
+        "kind": "bool"
+      }
+    ],
+    "roles": {
+      "boolean_type": "RoleBool"
+    },
+    "state": {
+      "fields": {
+        "left": "UIntA",
+        "right": "UIntB",
+        "flag": "BoolA",
+        "other_flag": "BoolB"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "lower-0",
+      "predicate": {
+        "kind": "bool",
+        "value": true
+      },
+      "expression_sha256": "43025dca655dbfe5a057cbec8b1bec7c5869d5432fb583ccd72a238dc843c025",
+      "nodes": 1,
+      "depth": 1
+    },
+    {
+      "id": "lower-1",
+      "predicate": {
+        "kind": "not",
+        "value": {
+          "kind": "bool",
+          "value": false
+        }
+      },
+      "expression_sha256": "a5240072f590408759e6acc5e196d9672c07c70472a26e3fc29bd1d259d71465",
+      "nodes": 2,
+      "depth": 2
+    },
+    {
+      "id": "lower-2",
+      "predicate": {
+        "kind": "all",
+        "values": [
+          {
+            "kind": "bool",
+            "value": true
+          },
+          {
+            "kind": "bool",
+            "value": false
+          }
+        ]
+      },
+      "expression_sha256": "13f9bcd3de422443f993d2f3ae0f472fce820f219bebe83b8ad51431482e583b",
+      "nodes": 3,
+      "depth": 2
+    },
+    {
+      "id": "lower-3",
+      "predicate": {
+        "kind": "any",
+        "values": [
+          {
+            "kind": "bool",
+            "value": false
+          },
+          {
+            "kind": "bool",
+            "value": true
+          }
+        ]
+      },
+      "expression_sha256": "b7e8e56b193866eddf8ebfce5695768e6bb8cd6f30cbef2f8b0aff0f430add0c",
+      "nodes": 3,
+      "depth": 2
+    },
+    {
+      "id": "lower-4",
+      "predicate": {
+        "kind": "is_true",
+        "value": {
+          "kind": "state",
+          "field": "flag"
+        }
+      },
+      "expression_sha256": "09dbc1b71115e4c0a64c4db29809d22f88953afe49cbeac199801bf2b4c499da",
+      "nodes": 3,
+      "depth": 2
+    },
+    {
+      "id": "lower-5",
+      "predicate": {
+        "kind": "eq",
+        "left": {
+          "kind": "state",
+          "field": "flag"
+        },
+        "right": {
+          "kind": "state",
+          "field": "other_flag"
+        }
+      },
+      "expression_sha256": "91dc23eaf8699afddae93bff2bbf4be5848a94ea3072f4e594ab6074fde83a01",
+      "nodes": 7,
+      "depth": 3
+    },
+    {
+      "id": "lower-6",
+      "predicate": {
+        "kind": "eq",
+        "left": {
+          "kind": "state",
+          "field": "left"
+        },
+        "right": {
+          "kind": "state",
+          "field": "right"
+        }
+      },
+      "expression_sha256": "8736cb6076765daac786f31658388a4d5ad5ed8658e8dd8a3293edfb2e68d1ac",
+      "nodes": 372,
+      "depth": 4
+    },
+    {
+      "id": "lower-7",
+      "predicate": {
+        "kind": "eq",
+        "left": {
+          "kind": "state",
+          "field": "left"
+        },
+        "right": {
+          "kind": "u64",
+          "value": 200
+        }
+      },
+      "expression_sha256": "6aa3edd8621d26fe27271abe6af632be3e37461ec231271fa45ca9864870e54e",
+      "nodes": 266,
+      "depth": 4
+    },
+    {
+      "id": "lower-8",
+      "predicate": {
+        "kind": "eq",
+        "left": {
+          "kind": "u64",
+          "value": 9007199254740991
+        },
+        "right": {
+          "kind": "state",
+          "field": "left"
+        }
+      },
+      "expression_sha256": "68ccd54f74fae80a50f14f23fcacabb498ed70a40ec80b822f9fd14e10dd22dc",
+      "nodes": 266,
+      "depth": 4
+    },
+    {
+      "id": "lower-9",
+      "predicate": {
+        "kind": "lt",
+        "left": {
+          "kind": "state",
+          "field": "left"
+        },
+        "right": {
+          "kind": "state",
+          "field": "right"
+        }
+      },
+      "expression_sha256": "09c0d92d7f4d78a2fdf7ebc115d02ec8047ced163cb2df0655d5fa199559f043",
+      "nodes": 1728,
+      "depth": 15
+    },
+    {
+      "id": "lower-10",
+      "predicate": {
+        "kind": "lt",
+        "left": {
+          "kind": "state",
+          "field": "left"
+        },
+        "right": {
+          "kind": "u64",
+          "value": 200
+        }
+      },
+      "expression_sha256": "b04e295f66a831d3ae1a51fcd4ef223ef91a977497ddaac146ef35bc7d236894",
+      "nodes": 1294,
+      "depth": 15
+    },
+    {
+      "id": "lower-11",
+      "predicate": {
+        "kind": "lt",
+        "left": {
+          "kind": "u64",
+          "value": 9007199254740991
+        },
+        "right": {
+          "kind": "state",
+          "field": "left"
+        }
+      },
+      "expression_sha256": "62a79a470e6957a8e0b61262a1b35519a753d7d2cf57fc294c9493db9b448efb",
+      "nodes": 1294,
+      "depth": 15
+    },
+    {
+      "id": "lower-12",
+      "predicate": {
+        "kind": "lte",
+        "left": {
+          "kind": "state",
+          "field": "left"
+        },
+        "right": {
+          "kind": "state",
+          "field": "right"
+        }
+      },
+      "expression_sha256": "e84512b4255c029a02cc5e72ca51e4c03cb8403c9f0b7807c6f61904a1cce3fa",
+      "nodes": 2101,
+      "depth": 16
+    },
+    {
+      "id": "lower-13",
+      "predicate": {
+        "kind": "lte",
+        "left": {
+          "kind": "state",
+          "field": "left"
+        },
+        "right": {
+          "kind": "u64",
+          "value": 200
+        }
+      },
+      "expression_sha256": "e781493470a5a1ce3f24c8d1141643f68a1b53487ebbdea85d5f73a4683bfb5b",
+      "nodes": 1561,
+      "depth": 16
+    },
+    {
+      "id": "lower-14",
+      "predicate": {
+        "kind": "lte",
+        "left": {
+          "kind": "u64",
+          "value": 9007199254740991
+        },
+        "right": {
+          "kind": "state",
+          "field": "left"
+        }
+      },
+      "expression_sha256": "08aa5d2c02e68bb2ba7223ccafc18d332ea5ecda4a9769e67b06e62058fd9640",
+      "nodes": 1561,
+      "depth": 16
+    }
+  ]
+}

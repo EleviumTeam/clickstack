@@ -6,6 +6,21 @@ pub const PROJECT_ADMISSION_MAX_BYTES: usize = 5 * 1024 * 1024;
 /// Reconstruct checked preparation from the operator-pinned actual source.
 /// The returned values are audit data, never approval or edit authority.
 pub fn prepare_admission_test(bytes: &[u8], admitted_sha256: &str) -> Result<Value> {
+    let prepared = admit(bytes, admitted_sha256)?;
+    Ok(
+        json!({"preparation_id":prepared.id(),"context":prepared.context(),"proposal_template":prepared.proposal_template()?}),
+    )
+}
+pub fn qualify_admission_test(
+    bytes: &[u8],
+    admitted_sha256: &str,
+    proposal: &[u8],
+) -> Result<Value> {
+    let prepared = admit(bytes, admitted_sha256)?;
+    let checked = prepared.verify_test(proposal)?;
+    Ok(json!({"verification":checked.audit(),"candidate":checked.candidate().audit()}))
+}
+fn admit(bytes: &[u8], admitted_sha256: &str) -> Result<ProjectPreparation> {
     if bytes.len() > PROJECT_ADMISSION_MAX_BYTES {
         return Err(error("PA_RESOURCE_LIMIT", "admission bytes"));
     }
@@ -63,8 +78,5 @@ pub fn prepare_admission_test(bytes: &[u8], admitted_sha256: &str) -> Result<Val
         .map_err(|_| error("PA_WIRE_INVALID", "toolchain"))?;
     let targets = serde_json::from_value(value["targets"].clone())
         .map_err(|_| error("PA_WIRE_INVALID", "targets"))?;
-    let prepared = ProjectPreparation::prepare_test(source, task, scope, profile, tools, targets)?;
-    Ok(
-        json!({"preparation_id":prepared.id(),"context":prepared.context(),"proposal_template":prepared.proposal_template()?}),
-    )
+    ProjectPreparation::prepare_test(source, task, scope, profile, tools, targets)
 }

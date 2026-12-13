@@ -1,6 +1,9 @@
 use super::{ModuleBundle, Result, canonical, err, need, parse, sha};
+use crate::language::VerifiedProgram;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
+use sha2::{Digest, Sha256};
+use std::collections::BTreeMap;
 use std::fs::{self, OpenOptions};
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
@@ -311,18 +314,66 @@ fn normalize(mut v: Value, root: &str) -> Result<Value> {
     v.as_object_mut().unwrap().remove("program_root");
     Ok(v)
 }
+pub(crate) const SEMANTIC_TRACE_SCHEMA: &str = "clickstack.module-prefix-semantics/1";
+pub(crate) struct ExecutionReport {
+    pub(crate) audit: Value,
+    pub(crate) semantic_trace_sha256: Option<String>,
+    pub(crate) successful_receipts_observed: usize,
+}
+// Only known provenance positions are removed. A business key with the same
+// spelling elsewhere remains significant. Unsupported frames cannot prove v2 coverage.
+fn semantic_envelope(value: &Value, root: &str) -> Option<(Value, usize)> {
+    let mut value = value.clone();
+    if value["ok"] == false {
+        return Some((value, 0));
+    }
+    let mut receipts = 0;
+    fn receipt(value: &mut Value, root: &str) -> Option<()> {
+        if value["program_root"] != root {
+            return None;
+        }
+        value.as_object_mut()?.remove("program_root");
+        Some(())
+    }
+    match value["payload"]["kind"].as_str()? {
+        "COMMAND_APPLIED" => {
+            receipt(&mut value["payload"]["receipt"], root)?;
+            receipts = 1;
+        }
+        "TIME_ADVANCED" => {
+            let values = value["payload"]["receipts"].as_array_mut()?;
+            receipts = values.len();
+            for value in values {
+                receipt(value, root)?;
+            }
+        }
+        "PROJECTION" => {}
+        _ => return None,
+    }
+    Some((value, receipts))
+}
 pub(super) fn execute(
     bundle: &ModuleBundle,
     profile: &VerifierProfile,
     tools: &Toolchain,
-) -> Result<Value> {
+) -> Result<ExecutionReport> {
+    let program = VerifiedProgram::parse(&bundle.program_bytes())
+        .map_err(|d| err("MA_PROGRAM_INVALID", &d.code))?;
+    execute_checked_program(&program, profile, tools, None)
+}
+pub(crate) fn execute_checked_program(
+    program: &VerifiedProgram,
+    profile: &VerifierProfile,
+    tools: &Toolchain,
+    guard_codes: Option<&BTreeMap<String, String>>,
+) -> Result<ExecutionReport> {
     tools.verify()?;
     profile.validate()?;
     let mut work = Work::new()?;
-    let bytes = bundle.program_bytes();
-    let p = &bundle.value["program"];
+    let mut bytes = program.canonical_bytes().to_vec();
+    bytes.push(b'\n');
     need(
-        p["language_version"] == 2,
+        program.language_version() == 2,
         "MA_PROFILE_INVALID",
         "first profile requires LanguageV2",
     )?;
@@ -349,6 +400,11 @@ pub(super) fn execute(
     let mut native_trace = Vec::new();
     let mut wasm_trace = Vec::new();
     let mut outcomes = Vec::new();
+    let mut semantic_trace = Sha256::new();
+    semantic_trace.update(b"[");
+    let mut semantic_frames = 0;
+    let mut semantic_complete = true;
+    let mut successful_receipts_observed = 0;
     for (index, scenario) in profile.scenarios.iter().enumerate() {
         let mut last = None;
         for prefix in 1..=scenario.operations.len() {
@@ -387,6 +443,35 @@ pub(super) fn execute(
                 "MA_EXECUTION_DIVERGED",
                 "Native/Wasm prefix",
             )?;
+            if let Some(codes) = guard_codes {
+                for diagnostic in native["diagnostics"]
+                    .as_array()
+                    .expect("normalized diagnostics")
+                {
+                    if diagnostic["code"] == "CL_RESOURCE_LIMIT" {
+                        return Err(err(
+                            "MA_RULE_RESOURCE_LIMIT",
+                            "guarded prefix resource failure",
+                        ));
+                    }
+                    if let Some(id) = diagnostic["code"].as_str().and_then(|code| codes.get(code)) {
+                        return Err(err("MA_RULE_VIOLATION", "guarded state invariant")
+                            .detail("rule_id", json!(id)));
+                    }
+                }
+            }
+            if let Some((envelope, receipts)) = semantic_envelope(&native, &program_root) {
+                if semantic_frames > 0 {
+                    semantic_trace.update(b",");
+                }
+                semantic_trace.update(canonical(
+                    &json!({"scenario":scenario.id,"prefix":prefix,"envelope":envelope}),
+                ));
+                semantic_frames += 1;
+                successful_receipts_observed += receipts;
+            } else {
+                semantic_complete = false;
+            }
             native_trace.push(json!({"scenario":scenario.id,"prefix":prefix,"envelope":native}));
             wasm_trace.push(json!({"scenario":scenario.id,"prefix":prefix,"envelope":wasm}));
             last = Some(native);
@@ -417,14 +502,67 @@ pub(super) fn execute(
             .push(json!({"id":scenario.id,"result":"PASS","prefixes":scenario.operations.len()}));
     }
     tools.verify()?;
-    Ok(
-        json!({"backend_program_root":program_root,"native_trace_sha256":sha(&json!(native_trace)),"wasm_trace_sha256":sha(&json!(wasm_trace)),"prefixes":native_trace.len(),"scenarios":outcomes,"checks":["ASSEMBLY","TYPE_EFFECT","NATIVE_EXECUTION","WASM_DIFFERENTIAL","PRODUCT_ORACLE"]}),
-    )
+    let mut audit = json!({"backend_program_root":program_root,"native_trace_sha256":sha(&json!(native_trace)),"wasm_trace_sha256":sha(&json!(wasm_trace)),"prefixes":native_trace.len(),"scenarios":outcomes,"checks":["ASSEMBLY","TYPE_EFFECT","NATIVE_EXECUTION","WASM_DIFFERENTIAL","PRODUCT_ORACLE"]});
+    semantic_trace.update(b"]");
+    let semantic_trace_sha256 =
+        semantic_complete.then(|| format!("{:x}", semantic_trace.finalize()));
+    if guard_codes.is_some() {
+        need(
+            semantic_trace_sha256.is_some() && successful_receipts_observed > 0,
+            "MA_RULE_COVERAGE_GAP",
+            "actual guarded transaction coverage required",
+        )?;
+        audit["checks"]
+            .as_array_mut()
+            .unwrap()
+            .push(json!("STATE_RULE_GUARDS"));
+    }
+    Ok(ExecutionReport {
+        audit,
+        semantic_trace_sha256,
+        successful_receipts_observed,
+    })
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn semantic_coverage_removes_only_verified_provenance_and_preserves_business_keys() {
+        let original_root = "a".repeat(64);
+        let guarded_root = "b".repeat(64);
+        let envelope = |root: &str| {
+            json!({"ok":true,"diagnostics":[],"program_root":root,"payload":{"kind":"COMMAND_APPLIED",
+            "projection":{"program_root":"business root","receipt":{"program_root":"business receipt"}},
+            "receipt":{"program_root":root,"state_version":1,"emitted":[{"payload":{"program_root":"business event"}}]}}})
+        };
+        let original = normalize(envelope(&original_root), &original_root).unwrap();
+        let guarded = normalize(envelope(&guarded_root), &guarded_root).unwrap();
+        assert_eq!(
+            semantic_envelope(&original, &original_root),
+            semantic_envelope(&guarded, &guarded_root)
+        );
+        let mut changed = guarded.clone();
+        changed["payload"]["projection"]["program_root"] = json!("changed business root");
+        assert_ne!(
+            semantic_envelope(&original, &original_root),
+            semantic_envelope(&changed, &guarded_root)
+        );
+        let mut changed = guarded.clone();
+        changed["payload"]["receipt"]["emitted"][0]["payload"]["program_root"] =
+            json!("changed event root");
+        assert_ne!(
+            semantic_envelope(&original, &original_root),
+            semantic_envelope(&changed, &guarded_root)
+        );
+        let mut invalid = guarded.clone();
+        invalid["payload"]["receipt"]["program_root"] = json!(original_root);
+        assert!(semantic_envelope(&invalid, &guarded_root).is_none());
+        let invalid = json!({"ok":true,"payload":{"kind":"UNSUPPORTED"}});
+        assert!(semantic_envelope(&invalid, &guarded_root).is_none());
+        let error = json!({"ok":false,"diagnostics":[{"code":"SOURCE_ERROR","details":{"program_root":"business error root"}}]});
+        assert_eq!(semantic_envelope(&error, &guarded_root), Some((error, 0)));
+    }
     #[test]
     fn child_failure_output_and_timeout_never_return_pass() {
         assert_eq!(

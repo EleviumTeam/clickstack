@@ -4,10 +4,12 @@ mod preparation;
 #[cfg(test)]
 mod preparation_tests;
 mod source;
+mod verification;
+pub use verification::ProjectVerification;
 #[cfg(test)]
 mod tests;
 
-pub use cli::{PROJECT_ADMISSION_MAX_BYTES, prepare_admission_test};
+pub use cli::{PROJECT_ADMISSION_MAX_BYTES, prepare_admission_test, qualify_admission_test};
 pub use preparation::ProjectPreparation;
 use serde::Serialize;
 use serde_json::Value;

@@ -6,6 +6,7 @@ mod qualify;
 use crate::{ClickError, CommitReceipt, RootRef, StrictValue};
 pub use bundle::ModuleBundle;
 pub use cli::run_test_cli;
+pub(crate) use qualify::{SEMANTIC_TRACE_SCHEMA, execute_checked_program};
 pub use qualify::{Scenario, ToolPin, Toolchain, VerifierProfile};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -105,6 +106,7 @@ token!(ModuleEditPlan);
 #[derive(Debug)]
 pub struct ModuleVerification {
     value: Value,
+    semantic_trace_sha256: Option<String>,
 }
 impl ModuleVerification {
     pub fn audit(&self) -> Value {
@@ -112,6 +114,9 @@ impl ModuleVerification {
     }
     pub fn id(&self) -> String {
         sha(&self.value)
+    }
+    pub(crate) fn semantic_trace_sha256(&self) -> Option<&str> {
+        self.semantic_trace_sha256.as_deref()
     }
 }
 #[derive(Debug)]
@@ -191,6 +196,12 @@ impl ModuleSession {
     }
     pub fn source(&self) -> &ModuleBundle {
         &self.source
+    }
+    pub(crate) fn project_profile(&self) -> &VerifierProfile {
+        &self.profile
+    }
+    pub(crate) fn project_tools(&self) -> &Toolchain {
+        &self.toolchain
     }
     pub fn resolve(&self, proposal: &[u8]) -> Result<ModuleIntent> {
         let v = parse(proposal, 32_768)?;
@@ -460,14 +471,18 @@ impl ModuleSession {
             "MA_CANDIDATE_INVALID",
             "candidate binding",
         )?;
-        let execution = qualify::execute(&candidate.bundle, &self.profile, &self.toolchain)?;
+        let report = qualify::execute(&candidate.bundle, &self.profile, &self.toolchain)?;
+        let execution = report.audit;
         let value = json!({"domain":"clickstack.module-verification","schema_version":1,"authority":"TEST_ONLY_ADMITTED_ROOT","release_authorized":false,"chain":candidate.chain,"task_sha256":self.task_hash,"base_root":self.source.root(),"candidate_root":candidate.bundle.root(),"source_root":candidate.bundle.source_root(),"flat_sha256":crate::hex_sha256(&candidate.bundle.program_bytes()),"profile":self.profile,"toolchain":self.toolchain,"execution":execution,"status":"PASS"});
         need(
             canonical(&value).len() <= 12_000,
             "MA_RESOURCE_LIMIT",
             "durable verification bytes",
         )?;
-        Ok(ModuleVerification { value })
+        Ok(ModuleVerification {
+            value,
+            semantic_trace_sha256: report.semantic_trace_sha256,
+        })
     }
     pub fn commit_verified(
         &self,

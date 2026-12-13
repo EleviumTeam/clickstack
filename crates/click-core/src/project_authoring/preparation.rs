@@ -14,10 +14,10 @@ const MAX_TEMPLATE: usize = 294_912;
 /// ```
 #[derive(Debug)]
 pub struct ProjectPreparation {
-    source: ProjectSource,
-    session: ModuleSession,
-    intent: ModuleIntent,
-    module_context: ModuleContext,
+    pub(super) source: ProjectSource,
+    pub(super) session: ModuleSession,
+    pub(super) intent: ModuleIntent,
+    pub(super) module_context: ModuleContext,
     context: Value,
     id: String,
 }

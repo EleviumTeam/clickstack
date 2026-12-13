@@ -80,7 +80,7 @@ fn operand(value: &Operand, state: &Value) -> Result<Scalar> {
         }
     }
 }
-fn predicate(value: &Predicate, state: &Value) -> Result<bool> {
+pub(super) fn predicate(value: &Predicate, state: &Value) -> Result<bool> {
     match value {
         Predicate::Bool { value } => Ok(*value),
         Predicate::Not { value } => Ok(!predicate(value, state)?),

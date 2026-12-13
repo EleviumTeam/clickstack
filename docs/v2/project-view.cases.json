@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "identity_fields": [
+    "project_root",
+    "knowledge_revision",
+    "graph_id",
+    "analyzer_version",
+    "viewer_version",
+    "view_kind",
+    "node"
+  ],
+  "reject_fields": [
+    {
+      "field": "truncated",
+      "value": true
+    },
+    {
+      "field": "complete_for_view",
+      "value": false
+    },
+    {
+      "field": "release_authorized",
+      "value": true
+    },
+    {
+      "field": "authority",
+      "value": "VERIFIED"
+    },
+    {
+      "field": "edit_preparation_required",
+      "value": false
+    },
+    {
+      "field": "cache_policy",
+      "value": "TRUST_SAVED_CACHE"
+    },
+    {
+      "field": "view_kind",
+      "value": "run"
+    },
+    {
+      "field": "project_root",
+      "value": "floating"
+    }
+  ],
+  "views": [
+    "interface",
+    "body",
+    "consumers",
+    "effects",
+    "knowledge"
+  ]
+}

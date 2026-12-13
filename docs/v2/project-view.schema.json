@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/EleviumTeam/clickstack/project-view/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "domain",
+    "schema_version",
+    "project_id",
+    "project_root",
+    "knowledge_revision",
+    "graph_id",
+    "analyzer_version",
+    "viewer_version",
+    "view_kind",
+    "node",
+    "view_id",
+    "data",
+    "omitted_fields",
+    "complete_for_view",
+    "truncated",
+    "cache_policy",
+    "edit_preparation_required",
+    "mandatory_obligations_included",
+    "obligation_scope",
+    "impact_semantics",
+    "authority",
+    "release_authorized"
+  ],
+  "properties": {
+    "domain": {
+      "const": "clickstack.project-view"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,96}$"
+    },
+    "project_root": {
+      "$ref": "#/$defs/digest"
+    },
+    "knowledge_revision": {
+      "$ref": "#/$defs/digest"
+    },
+    "graph_id": {
+      "$ref": "#/$defs/digest"
+    },
+    "analyzer_version": {
+      "const": "clickstack.graph/1"
+    },
+    "viewer_version": {
+      "const": "clickstack.views/1"
+    },
+    "view_kind": {
+      "enum": [
+        "interface",
+        "body",
+        "consumers",
+        "effects",
+        "knowledge"
+      ]
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "owner",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "kind": {
+          "enum": [
+            "declaration",
+            "state",
+            "policy"
+          ]
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      }
+    },
+    "view_id": {
+      "$ref": "#/$defs/digest"
+    },
+    "data": {
+      "type": "object"
+    },
+    "omitted_fields": {
+      "type": "array",
+      "maxItems": 1,
+      "items": {
+        "const": "steps"
+      }
+    },
+    "complete_for_view": {
+      "const": true
+    },
+    "truncated": {
+      "const": false
+    },
+    "cache_policy": {
+      "const": "RECOMPUTE"
+    },
+    "edit_preparation_required": {
+      "const": true
+    },
+    "mandatory_obligations_included": {
+      "type": "boolean"
+    },
+    "obligation_scope": {
+      "const": "BASE_SOURCE_TARGET_ONLY"
+    },
+    "impact_semantics": {
+      "const": "CONSERVATIVE_STATIC_NOT_BEHAVIORAL_PROOF"
+    },
+    "authority": {
+      "const": "DATA_VIEW_ONLY"
+    },
+    "release_authorized": {
+      "const": false
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "view_kind": {
+            "const": "knowledge"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mandatory_obligations_included": {
+            "const": true
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "mandatory_obligations_included": {
+            "const": false
+          }
+        }
+      }
+    }
+  ]
+}

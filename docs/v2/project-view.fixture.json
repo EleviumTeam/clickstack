@@ -1,0 +1,44 @@
+{
+  "provenance": "DESIGN_SHAPE_FIXTURE_NOT_NATIVE_OUTPUT; repeated digest letters are illustrative, not actual source identities",
+  "example": {
+    "domain": "clickstack.project-view",
+    "schema_version": 1,
+    "project_id": "counter",
+    "project_root": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "knowledge_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "graph_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "analyzer_version": "clickstack.graph/1",
+    "viewer_version": "clickstack.views/1",
+    "view_kind": "interface",
+    "node": {
+      "id": "decl/transactions/counter.advance",
+      "kind": "declaration",
+      "owner": "operation.000",
+      "name": "counter.advance"
+    },
+    "data": {
+      "id": "counter.advance",
+      "input": "Empty",
+      "effects": [
+        "STATE_READ",
+        "STATE_WRITE"
+      ],
+      "trigger": {
+        "command": "counter.advance"
+      }
+    },
+    "omitted_fields": [
+      "steps"
+    ],
+    "complete_for_view": true,
+    "truncated": false,
+    "cache_policy": "RECOMPUTE",
+    "edit_preparation_required": true,
+    "mandatory_obligations_included": false,
+    "obligation_scope": "BASE_SOURCE_TARGET_ONLY",
+    "impact_semantics": "CONSERVATIVE_STATIC_NOT_BEHAVIORAL_PROOF",
+    "authority": "DATA_VIEW_ONLY",
+    "release_authorized": false,
+    "view_id": "334d9a688629d81c2466c200833638bf3c9ccf491d496fe126461b213b650f18"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "code_baseline": "0ef66feefd2df100cd6717138288017e3c38af57",
+  "code_baseline": "e8877b90fc2b8862d7b316656dd98a2e45ff8b9f",
   "sources": [
     {
       "id": "architecture",
@@ -743,6 +743,41 @@
       "path": "tools/modules/source.mjs",
       "role": "accepted_evidence",
       "precedence": 352
+    },
+    {
+      "id": "project-views-contract",
+      "base": "design",
+      "path": "docs/v2/P08-PROJECT-VIEWS.md",
+      "role": "normative",
+      "precedence": 360
+    },
+    {
+      "id": "project-views-schema",
+      "base": "design",
+      "path": "docs/v2/project-view.schema.json",
+      "role": "normative",
+      "precedence": 361
+    },
+    {
+      "id": "project-views-fixture",
+      "base": "design",
+      "path": "docs/v2/project-view.fixture.json",
+      "role": "accepted_evidence",
+      "precedence": 362
+    },
+    {
+      "id": "project-views-cases",
+      "base": "design",
+      "path": "docs/v2/project-view.cases.json",
+      "role": "accepted_evidence",
+      "precedence": 363
+    },
+    {
+      "id": "project-views-reference",
+      "base": "design",
+      "path": "scripts/tests/project-view-contract.py",
+      "role": "normative",
+      "precedence": 364
     }
   ]
 }

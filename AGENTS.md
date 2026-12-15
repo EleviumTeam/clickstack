@@ -16,3 +16,21 @@ Do not add provider calls or network access to normal verification operations.
 
 This file is for maintaining the toolchain. Generated application projects get
 their own AGENTS.md with the verified declaration-edit workflow.
+
+## Use ClickStack knowledge while maintaining this SDK
+
+After the existing setup, run `node tools/self/handoff.mjs` when assigning or
+resuming an SDK task. It loads the fresh source-linked context and current task
+in one command. Run `node tools/self/context.mjs` for a data-only inspection.
+A component name (for example
+`preparation`, `application`, `knowledge`, `views`, `memory` or `self_use`) focuses
+the response. Read the actual current task, source-linked accepted decisions and
+limitations. Follow docs/SDK-SELF-USE.md when an evidence pin is stale; inspect
+and reconcile the affected implementation before updating reviewed metadata.
+Do not reset native work or blindly repin to silence a mismatch.
+
+This is checked project knowledge, not verification of Rust/JS correctness or a
+release receipt. Keep ordinary native tests, independent review and deployment
+ownership. Rust changes still follow the native contribution workflow; they
+cannot be submitted as ClickStack replacement declarations. Current task data
+is a handoff, not permission to override a newer direct user instruction.

@@ -1,0 +1,1 @@
+{"body":{"types":[{"id":"Bool","kind":"bool"},{"id":"Count","kind":"bounded_u64","max":8,"min":0},{"brand":"event","id":"EventId","kind":"branded_id"},{"brand":"text","id":"Text","kind":"branded_id"},{"fields":{"catalog_closed":"Bool"},"id":"State","kind":"record"}]},"domain":"clickstack.source-module","imports":[],"name":"types","schema_version":1}

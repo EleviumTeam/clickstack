@@ -148,6 +148,14 @@ proposals and actual Native/Wasm tools. It is a functional test, not a model ben
 
 ## Explore and evolve
 
+### Keep SDK work grounded in source
+
+Contributors maintaining ClickStack itself can run `node tools/self/handoff.mjs`
+after `npm run setup`. It returns the current SDK task, source-linked decisions
+and evidence for an agent handoff. A stale evidence file causes an explicit
+failure. The output is knowledge data; normal SDK tests, review and the existing
+verified edit workflow remain required. See [SDK self-use](docs/SDK-SELF-USE.md).
+
 - [On-demand views](docs/PROJECT-VIEWS.md): interfaces, bodies, consumers, effects and complete applicable knowledge.
 - [Logical-state evolution](docs/STATE-EVOLUTION.md): exact plans for unchanged declared interfaces or one private scalar-field addition, with typed state and all accepted rules checked before/after.
 - [Language](docs/LANGUAGE.md): supported typed source structures and execution semantics.

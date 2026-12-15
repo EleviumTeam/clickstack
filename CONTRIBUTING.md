@@ -13,3 +13,10 @@ and language capability proposals tied to a concrete task.
 Do not include credentials, private applications, local build outputs, or
 provider logs. Development tests must not require a paid model or an API key.
 Contributions are offered under the repository's MIT license.
+
+Before assigning or resuming native SDK work, load `node tools/self/handoff.mjs`
+after setup. It uses ClickStack's actual native knowledge views, checks linked
+source bytes and includes the current task. `node tools/self/context.mjs` remains
+available for focused data-only inspection.
+See [SDK self-use](docs/SDK-SELF-USE.md) for stale-data maintenance and the limits
+of this knowledge-only workflow. Native compilation/tests/review remain required.

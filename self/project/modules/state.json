@@ -1,0 +1,1 @@
+{"body":{"state":{"fields":{"catalog_closed":"Bool"},"initial":{"catalog_closed":false},"type":"State"}},"domain":"clickstack.source-module","imports":["types"],"name":"state","schema_version":1}

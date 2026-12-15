@@ -157,6 +157,7 @@ failure. The output is knowledge data; normal SDK tests, review and the existing
 verified edit workflow remain required. See [SDK self-use](docs/SDK-SELF-USE.md).
 
 - [On-demand views](docs/PROJECT-VIEWS.md): interfaces, bodies, consumers, effects and complete applicable knowledge.
+- [Project handoff](docs/PROJECT-HANDOFF.md): one source-bound view of a target's rules, impact, optional surrounding-code links and preparation freshness for coding agents.
 - [Logical-state evolution](docs/STATE-EVOLUTION.md): exact plans for unchanged declared interfaces or one private scalar-field addition, with typed state and all accepted rules checked before/after.
 - [Language](docs/LANGUAGE.md): supported typed source structures and execution semantics.
 - [Change history and retrieval](docs/TEAM-MEMORY.md): optional revision-scoped shared memory and audit.

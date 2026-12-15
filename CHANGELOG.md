@@ -1,11 +1,14 @@
 # Changelog
 
-## Unreleased — SDK source-linked agent handoff
+## Unreleased — Source-linked agent handoffs
 
 - Add a read-only ClickStack knowledge catalogue for SDK contributors, with
   accepted decisions bound to reviewed source files.
 - Add a task handoff command that loads fresh checked context and refuses stale
   evidence without granting native verification or release authority.
+- Add `handoff-v2` for any v2 project target: current rules, source impact,
+  optional declared Host/UI/data/test links and source/Git matching for a
+  supplied run. The report remains data only and cannot skip qualification.
 - Preserve the 2.0 language, runtime, CLI and application tool pins.
 
 ## 2.0.0 — Project continuity for AI programmers

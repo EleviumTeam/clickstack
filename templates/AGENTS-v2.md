@@ -7,6 +7,7 @@ replacement declarations.
 
 1. Read the owner's task and run `node __CLICKSTACK_CLI__ prepare-v2 PROJECT TASK_JSON`.
 2. Read the returned context.json, including mandatory_rules and decisions.
+   For a compact fresh view of one target, run `node __CLICKSTACK_CLI__ handoff-v2 PROJECT NODE_ID RUN_JSON RUN_RAW_SHA256`. It reports source/Git matching for supplied run data and any declared surrounding-code links; it does not verify the task, toolchain or tests.
 3. Copy proposal-template.json to a separate proposal.json. Change only
    plan.operations[*].replacement to implement the frozen task.
 4. Run `node __CLICKSTACK_CLI__ apply-v2 RUN_JSON RUN_SHA256 PROPOSAL_JSON`

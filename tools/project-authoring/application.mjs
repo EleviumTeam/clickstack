@@ -4,9 +4,12 @@ import path from 'node:path';
 import {canonical,sha,read} from '../../scripts/common.mjs';
 import {exact,parseCanonical} from '../modules/source.mjs';
 import {snapshotProject,manifestPath} from './source.mjs';
+import {taskAnchor} from './task-anchor.mjs';
 import {need,git,identity,index,cleanBase,callHost} from './common.mjs';
 
-const runFields=['domain','schema_version','git_root','head','branch','host','admission_sha256','project_id','project_root','knowledge_revision','preparation_id','source_files','root_id','status'];
+const legacyRunFields=['domain','schema_version','git_root','head','branch','host','admission_sha256','project_id','project_root','knowledge_revision','preparation_id','source_files','root_id','status'];
+const anchoredRunFields=[...legacyRunFields,'operator_task_anchor_sha256'];
+function exactRun(run){need(run.schema_version===2||run.schema_version===3,'PA_CLI_RUN');exact(run,run.schema_version===3?anchoredRunFields:legacyRunFields);}
 const same=(a,b)=>canonical(a)===canonical(b);
 function auditFile(file,bytes){
  try{fs.writeFileSync(file,bytes,{flag:'wx',mode:0o600});}
@@ -29,10 +32,11 @@ function wrapper(admission,directory){return{domain:'clickstack.project-store-ad
 // Data-only historical run loading: never applies source or reconstructs tokens.
 export function pinnedProjectRun(runFile,pin){
  runFile=path.resolve(runFile);need(fs.realpathSync(runFile)===runFile,'PA_CLI_RUN_PATH');
- const raw=read(runFile,524288);need(sha(raw)===pin,'PA_CLI_RUN_PIN');const run=parseCanonical(raw,{maxBytes:524288});exact(run,runFields);
- need(run.domain==='clickstack.project-run'&&run.schema_version===2&&run.status==='PREPARED_NOT_APPLIED','PA_CLI_RUN');
+ const raw=read(runFile,524288);need(sha(raw)===pin,'PA_CLI_RUN_PIN');const run=parseCanonical(raw,{maxBytes:524288});exactRun(run);
+ need(run.domain==='clickstack.project-run'&&run.status==='PREPARED_NOT_APPLIED','PA_CLI_RUN');
  const directory=path.dirname(runFile),admissionFile=path.join(directory,'admission.json'),admissionRaw=read(admissionFile,5242880);need(sha(admissionRaw)===run.admission_sha256,'PA_CLI_ADMISSION_PIN');
  const admission=parseCanonical(Buffer.concat([admissionRaw,Buffer.from("\n")]),{maxBytes:5242881}),before=admission.source;need(canonical(admission)===admissionRaw.toString()&&sha(canonical(before))===run.project_root&&admission.project_id===run.project_id&&before.manifest.knowledge.sha256===run.knowledge_revision,'PA_CLI_ADMISSION_PIN');
+ if(run.schema_version===3)need(taskAnchor(before,admission)===run.operator_task_anchor_sha256,'PA_ORACLE_DRIFT');
  const storeFile=path.join(directory,'store-admission.json'),storeRaw=read(storeFile,5242880);need(storeRaw.toString()===canonical(wrapper(admission,directory)),'PA_CLI_STORE_PIN');
  return{runFile,run,before,storeFile,storePin:sha(storeRaw)};
 }
@@ -75,21 +79,26 @@ export function knownNoLocalCommit(error){
  if(diagnostic.code==='PA_STORE_COMMIT')return ['STALE_ROOT','ROOT_RECEIPT_MISMATCH','RECEIPT_CORRUPT','RECEIPT_CONFLICT'].includes(diagnostic.cause_code);
  return true;
 }
-export function applyProject(runFile,pin,proposalFile){
+export function applyProject(runFile,pin,proposalFile,approvedAnchor){
  let phase='NO_LOCAL_COMMIT',localReceipt=null;
  try{
   runFile=path.resolve(runFile);need(fs.realpathSync(runFile)===runFile,'PA_CLI_RUN_PATH');
   const raw=read(runFile,524288);need(sha(raw)===pin,'PA_CLI_RUN_PIN');
-  const run=parseCanonical(raw,{maxBytes:524288});exact(run,runFields);
-  need(run.domain==='clickstack.project-run'&&run.schema_version===2&&run.status==='PREPARED_NOT_APPLIED','PA_CLI_RUN');
+  const run=parseCanonical(raw,{maxBytes:524288});exactRun(run);
+  need(run.domain==='clickstack.project-run'&&run.status==='PREPARED_NOT_APPLIED','PA_CLI_RUN');
+  const legacy=run.schema_version===2;
+  if(legacy)need(approvedAnchor===undefined,'PA_CLI_LEGACY_UNANCHORED');
+  else{need(typeof approvedAnchor==='string'&&/^[a-f0-9]{64}$/.test(approvedAnchor),'PA_OPERATOR_ANCHOR_REQUIRED');need(run.operator_task_anchor_sha256===approvedAnchor,'PA_ORACLE_DRIFT');}
   need(fs.realpathSync(run.git_root)===run.git_root,'PA_CLI_GIT_ROOT');
   const id=identity(run.git_root);need(id.head===run.head&&id.branch===run.branch,'PA_CLI_GIT_BASE_CHANGED');
   const directory=path.dirname(runFile),admissionFile=path.join(directory,'admission.json');
   const admissionRaw=read(admissionFile,5242880);need(sha(admissionRaw)===run.admission_sha256,'PA_CLI_ADMISSION_PIN');
   const admission=JSON.parse(admissionRaw),before=admission.source;
   need(canonical(admission)===admissionRaw.toString()&&sha(canonical(before))===run.project_root&&admission.project_id===run.project_id&&before.manifest.knowledge.sha256===run.knowledge_revision,'PA_CLI_ADMISSION_PIN');
+  if(!legacy)need(taskAnchor(before,admission)===approvedAnchor,'PA_ORACLE_DRIFT');
   const storeFile=path.join(directory,'store-admission.json'),storeRaw=read(storeFile,5242880);
   need(storeRaw.toString()===canonical(wrapper(admission,directory)),'PA_CLI_STORE_PIN');const storePin=sha(storeRaw);
+  if(legacy){const committedBefore=callHost(run.host,storeFile,storePin,'read');need(!same(committedBefore,before),'PA_CLI_LEGACY_NOT_COMMITTED');}
   const current=snapshotProject(run.git_root),initial=same(current.source,before);
   need(same(current.rootId,run.root_id),'PA_CLI_STALE_ROOT');
   if(initial){need(same(current.sourceFiles,run.source_files),'PA_CLI_STALE_SOURCE');cleanBase(run.git_root,current);}
@@ -123,12 +132,13 @@ export function applyProject(runFile,pin,proposalFile){
   const patchFile=path.join(directory,'candidate.patch');auditFile(patchFile,patch);
   const execution=committed.verification.module_verification.execution;
   const result={ok:true,result:initial?'APPLIED':'ALREADY_APPLIED',authority:'TEST_ONLY_ADMITTED_ROOT',release_authorized:false,
-   proof_level:localReceipt.proof_level,project_root:sha(canonical(candidate)),knowledge_revision:run.knowledge_revision,receipt_id:localReceipt.receipt_id,mutation_id:localReceipt.mutation_id,
+   proof_level:localReceipt.proof_level,...(legacy?{operator_anchor_status:'UNANCHORED_LEGACY_RECONCILIATION'}:{operator_task_anchor_sha256:approvedAnchor,operator_anchor_match:true}),
+   project_root:sha(canonical(candidate)),knowledge_revision:run.knowledge_revision,receipt_id:localReceipt.receipt_id,mutation_id:localReceipt.mutation_id,
    rule_proof_level:committed.verification.rule_check.proof_level,staging_status:'STAGED',changed_modules:before.manifest.modules.filter(p=>!same(before.modules[p.name],candidate.modules[p.name])).map(p=>p.name),
    patch:patchFile,patch_sha256:sha(patch),scenarios:execution.scenarios.length,prefixes:execution.prefixes};
   auditFile(path.join(directory,initial?'applied.json':'replayed.json'),canonical(result)+'\n');return result;
  }catch(error){
   if(phase==='LOCAL_OUTCOME_UNKNOWN'&&knownNoLocalCommit(error))phase='NO_LOCAL_COMMIT';
-  return{ok:false,error:error.message.startsWith('PA_CLI_')?error.message:`PA_CLI_IO:${error.code??'FAILED'}`,stage:phase,...(localReceipt?{local_receipt:localReceipt}:{})};
+  return{ok:false,error:/^PA_(CLI_|OPERATOR_|ORACLE_)/.test(error.message)?error.message:`PA_CLI_IO:${error.code??'FAILED'}`,stage:phase,...(localReceipt?{local_receipt:localReceipt}:{})};
  }
 }

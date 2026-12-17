@@ -2,6 +2,10 @@
 
 ## Unreleased — Source-linked agent handoffs
 
+- Require a full task/source anchor from the operator for v2 preparation and
+  application; reject changed expectations before the local candidate commit.
+- Use run schema 3 for new preparations; retain schema-2 historical audit and
+  reconciliation of already committed local results without claiming approval.
 - Add a read-only ClickStack knowledge catalogue for SDK contributors, with
   accepted decisions bound to reviewed source files.
 - Add a task handoff command that loads fresh checked context and refuses stale

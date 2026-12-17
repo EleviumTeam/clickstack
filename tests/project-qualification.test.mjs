@@ -5,10 +5,13 @@ import os from 'node:os';
 import path from 'node:path';
 import {spawnSync,execFileSync} from 'node:child_process';
 import {root,canonical,sha,load,gitEnv} from '../scripts/common.mjs';
+import {snapshotProject} from '../tools/project-authoring/source.mjs';
+import {taskAnchor} from '../tools/project-authoring/task-anchor.mjs';
 
 const projectHost=path.join(root,'target/release/clickstack-project-authoring');
 const moduleHost=path.join(root,'target/release/clickstack-module-authoring');
 function cli(args){
+ if(args[0]==='prepare-v2'&&args.length===3)args=[...args,taskAnchor(snapshotProject(args[1]).source,load(path.join(args[1],args[2])))];
  const r=spawnSync(process.execPath,[path.join(root,'bin/clickstack.mjs'),...args],{env:gitEnv,encoding:'utf8',timeout:30000,maxBuffer:6291456});
  assert.ifError(r.error);assert.equal(r.status,0,r.stdout+r.stderr);return JSON.parse(r.stdout);
 }

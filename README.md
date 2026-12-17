@@ -58,7 +58,7 @@ API key or team database is needed for the demo.
 
 ```bash
 node bin/clickstack.mjs init-v2 ./my-project my-project
-node bin/clickstack.mjs prepare-v2 ./my-project tasks/increment-by-two.json
+node bin/clickstack.mjs prepare-v2 ./my-project tasks/increment-by-two.json OPERATOR_TASK_ANCHOR_SHA256
 ```
 
 Preparation returns `context.json`, a `proposal-template.json`, an exact run hash
@@ -69,8 +69,13 @@ Native and Wasm, checks the applicable frozen rules, retains the receipt and
 stages the exact source changes. Review the diff and commit the checked result.
 
 The task owner freezes scope, targets, rules, scenarios and expected behavior
-before the proposal. Instructions explain the workflow; actual checks enforce
-its bindings when invoked. Your review/release path decides which result to ship.
+before the proposal, then supplies the task anchor from outside the agent's
+write authority. `init-v2` prints the starter task's anchor. For a later task,
+the owner can inspect it with `task-anchor-v2 PROJECT TASK_JSON` and retain the
+digest in an operator-controlled record. The agent must not recalculate its own
+approval. Preparation and application require the same anchor; changed task or
+source data fail before a candidate commit. Your review/release path decides
+which result to ship. See [the operator task boundary](docs/OPERATOR-TASK-ANCHOR.md).
 See [the workflow](docs/WORKFLOW.md) and [the trust model](SECURITY.md).
 
 ## What you gain

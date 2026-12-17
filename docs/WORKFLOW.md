@@ -99,7 +99,7 @@ A newly joining coding agent can use that source without the previous chat.
 
 ```bash
 node bin/clickstack.mjs init-v2 ./my-project my-project
-node bin/clickstack.mjs prepare-v2 ./my-project tasks/increment-by-two.json
+node bin/clickstack.mjs prepare-v2 ./my-project tasks/increment-by-two.json OPERATOR_TASK_ANCHOR_SHA256
 ```
 
 Read the returned context and copy the returned proposal template. Change only
@@ -107,8 +107,14 @@ its replacement declarations, then execute the returned `apply_argv`, using your
 proposal file. Its explicit command is:
 
 ```bash
-node bin/clickstack.mjs apply-v2 RUN_JSON RUN_RAW_SHA256 PROPOSAL_JSON
+node bin/clickstack.mjs apply-v2 RUN_JSON RUN_RAW_SHA256 PROPOSAL_JSON OPERATOR_TASK_ANCHOR_SHA256
 ```
+
+The owner must retain the anchor outside the proposing agent's write authority;
+the agent cannot turn a freshly computed digest into approval. The anchor binds
+the complete task, scope, targets, scenario profile, project root and knowledge
+revision. `prepare-v2` checks it before creating a run; `apply-v2` checks the
+same value before any local commit. See [the anchor contract](OPERATOR-TASK-ANCHOR.md).
 
 Every application requalifies against the original frozen task, tools, complete
 source and required rules from both the base and candidate dependencies. It

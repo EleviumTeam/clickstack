@@ -19,6 +19,12 @@ the opaque verification stages or silently remove mandatory obligations.
 Keep the task/run pins outside the proposing agent's authority. Giving an agent
 permission to replace the task, oracle or trusted hashes defeats this boundary.
 The generated files explain the workflow; they are not an OS permission system.
+The v2 CLI now requires an operator task anchor at both preparation and application.
+Its SHA-256 binds the complete task and exact source, but a digest supplied or
+recomputed by the proposing agent is not operator approval. A direct Native
+`--test-only` store caller can still qualify its own submitted scenarios and
+produce a development receipt. Treat that receipt as scenario evidence only;
+operator approval and release require a separately controlled boundary.
 
 Verification runs the frozen scenarios and their prefixes. It is not a proof of
 all possible behavior. Review the diff, test the wider application, and retain

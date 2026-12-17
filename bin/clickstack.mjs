@@ -4,7 +4,7 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {root,canonical,sha,read,load,gitEnv,command,privateDir} from '../scripts/common.mjs';
 import {exact} from '../tools/modules/source.mjs';
-import {initProject,prepareProject} from '../tools/project-authoring/workflow.mjs';
+import {initProject,prepareProject,inspectTaskAnchor} from '../tools/project-authoring/workflow.mjs';
 import {applyProject} from '../tools/project-authoring/application.mjs';
 
 const workflow=path.join(root,'tools/module-authoring/workflow.mjs');
@@ -69,7 +69,7 @@ function demo(destination){
 try{
  const [action,...args]=process.argv.slice(2);
  if(!action||action==='--help'||action==='help'){
-  console.log('ClickStack 2.0 — AI-native programming with project continuity\n\nSetup: npm run setup\nDemo: npm run demo:v2\n\nCommands:\n  init DIRECTORY\n  prepare PROJECT TASK_JSON\n  apply RUN_JSON RUN_SHA256 PROPOSAL_JSON\n  demo [FRESH_DIRECTORY]\n  demo-v2 [FRESH_DIRECTORY]\n\nV2 project workflow:\n  init-v2 DIRECTORY PROJECT_ID\n  view-v2 PROJECT NODE_ID VIEW_KIND [EXPECTED_PROJECT_ROOT]\n  handoff-v2 PROJECT NODE_ID [RUN_JSON RUN_RAW_SHA256]\n  evolution-analyze-v2 BASE_PROJECT CANDIDATE_PROJECT\n  state-snapshot-v2 PROJECT STATE_JSON STATE_RAW_SHA256\n  state-migrate-v2 BASE_PROJECT CANDIDATE_PROJECT PLAN_JSON PLAN_RAW_SHA256 SNAPSHOT_JSON SNAPSHOT_RAW_SHA256\n  prepare-v2 PROJECT TASK_JSON\n  apply-v2 RUN_JSON RUN_SHA256 PROPOSAL_JSON\n\nOptional team memory:\n  memory migrate\n  memory status PROJECT_ID\n  memory put-revision PROJECT\n  memory get-revision PROJECT_ID PROJECT_ROOT NEW_OUTPUT_JSON\n  memory ingest-run RUN_JSON RUN_SHA256 PROPOSAL_JSON\n  memory get-change PROJECT_ID MUTATION_ID\n  memory model-status\n  memory index-revision PROJECT_ID PROJECT_ROOT\n  memory search PROJECT_ID PROJECT_ROOT QUERY [LIMIT]\n\nSee README.md and docs/WORKFLOW.md.');
+  console.log('ClickStack 2.0 — AI-native programming with project continuity\n\nSetup: npm run setup\nDemo: npm run demo:v2\n\nCommands:\n  init DIRECTORY\n  prepare PROJECT TASK_JSON\n  apply RUN_JSON RUN_SHA256 PROPOSAL_JSON\n  demo [FRESH_DIRECTORY]\n  demo-v2 [FRESH_DIRECTORY]\n\nV2 project workflow:\n  init-v2 DIRECTORY PROJECT_ID\n  task-anchor-v2 PROJECT TASK_JSON\n  view-v2 PROJECT NODE_ID VIEW_KIND [EXPECTED_PROJECT_ROOT]\n  handoff-v2 PROJECT NODE_ID [RUN_JSON RUN_RAW_SHA256]\n  evolution-analyze-v2 BASE_PROJECT CANDIDATE_PROJECT\n  state-snapshot-v2 PROJECT STATE_JSON STATE_RAW_SHA256\n  state-migrate-v2 BASE_PROJECT CANDIDATE_PROJECT PLAN_JSON PLAN_RAW_SHA256 SNAPSHOT_JSON SNAPSHOT_RAW_SHA256\n  prepare-v2 PROJECT TASK_JSON OPERATOR_TASK_ANCHOR_SHA256\n  apply-v2 RUN_JSON RUN_SHA256 PROPOSAL_JSON OPERATOR_TASK_ANCHOR_SHA256\n\nOptional team memory:\n  memory migrate\n  memory status PROJECT_ID\n  memory put-revision PROJECT\n  memory get-revision PROJECT_ID PROJECT_ROOT NEW_OUTPUT_JSON\n  memory ingest-run RUN_JSON RUN_SHA256 PROPOSAL_JSON\n  memory get-change PROJECT_ID MUTATION_ID\n  memory model-status\n  memory index-revision PROJECT_ID PROJECT_ROOT\n  memory search PROJECT_ID PROJECT_ROOT QUERY [LIMIT]\n\nSee README.md and docs/WORKFLOW.md.');
  }else{
   let value;
   if(action==='demo-v2'&&args.length<=1)value=(await import('../tools/project-authoring/demo.mjs')).demoProjectV2(...args);
@@ -78,8 +78,9 @@ try{
   else if(action==='view-v2'&&(args.length===3||args.length===4))value=await (await import('../tools/project-authoring/views.mjs')).viewProject(...args);
   else if(action==='handoff-v2'&&(args.length===2||args.length===4))value=(await import('../tools/project-authoring/handoff.mjs')).projectHandoff(...args);
   else if(action==='init-v2'&&args.length===2)value=initProject(...args);
-  else if(action==='prepare-v2'&&args.length===2)value=prepareProject(...args);
-  else if(action==='apply-v2'&&args.length===3)value=applyProject(...args);
+  else if(action==='task-anchor-v2'&&args.length===2)value=inspectTaskAnchor(...args);
+  else if(action==='prepare-v2'&&(args.length===2||args.length===3))value=prepareProject(...args);
+  else if(action==='apply-v2'&&(args.length===3||args.length===4))value=applyProject(...args);
   else if(action==='init'&&args.length===1)value=init(...args);
   else if(action==='prepare'&&args.length===2)value=prepare(...args);
   else if(action==='apply'&&args.length===3)value=invoke('apply',args);

@@ -6,9 +6,12 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {canonical,sha,root} from '../scripts/common.mjs';
 import {initProject,prepareProject} from '../tools/project-authoring/workflow.mjs';
+import {snapshotProject} from '../tools/project-authoring/source.mjs';
+import {taskAnchor} from '../tools/project-authoring/task-anchor.mjs';
 import {projectHandoff} from '../tools/project-authoring/handoff.mjs';
 
 const target='decl/transactions/counter.advance';
+const prepare=project=>prepareProject(project,'tasks/increment-by-two.json',taskAnchor(snapshotProject(project).source,JSON.parse(fs.readFileSync(path.join(project,'tasks/increment-by-two.json')))));
 function temporary(run){const d=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'clickstack-handoff-test-')));try{return run(d);}finally{fs.rmSync(d,{recursive:true});}}
 function git(project,args){const r=spawnSync('git',['-c','core.hooksPath=/dev/null','-c','commit.gpgsign=false',...args],{cwd:project,encoding:'utf8'});assert.equal(r.status,0,r.stderr);return r.stdout.trim();}
 function write(file,value){fs.writeFileSync(file,canonical(value)+'\n');}
@@ -22,7 +25,7 @@ test('generic handoff uses current Native knowledge and labels preparation witho
  assert.equal(empty.external_coverage,'UNKNOWN');
  assert.ok(empty.impact.includes('state/value'));
  assert.equal(empty.preparation.verification_status,'NOT_ESTABLISHED_BY_HANDOFF');
- const prepared=prepareProject(project,'tasks/increment-by-two.json');
+ const prepared=prepare(project);
  const current=projectHandoff(project,target,prepared.run,prepared.run_sha256);
  assert.equal(current.preparation.status,'SOURCE_AND_GIT_MATCH_ONLY');
  assert.equal(current.obligation_scope,'BASE_SOURCE_TARGET_ONLY');
@@ -36,7 +39,7 @@ test('generic handoff uses current Native knowledge and labels preparation witho
 
 test('tracked external links are selected by impact, rechecked and never called complete',()=>temporary(d=>{
  const project=initProject(path.join(d,'project'),'handoff-links').project;
- const prepared=prepareProject(project,'tasks/increment-by-two.json');
+ const prepared=prepare(project);
  fs.mkdirSync(path.join(project,'src'));
  const linked=path.join(project,'src/host.ts');fs.writeFileSync(linked,'export const limit = 4;\n');
  const links={domain:'clickstack.external-links',schema_version:1,project_id:'handoff-links',links:[

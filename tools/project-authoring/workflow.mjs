@@ -4,6 +4,7 @@ import path from 'node:path';
 import {root,canonical,sha,read,load,command,privateDir} from '../../scripts/common.mjs';
 import {exact} from '../modules/source.mjs';
 import {snapshotProject} from './source.mjs';
+import {taskAnchor} from './task-anchor.mjs';
 import {need,git,identity,cleanBase,callHost} from './common.mjs';
 import {initializeProjectStore} from './application.mjs';
 
@@ -32,13 +33,15 @@ function recheckPreparation(project,before,snapshot){
  need(after.projectRoot===snapshot.projectRoot&&canonical(after.rootId)===canonical(snapshot.rootId)&&canonical(after.sourceFiles)===canonical(snapshot.sourceFiles),'PA_CLI_STALE_SOURCE');
  need(canonical(identity(project))===canonical(before),'PA_CLI_GIT_BASE_CHANGED');
 }
-function prepare(destination,taskPath){
+function prepare(destination,taskPath,approvedAnchor){
  const project=fs.realpathSync(path.resolve(destination));
  const task=load(path.resolve(project,taskPath));exact(task,['id','task','scope','targets','profile']);
  need(typeof task.id==='string'&&/^[A-Za-z0-9._-]{1,64}$/.test(task.id),'PA_CLI_TASK_ID');
  const config=load(path.join(root,'.clickstack/project-toolchain.json'),16384);exact(config,['domain','schema_version','host','toolchain']);
  need(config.domain==='clickstack.project-tools'&&config.schema_version===2,'PA_CLI_TOOL_CONFIG');
  const before=identity(project),snapshot=snapshotProject(project);cleanBase(project,snapshot);
+ need(typeof approvedAnchor==='string'&&/^[a-f0-9]{64}$/.test(approvedAnchor),'PA_OPERATOR_ANCHOR_REQUIRED');
+ need(taskAnchor(snapshot.source,task)===approvedAnchor,'PA_ORACLE_DRIFT');
  const directory=fs.mkdtempSync(path.join(privateDir(path.join(privateDir(path.join(project,'.clickstack')),'runs')),task.id+'-'));
  const admission={domain:'clickstack.project-admission',schema_version:2,authority:'TEST_ONLY_ADMITTED_ROOT',release_authorized:false,
   project_id:snapshot.source.manifest.project_id,source:snapshot.source,task:task.task,scope:task.scope,targets:task.targets,profile:task.profile,toolchain:config.toolchain};
@@ -48,15 +51,17 @@ function prepare(destination,taskPath){
  recheckPreparation(project,before,snapshot);
  initializeProjectStore(directory,admission,config.host);
  recheckPreparation(project,before,snapshot);
- const run={domain:'clickstack.project-run',schema_version:2,git_root:project,...before,host:config.host,admission_sha256:sha(raw),
+ const run={domain:'clickstack.project-run',schema_version:3,git_root:project,...before,host:config.host,admission_sha256:sha(raw),
   project_id:admission.project_id,project_root:snapshot.projectRoot,knowledge_revision:snapshot.source.manifest.knowledge.sha256,
+  operator_task_anchor_sha256:approvedAnchor,
   preparation_id:payload.preparation_id,source_files:snapshot.sourceFiles,root_id:snapshot.rootId,status:'PREPARED_NOT_APPLIED'};
  const save=(name,value)=>{const file=path.join(directory,name);fs.writeFileSync(file,canonical(value)+'\n',{flag:'wx',mode:0o600});return file;};
  const context=save('context.json',payload.context),proposal_template=save('proposal-template.json',payload.proposal_template),runFile=save('run.json',run);
- const apply_argv=[process.execPath,path.join(root,'bin/clickstack.mjs'),'apply-v2',runFile,sha(read(runFile,524288)),path.join(project,'proposal.json')];
+ const apply_argv=[process.execPath,path.join(root,'bin/clickstack.mjs'),'apply-v2',runFile,sha(read(runFile,524288)),path.join(project,'proposal.json'),approvedAnchor];
  const quote=s=>"'"+s.replaceAll("'","'\\''")+"'";
  return{ok:true,result:'PREPARED_NOT_APPLIED',apply_supported:true,apply_argv,apply_command:apply_argv.map(quote).join(' '),run:runFile,run_sha256:sha(read(runFile,524288)),context,proposal_template,
-  project_root:run.project_root,knowledge_revision:run.knowledge_revision,preparation_id:run.preparation_id};
+  project_root:run.project_root,knowledge_revision:run.knowledge_revision,preparation_id:run.preparation_id,
+  operator_task_anchor_sha256:approvedAnchor};
 }
 function init(destination,projectId){
  need(typeof projectId==='string'&&/^[A-Za-z0-9._-]{1,96}$/.test(projectId),'PA_CLI_PROJECT_ID');
@@ -76,16 +81,27 @@ function init(destination,projectId){
  const initialize=args=>command('git',['-c','core.hooksPath=/dev/null','-c','commit.gpgsign=false',...args],{cwd:project});
  initialize(['init','--quiet','-b','main']);initialize(['add','--','.']);
  initialize(['-c','user.name=ClickStack Starter','-c','user.email=starter@localhost.invalid','commit','--quiet','-m','Initialize ClickStack v2 project and knowledge']);
- return{ok:true,result:'INITIALIZED_V2',project,project_id:projectId,next_argv:[process.execPath,path.join(root,'bin/clickstack.mjs'),'prepare-v2',project,'tasks/increment-by-two.json']};
+ const starterTask=load(path.join(project,'tasks/increment-by-two.json'));
+ return{ok:true,result:'INITIALIZED_V2',project,project_id:projectId,
+  starter_task_anchor_sha256:taskAnchor(source,starterTask),
+  next_argv:[process.execPath,path.join(root,'bin/clickstack.mjs'),'prepare-v2',project,'tasks/increment-by-two.json',taskAnchor(source,starterTask)]};
 }
 function adapter(operation,args){
  try{return operation(...args);}catch(error){
-  if(error.message.startsWith('PA_CLI_'))throw error;
+  if(/^PA_(CLI_|OPERATOR_|ORACLE_)/.test(error.message))throw error;
   throw new Error(`PA_CLI_IO:${error.code??'FAILED'}`);
  }
 }
 export const prepareProject=(...args)=>adapter(prepare,args);
 export const initProject=(...args)=>adapter(init,args);
+export const inspectTaskAnchor=(destination,taskPath)=>adapter(()=>{
+ const project=fs.realpathSync(path.resolve(destination));
+ const task=load(path.resolve(project,taskPath));exact(task,['id','task','scope','targets','profile']);
+ const snapshot=snapshotProject(project);cleanBase(project,snapshot);
+ return{ok:true,authority:'DATA_ONLY_OPERATOR_MUST_APPROVE',project_id:snapshot.source.manifest.project_id,
+  project_root:snapshot.projectRoot,knowledge_revision:snapshot.source.manifest.knowledge.sha256,
+  operator_task_anchor_sha256:taskAnchor(snapshot.source,task)};
+},[]);
 export function writeProjectTools(directory,config){
  const local=privateDir(directory),temporary=fs.mkdtempSync(path.join(local,'.project-tools-'));
  const file=path.join(temporary,'config.json');

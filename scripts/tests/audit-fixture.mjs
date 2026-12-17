@@ -4,10 +4,14 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {spawnSync,execFileSync} from 'node:child_process';
 import {root,canonical,sha,load,gitEnv} from '../common.mjs';
+import {snapshotProject} from '../../tools/project-authoring/source.mjs';
+import {taskAnchor} from '../../tools/project-authoring/task-anchor.mjs';
 export const writeAuditFixture=(file,value,newline=true)=>fs.writeFileSync(file,canonical(value)+(newline?'\n':''));
 export function auditGit(app,args){return execFileSync('git',['--literal-pathspecs','-c','core.hooksPath=/dev/null',...args],{cwd:app,env:{...gitEnv,GIT_OPTIONAL_LOCKS:'0'},encoding:'utf8'}).trimEnd();}
 export function auditCommit(app,message){auditGit(app,['-c','user.name=Test','-c','user.email=test@localhost.invalid','-c','commit.gpgsign=false','commit','--quiet','-m',message]);}
 export function auditCLI(args,{toolRoot=root,env={}}={}){
+ if(args[0]==='prepare-v2'&&args.length===3)args=[...args,taskAnchor(snapshotProject(args[1]).source,load(path.join(args[1],args[2])))];
+ if(args[0]==='apply-v2'&&args.length===4)args=[...args,load(args[1]).operator_task_anchor_sha256];
  const result=spawnSync(process.execPath,[path.join(toolRoot,'bin/clickstack.mjs'),...args],{env:{...gitEnv,...env},encoding:'utf8',timeout:300000,maxBuffer:6291456});assert.ifError(result.error);assert.equal(result.stderr,'');return{exit:result.status,...JSON.parse(result.stdout)};
 }
 function success(args,options){const r=auditCLI(args,options);assert.equal(r.exit,0,JSON.stringify(r));assert.equal(r.ok,true);return r;}
@@ -30,6 +34,6 @@ export const auditStoreRoot=p=>fs.readFileSync(path.join(p.store,'state/root'));
 export const localReceiptPath=(p,id)=>path.join(p.store,'receipts',id.slice(0,2),id.slice(2));
 export function copyAuditToolkit(directory){
  const copy=path.join(directory,'toolkit');
- for(const file of ['bin/clickstack.mjs','scripts/common.mjs','tools/modules/source.mjs','tools/modules/file_io.py','tools/project-authoring/source.mjs','tools/project-authoring/workflow.mjs','tools/project-authoring/common.mjs','tools/project-authoring/application.mjs','docs/v2/project-source.fixture.json','examples/increment-by-two.json','templates/AGENTS-v2.md','.clickstack/project-toolchain.json']){const target=path.join(copy,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(root,file),target);}
+ for(const file of ['bin/clickstack.mjs','scripts/common.mjs','tools/modules/source.mjs','tools/modules/file_io.py','tools/project-authoring/source.mjs','tools/project-authoring/task-anchor.mjs','tools/project-authoring/workflow.mjs','tools/project-authoring/common.mjs','tools/project-authoring/application.mjs','docs/v2/project-source.fixture.json','examples/increment-by-two.json','templates/AGENTS-v2.md','.clickstack/project-toolchain.json']){const target=path.join(copy,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(root,file),target);}
  fs.writeFileSync(path.join(copy,'package.json'),'{"type":"module"}');return copy;
 }

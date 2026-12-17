@@ -5,12 +5,12 @@ behind them. The task owner controls the task, permitted declarations, expected
 results, accepted knowledge and tool pins. An implementation proposal owns only
 replacement declarations.
 
-1. Read the owner's task and run `node __CLICKSTACK_CLI__ prepare-v2 PROJECT TASK_JSON`.
+1. Read the owner's task and run `node __CLICKSTACK_CLI__ prepare-v2 PROJECT TASK_JSON OPERATOR_TASK_ANCHOR_SHA256` using the anchor supplied by the owner from outside this worktree. Never derive or replace that value yourself.
 2. Read the returned context.json, including mandatory_rules and decisions.
    For a compact fresh view of one target, run `node __CLICKSTACK_CLI__ handoff-v2 PROJECT NODE_ID RUN_JSON RUN_RAW_SHA256`. It reports source/Git matching for supplied run data and any declared surrounding-code links; it does not verify the task, toolchain or tests.
 3. Copy proposal-template.json to a separate proposal.json. Change only
    plan.operations[*].replacement to implement the frozen task.
-4. Run `node __CLICKSTACK_CLI__ apply-v2 RUN_JSON RUN_SHA256 PROPOSAL_JSON`
+4. Run `node __CLICKSTACK_CLI__ apply-v2 RUN_JSON RUN_SHA256 PROPOSAL_JSON OPERATOR_TASK_ANCHOR_SHA256`
    with the exact returned run and raw hash. Every call reconstructs and actually
    checks the candidate on Native/Wasm, including all applicable frozen rules.
 5. Inspect the returned result and staged diff. APPLIED or ALREADY_APPLIED with

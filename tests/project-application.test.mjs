@@ -5,9 +5,13 @@ import os from 'node:os';
 import path from 'node:path';
 import {spawnSync,execFileSync} from 'node:child_process';
 import {root,canonical,sha,load,gitEnv} from '../scripts/common.mjs';
+import {snapshotProject} from '../tools/project-authoring/source.mjs';
+import {taskAnchor} from '../tools/project-authoring/task-anchor.mjs';
 const native=path.join(root,'target/release/clickstack-project-authoring');
 const write=(file,value,newline=true)=>fs.writeFileSync(file,canonical(value)+(newline?'\n':''));
 function cli(args,{toolRoot=root,env={}}={}){
+ if(args[0]==='prepare-v2'&&args.length===3)args=[...args,taskAnchor(snapshotProject(args[1]).source,load(path.join(args[1],args[2])))];
+ if(args[0]==='apply-v2'&&args.length===4)args=[...args,load(args[1]).operator_task_anchor_sha256];
  const r=spawnSync(process.execPath,[path.join(toolRoot,'bin/clickstack.mjs'),...args],{env:{...gitEnv,...env},encoding:'utf8',timeout:300000,maxBuffer:6291456});
  assert.ifError(r.error);assert.equal(r.stderr,'');return{exit:r.status,...JSON.parse(r.stdout)};
 }
@@ -38,7 +42,7 @@ const receiptFile=(p,id)=>path.join(p.store,'receipts',id.slice(0,2),id.slice(2)
 function sourceBytes(p){const m=load(path.join(p.app,'modules.project.json'));return new Map(['modules.project.json',m.knowledge.path,...m.modules.map(x=>x.path)].map(f=>[f,fs.readFileSync(path.join(p.app,f))]));}
 function copyToolkit(dir){
  const copy=path.join(dir,'toolkit');
- for(const f of ['bin/clickstack.mjs','scripts/common.mjs','tools/modules/source.mjs','tools/modules/file_io.py','tools/project-authoring/source.mjs','tools/project-authoring/workflow.mjs','tools/project-authoring/common.mjs','tools/project-authoring/application.mjs','docs/v2/project-source.fixture.json','examples/increment-by-two.json','templates/AGENTS-v2.md','.clickstack/project-toolchain.json']){
+ for(const f of ['bin/clickstack.mjs','scripts/common.mjs','tools/modules/source.mjs','tools/modules/file_io.py','tools/project-authoring/source.mjs','tools/project-authoring/task-anchor.mjs','tools/project-authoring/workflow.mjs','tools/project-authoring/common.mjs','tools/project-authoring/application.mjs','docs/v2/project-source.fixture.json','examples/increment-by-two.json','templates/AGENTS-v2.md','.clickstack/project-toolchain.json']){
   const target=path.join(copy,f);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(root,f),target);
  }fs.writeFileSync(path.join(copy,'package.json'),'{"type":"module"}');return copy;
 }

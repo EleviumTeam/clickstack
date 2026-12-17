@@ -9,6 +9,7 @@ export function verifyRecordingRun(runFile,pin,proposalFile,projectId){
  let phase='NOT_COMMITTED',receipt;
  try{
   const loaded=pinnedProjectRun(runFile,pin),{run,before,storeFile,storePin}=loaded;need(run.project_id===projectId,'PA_CLI_PROJECT_ID');
+  if(run.schema_version===2){const committedBefore=callHost(run.host,storeFile,storePin,'read');need(canonical(committedBefore)!==canonical(before),'PA_CLI_LEGACY_NOT_COMMITTED');}
   const raw=read(path.resolve(proposalFile),294913),proposal=parseCanonical(raw.at(-1)===10?raw:Buffer.concat([raw,Buffer.from('\n')]),{maxBytes:294913});
   phase='LOCAL_OUTCOME_UNKNOWN';let committed;
   try{committed=callHost(run.host,storeFile,storePin,'commit',canonical(proposal));}

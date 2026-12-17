@@ -15,6 +15,15 @@ test('actual historical recording requalifies and commits without source/Git mut
  const applied=auditCLI(['apply-v2',p.prepared.run,p.prepared.run_sha256,p.file]);assert.equal(applied.exit,0,JSON.stringify(applied));auditGit(p.app,['add','notes.txt']);auditCommit(p.app,'Save checked candidate and unrelated user work');const after=auditSnapshot(p);
  const replay=record(p),replayed=makeChange(replay);assert.equal(replay.receipt.replayed,true);assert.equal(replayed.sha256,body.sha256);assert.deepEqual(replayed.bytes,body.bytes);assert.deepEqual(auditSnapshot(p),after);bindChange(replayed.value,replayed.base,replayed.candidate);
 }));
+test('historical schema-2 ingestion only replays an already committed candidate',()=>temporary(d=>{
+ const p=createAuditFixture(d),original=fs.readFileSync(p.prepared.run),legacy=load(p.prepared.run);
+ legacy.schema_version=2;delete legacy.operator_task_anchor_sha256;
+ const raw=Buffer.from(canonical(legacy)+'\n');fs.writeFileSync(p.prepared.run,raw);
+ assert.throws(()=>verifyRecordingRun(p.prepared.run,sha(raw),p.file,'counter'),/CM_LOCAL_PA_CLI_LEGACY_NOT_COMMITTED/);
+ fs.writeFileSync(p.prepared.run,original);const committed=record(p);
+ fs.writeFileSync(p.prepared.run,raw);const replay=verifyRecordingRun(p.prepared.run,sha(raw),p.file,'counter');
+ assert.equal(replay.receipt.receipt_id,committed.receipt.receipt_id);
+}));
 test('saved PASS and hidden linked-rule violation cannot authorize a recording commit',()=>temporary(d=>{
  const p=createAuditFixture(d);p.proposal.plan.operations[0].replacement.steps.find(s=>s.kind==='increment_checked').by.value=5;writeAuditFixture(p.file,p.proposal);writeAuditFixture(path.join(p.runDirectory,'applied.json'),{ok:true,result:'APPLIED'});
  const before=auditSnapshot(p),local=auditStoreRoot(p);assert.throws(()=>record(p),e=>e.localStage==='NOT_COMMITTED'&&/PA_RULE_VIOLATION/.test(e.message));assert.deepEqual(auditSnapshot(p),before);assert.deepEqual(auditStoreRoot(p),local);

@@ -52,15 +52,15 @@ function preparation(project,runFile,runSha,current,gitId){
  const runs=fs.realpathSync(path.join(project,'.clickstack','runs'));
  need(resolved.startsWith(runs+path.sep)&&path.basename(resolved)==='run.json','PH_RUN_PATH');
  const raw=read(resolved,524288);need(sha(raw)===runSha,'PH_RUN_SHA');
- const run=JSON.parse(raw);exact(run,['domain','schema_version','git_root','head','branch','root_id','source_files','host','admission_sha256','project_id','project_root','knowledge_revision','preparation_id','status']);
- need(run.domain==='clickstack.project-run'&&run.schema_version===2&&run.git_root===project&&run.project_id===current.source.manifest.project_id&&run.status==='PREPARED_NOT_APPLIED','PH_RUN_SCHEMA');
+ const run=JSON.parse(raw);need(run.schema_version===2||run.schema_version===3,'PH_RUN_SCHEMA');exact(run,['domain','schema_version','git_root','head','branch','root_id','source_files','host','admission_sha256','project_id','project_root','knowledge_revision','preparation_id','status',...(run.schema_version===3?['operator_task_anchor_sha256']:[])]);
+ need(run.domain==='clickstack.project-run'&&run.git_root===project&&run.project_id===current.source.manifest.project_id&&run.status==='PREPARED_NOT_APPLIED','PH_RUN_SCHEMA');
  const stale=[];
  if(run.project_root!==current.projectRoot)stale.push('PROJECT_ROOT');
  if(run.knowledge_revision!==current.source.manifest.knowledge.sha256)stale.push('KNOWLEDGE');
  if(run.head!==gitId.head||run.branch!==gitId.branch)stale.push('GIT_REF');
  if(!same(run.root_id,current.rootId)||!same(run.source_files,current.sourceFiles))stale.push('SOURCE_SNAPSHOT');
  return{status:stale.length?'SOURCE_OR_GIT_CHANGED':'SOURCE_AND_GIT_MATCH_ONLY',stale_reasons:stale,
-  preparation_id:run.preparation_id,run_sha256:runSha,task_oracle_status:'UNKNOWN',toolchain_status:'UNKNOWN',
+  preparation_id:run.preparation_id,run_sha256:runSha,task_oracle_status:run.schema_version===2?'UNANCHORED_LEGACY':'UNKNOWN',toolchain_status:'UNKNOWN',
   verification_status:'NOT_ESTABLISHED_BY_HANDOFF'};
 }
 

@@ -6,10 +6,13 @@ import path from 'node:path';
 import {spawnSync,execFileSync} from 'node:child_process';
 import {root,canonical,sha,load,gitEnv} from '../scripts/common.mjs';
 import {snapshotProject} from '../tools/project-authoring/source.mjs';
+import {taskAnchor} from '../tools/project-authoring/task-anchor.mjs';
 import {writeProjectTools} from '../tools/project-authoring/workflow.mjs';
 
 const binary=path.join(root,'target/release/clickstack-project-authoring');
 function cli(args,{toolRoot=root,env={}}={}){
+ if(args[0]==='prepare-v2'&&args.length===3){let anchor='0'.repeat(64);try{anchor=taskAnchor(snapshotProject(args[1]).source,load(path.join(args[1],args[2])));}catch{}args=[...args,anchor];}
+ if(args[0]==='apply-v2'&&args.length===4)args=[...args,load(args[1]).operator_task_anchor_sha256];
  const r=spawnSync(process.execPath,[path.join(toolRoot,'bin/clickstack.mjs'),...args],{env:{...gitEnv,...env},encoding:'utf8',timeout:30000,maxBuffer:2097152});
  assert.ifError(r.error);assert.equal(r.stderr,'');return{status:r.status,...JSON.parse(r.stdout)};
 }
@@ -156,7 +159,7 @@ test('native v2 admission refuses changed pins, schema, project, tools and nonre
 
 function toolkit(directory){
  const copy=path.join(directory,'toolkit');
- for(const relative of ['bin/clickstack.mjs','scripts/common.mjs','tools/modules/source.mjs','tools/modules/file_io.py','tools/project-authoring/source.mjs','tools/project-authoring/workflow.mjs','tools/project-authoring/common.mjs','tools/project-authoring/application.mjs','docs/v2/project-source.fixture.json','examples/increment-by-two.json','templates/AGENTS-v2.md','.clickstack/project-toolchain.json']){
+ for(const relative of ['bin/clickstack.mjs','scripts/common.mjs','tools/modules/source.mjs','tools/modules/file_io.py','tools/project-authoring/source.mjs','tools/project-authoring/task-anchor.mjs','tools/project-authoring/workflow.mjs','tools/project-authoring/common.mjs','tools/project-authoring/application.mjs','docs/v2/project-source.fixture.json','examples/increment-by-two.json','templates/AGENTS-v2.md','.clickstack/project-toolchain.json']){
   const destination=path.join(copy,relative);fs.mkdirSync(path.dirname(destination),{recursive:true});fs.copyFileSync(path.join(root,relative),destination);
  }
  // Node treats this isolated source copy as the same public ES-module package.

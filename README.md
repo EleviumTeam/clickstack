@@ -36,6 +36,13 @@ and team grow. Version 2.0 delivers the supported foundation for that workflow.*
 
 ## Try version 2.0
 
+The commands below describe the current `main` branch. The published
+[`v2.0.0` archives](https://github.com/EleviumTeam/clickstack/releases/tag/v2.0.0)
+are an earlier source snapshot: they do not include the later `handoff-v2`, SDK
+self-handoff, or operator task anchor. If you download a tagged archive, follow
+the README and commands inside that archive. Do not mix a tagged CLI with the
+current `main` instructions.
+
 Requirements: macOS or Linux, Git, Python 3, Node.js 22+ and Rust/rustup. Setup
 installs the pinned Rust toolchain/WebAssembly target and builds from this public
 source. Initial package/toolchain installation needs internet access.
@@ -77,6 +84,8 @@ approval. Preparation and application require the same anchor; changed task or
 source data fail before a candidate commit. Your review/release path decides
 which result to ship. See [the operator task boundary](docs/OPERATOR-TASK-ANCHOR.md).
 See [the workflow](docs/WORKFLOW.md) and [the trust model](SECURITY.md).
+For the exact guarantees, assumptions and a way to measure agent benefit, see
+[Evidence and measurement](docs/EVIDENCE-AND-MEASUREMENT.md).
 
 ## What you gain
 

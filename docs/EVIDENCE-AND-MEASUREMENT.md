@@ -76,3 +76,19 @@ reduction in model tokens or errors.
 No comparative agent experiment or million-line capacity result is claimed by
 the current demo. Add a new mechanism only after a real task identifies a gap
 that the existing handoff, knowledge and verifier do not cover.
+
+## CI resource boundary
+
+Pull requests run a lightweight committed-diff and JavaScript syntax check.
+That result is `STATIC_ONLY`: it runs no Rust compilation, Native/Wasm
+qualification, demo or database. The existing full Linux/macOS source-build
+job remains available through the manual GitHub Actions `workflow_dispatch`
+event. Run it on the exact intended commit before a release, and retain both
+platform results. Local development still needs the checks appropriate to its
+change. A green static check never substitutes for full qualification.
+
+Previously, a branch push with an open pull request triggered both `push` and
+`pull_request`, each with a two-OS heavy matrix: `2 events × 2 jobs = 4`
+automatically started heavy jobs per update. The new pull-request event starts
+`0` heavy jobs; a deliberate manual full run starts `2`. This is a count of
+scheduled heavy jobs, not a measured reduction in model tokens or wall time.

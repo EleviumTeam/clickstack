@@ -1,9 +1,28 @@
-name: Quickstart and verification
-on: [push, pull_request]
+name: ClickStack checks
+on: [pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
+  static:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@c51defed3c66206641406608e98ae1bd1e8d327f
+        with:
+          node-version: '22'
+      - name: Check committed diff and JavaScript syntax
+        run: |
+          git diff --check HEAD^1 HEAD
+          git ls-files -z '*.js' '*.mjs' | xargs -0 -n 1 node --check
+      - name: State the verification level
+        run: |
+          echo 'STATIC_ONLY: full Native/Wasm, Rust and database checks require a manual workflow run for the exact release commit.' >> "$GITHUB_STEP_SUMMARY"
   verify:
+    if: github.event_name == 'workflow_dispatch'
     strategy:
       fail-fast: false
       matrix:

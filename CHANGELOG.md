@@ -2,6 +2,8 @@
 
 ## Unreleased — Source-linked agent handoffs
 
+- Clarify which commands belong to current `main` and which source is in the
+  published `v2.0.0` archives; document bounded guarantees and measurement.
 - Require a full task/source anchor from the operator for v2 preparation and
   application; reject changed expectations before the local candidate commit.
 - Use run schema 3 for new preparations; retain schema-2 historical audit and
